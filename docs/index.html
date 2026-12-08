@@ -534,10 +534,13 @@ function render(d) {
       <td style="font-size:9.5px;color:#888">${reaction?esc(reaction.note):'—'}</td>
     </tr>`;
   }).join('');
+  const nextStatusColor = st => { const t=(st||'').toLowerCase();
+    if(/^(done|settled|cleared)/.test(t)) return /weak|tail/.test(t)?C.red:(/solid|healthy/.test(t)?C.amber:C.green);
+    return '#666'; };
   const nextRows = nextTests.map(a=>`<tr class="${a.is_validation?'validation':''}">
       <td>${esc(a.maturity)} ${a.is_validation?'<span class="chip event">KEY TEST</span>':''}</td>
       <td>${esc(a.date)}</td>
-      <td style="color:#666">Scheduled</td>
+      <td style="color:${nextStatusColor(a.status)}">${esc(a.status||'Scheduled')}</td>
     </tr>`).join('');
   const evFraming = v2.auction_evidence_framing || {};
   const ppv = confMeta.post_repricing_regime_validation || {};
@@ -563,7 +566,7 @@ function render(d) {
     </table>
     </div>
     ${v2.auction_summary_verdict?`<div class="so-what" style="margin-top:8px">${esc(v2.auction_summary_verdict)}</div>`:''}
-    <div style="font-size:10px;color:#888;margin:12px 0 6px;text-transform:uppercase;letter-spacing:.05em">${esc(evFraming.forward_label||'Forward Regime Validation (post-repricing)')} <span style="color:#555;text-transform:none;letter-spacing:0">— Sept 10Y / 20Y / 30Y are the key tests</span></div>
+    <div style="font-size:10px;color:#888;margin:12px 0 6px;text-transform:uppercase;letter-spacing:.05em">${esc(evFraming.forward_label||'Forward Regime Validation (post-repricing)')} <span style="color:#555;text-transform:none;letter-spacing:0">— Dec 10Y / 30Y reopenings are the next key tests</span></div>
     ${ppv.note?`<div style="font-size:9.5px;color:#888;margin-bottom:6px;line-height:1.4">${esc(ppv.note)}</div>`:''}
     <div style="overflow-x:auto">
     <table class="abs-table">
