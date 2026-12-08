@@ -1,8 +1,8 @@
 {
  "meta": {
-  "last_updated": "2026-12-07T14:10:00.000Z",
+  "last_updated": "2026-12-08T14:08:14.000Z",
   "source": "TreasuryDirect TA_WS (securities/search)",
-  "note": "Checked 2026-12-07: no new Note/Bond/TIPS auctions since the Nov 25 7Y (91282CSA0). Dec refunding still pending: 3Y 91282CSB8 $58B (today Dec 7, 1 PM ET -- after this run), 10Y reopening 91282CRX1 $39B (Dec 8), 30Y reopening 912810UY2 $22B (Dec 10), all settle Dec 15."
+  "note": "Checked 2026-12-08: ingested Dec 7 3Y 91282CSB8 ($58B; 4.819%, BTC 2.74, dealer 7.82% / direct 21.66% / indirect 69.47%; settles Dec 15). Pending: 10Y reopening 91282CRX1 $39B (today Dec 8, 1 PM ET -- after this run), 30Y reopening 912810UY2 $22B (Dec 10), both settle Dec 15."
  },
  "auctions": [
   {
@@ -654,16 +654,28 @@
    "btc_pctile": null,
    "tail_bps": null,
    "pctile_note": "Fewer than 8 comparable 7Y auctions in the ledger (5 incl. this one) -- percentile not valid. Shares are of $48.54B total accepted incl. SOMA/noncompetitive (competitive-only: dealer 8.6% / direct 33.2% / indirect 58.2% of $43.52B). Allotted at high 41.41%. Vs prior 7Ys: Oct 29 (4.894%, BTC 2.46, dealer 8.4%, indirect 51.6%), Sep 24 (BTC 2.42, dealer 10.8%), Aug 27 (BTC 2.50, dealer 10.8%), Jul 28 (BTC 2.49, dealer 11.7%) -- lowest 7Y dealer take in the ledger; BTC in line; indirect steady: solid."
+  },
+  {
+   "cusip": "91282CSB8",
+   "type": "Note",
+   "term": "3-Year",
+   "auctionDate": "2026-12-07",
+   "issueDate": "2026-12-15",
+   "highYield": 4.819,
+   "bidToCover": 2.74,
+   "totalAccepted_b": 58.0,
+   "dealer_pct": 7.82,
+   "direct_pct": 21.66,
+   "indirect_pct": 69.47,
+   "dealer_pctile": null,
+   "indirect_pctile": null,
+   "direct_pctile": null,
+   "btc_pctile": null,
+   "tail_bps": null,
+   "pctile_note": "Fewer than 8 comparable 3Y auctions in the ledger (5 incl. this one) -- percentile not valid. Shares are of $58.00B total accepted (competitive-only: dealer 7.9% / direct 21.9% / indirect 70.2% of $57.39B). Allotted at high 79.26%. Vs prior 3Ys: Nov 9 (4.627%, BTC 2.53, dealer 7.84%, indirect 45.9%), Oct 6 (BTC 2.62, dealer 10.31%, indirect 55.3%), Sep 8 (BTC 2.72, dealer 10.84%, indirect 61.7%), Aug 11 (BTC 2.71, dealer 9.3%) -- highest BTC and indirect share of any 3Y in the ledger, dealer take tied for lowest: very strong."
   }
  ],
  "pending": [
-  {
-   "security": "3-Year Note",
-   "cusip": "91282CSB8",
-   "auction_date": "2026-12-07",
-   "issue_date": "2026-12-15",
-   "offering_b": 58
-  },
   {
    "security": "10-Year Note (reopening)",
    "cusip": "91282CRX1",
