@@ -1,208 +1,212 @@
 {
  "meta": {
-  "pulled_at": "2026-12-18T14:25:00.000Z",
-  "pulled_at_cet": "18 Dec 2026, 15:25 CET",
+  "pulled_at": "2026-12-21T15:05:00.000Z",
+  "pulled_at_cet": "21 Dec 2026, 16:05 CET",
   "version": "2.3",
-  "source": "Scheduled run Fri Dec 18 (15:08 CET): FRED (fredgraph, in-browser) + TradingView 'Liquidity Monitor - Jae' watchlist page + TradingView EWY technicals (SMA20) + TreasuryDirect TA_WS",
-  "weekday_note": "Fri Dec 18 run (15:08 CET, pre-US open): US equities/ETFs = Thu Dec 17 CLOSE; yields, FX, MOVE, oil, gold live; VIX = Thu close; KOSPI/NI225 Fri close. 'Since prior run' compares with Thursday's pre-open snapshot. Key news: Thursday was a second, much bigger equity rally led by semis (NVDA +11.75%, SOXX +8.73%, DRAM +7.25%, QQQ +4.45%, SPY +3.30%; consumer credit names +2-3.5%) and VIX fell to 20.37 -- but rates sold off again (2Y +6.7bp to 4.826%, 10Y +4.2bp to 4.989%, 30Y +3.4bp to 5.379%), breakevens rose another 4bp (T5YIE 2.11%, T10YIE 2.13%, Dec 17) with oil flat, and MOVE rose to 88.6. HY OAS tightened for the first time in six prints (3.89%, Dec 16). New H.4.1 (Dec 16): TGA fell $17.8B to $849.7B, reserves $2.996T, net liquidity +$15B. SOFR 4.17% (Dec 17), 2bp over IORB. Korea gate 2/3 (EWY +4.25% but still under its unadjusted SMA20; it clears the distribution-adjusted SMA20).",
+  "source": "Manual run Mon Dec 21 (15:46 CET): FRED (fredgraph, in-browser) + TradingView 'Liquidity Monitor - Jae' watchlist page + TradingView EWY technicals (SMA20) + TreasuryDirect TA_WS",
+  "weekday_note": "Mon Dec 21 run (15:46 CET = 9:46 ET, minutes after the US open): US equities/ETFs and VIX are EARLY-SESSION live prints (Fri closes in brackets where cited); yields, FX, MOVE, oil, gold live; KOSPI/NI225 Mon close. 'Since prior run' compares with Friday's 15:25 CET snapshot. Key news: the US 10Y has moved THROUGH 5% (5.020%, +3.1bp vs Friday's run; 30Y 5.409%) on the eve of the Dec 22 20Y reopening, with TIPS real yields up another 5bp (DFII5 2.71%, DFII10 2.86%, Dec 17) while breakevens rose only 1-2bp. Credit, by contrast, rallied hard: HY OAS -18bp to 3.71% (Dec 17), IG 0.99%. Equities extended: SPY closed Fri at ~727 (+1.1%) and is ~730 early Mon; VIX 17.6. Asia strong Mon (KOSPI +2.72%, NI225 +1.58%, Samsung +4.2%). H.8 Dec 9 (NEW): bank Treasury+agency +$17.9B w/w. RRP drained to $0.5B; SOFR 4.18% (+3bp over IORB). Korea gate 2/3.",
   "status": "ok",
-  "partial_note": "Refreshed all numeric v1 fields, scores, Korea gate, curve, FX, semis, credit equities, H.4.1 (Dec 16 NEW: WALCL/TGA/reserves), RRP/SOFR/breakevens (Dec 17 NEW), HY/IG OAS and DFII5/DFII10 (Dec 16 NEW) and main v2 blocks. H.8 still Dec 2 (Dec 9 level publishes tonight 4:15 PM ET, after this run); Z.1 corporate still Q3 2026. No new coupon auctions (next: 20Y Dec 22). EWY SMA20 from TradingView is unadjusted for the Dec 15 $16.08 distribution; EWY fails raw but passes on the adjusted (~124.96) basis -- gate scored on the raw TradingView read. KOSPI 5d SMA computed from logged closes + today's watchlist close (Yahoo fetch blocked again). DFII7/20/30 not rescraped (Dec 15 vintage). NY Fed dealer inventory and MMF/SOMA/buyback modules not rescraped (stale vintages carried)."
+  "partial_note": "Refreshed all numeric v1 fields, scores, Korea gate, curve, FX, semis, credit equities, H.8 (Dec 9 NEW), RRP/SOFR/breakevens (Dec 18 NEW), HY/IG OAS and full TIPS ladder (Dec 17 NEW) and main v2 blocks. H.4.1 still Dec 16 (Dec 23 level due this week, timing may shift for the holiday); Z.1 corporate still Q3 2026. No new coupon auctions (20Y reopening tomorrow Dec 22). EWY SMA20 from TradingView is unadjusted for the Dec 15 $16.08 distribution; EWY fails raw but passes on the adjusted (~125.49) basis -- gate scored on the raw TradingView read. KOSPI 5d SMA computed from logged closes + today's watchlist close (Yahoo fetch blocked). US equity prints are early-session. NY Fed dealer inventory and MMF/SOMA/buyback modules not rescraped (stale vintages carried)."
  },
  "scores": {
   "liquidity": {
    "color": "amber",
-   "value": 53,
-   "trend_label": "Improving",
-   "trend_wk": 3,
+   "value": 54,
+   "trend_label": "Stable",
+   "trend_wk": 1,
    "decomp": [
     [
-     "H.4.1 Dec 16 (NEW): TGA $849.676B (-$17.8B w/w -- no settlement rebuild), reserves $2.996T (+$3.4B), WALCL $6.750T (+$6.6B)",
-     1
-    ],
-    [
-     "SOFR 4.17% (Dec 17, -1bp) vs IORB 4.15% -- +2bp, settlement wobble almost gone; well under the +10bp stress line",
-     1
-    ],
-    [
-     "RRP $19.502B (Dec 17) -- small rise from near-zero; net liquidity $5.881T (+$15B vs prior run)",
+     "H.4.1 Dec 16 (unchanged): TGA $849.676B, reserves $2.996T, WALCL $6.750T -- Dec 23 level due this week",
      0
     ],
     [
-     "H.8 Dec 2 (unchanged vintage; Dec 9 level tonight): bank Treasury+agency $4,866.9B, -$26.7B w/w",
-     -1
+     "SOFR 4.18% (Dec 18, +1bp) vs IORB 4.15% -- +3bp; under the +10bp stress line",
+     0
     ],
     [
-     "Treasury auctions Healthy (81/19), no new coupons",
+     "RRP $0.468B (Dec 18) -- buffer drained back to ~zero; net liquidity $5.9T (+$19B vs prior run, from RRP)",
+     0
+    ],
+    [
+     "H.8 Dec 9 (NEW): bank Treasury+agency $4,886.3B, +$17.9B w/w -- banks back to buying after the Dec 2 dip",
      1
+    ],
+    [
+     "Treasury auctions Healthy (81/19), no new coupons; 20Y tomorrow",
+     0
     ]
    ],
-   "label": "Plumbing improved at the margin: the Dec 16 H.4.1 showed the TGA falling (not rebuilding) and reserves steady near $3.0T, and SOFR is back to just 2bp over IORB. Net liquidity up ~$15B."
+   "label": "Plumbing steady: bank Treasury demand resumed (+$17.9B, H.8 Dec 9), SOFR stays a few bp over IORB, RRP back near zero. No new Fed balance-sheet data until later this week."
   },
   "credit": {
    "color": "red",
-   "value": 12,
+   "value": 24,
    "trend_label": "Improving",
-   "trend_wk": 6,
+   "trend_wk": 12,
    "decomp": [
     [
-     "HY OAS 3.89% (Dec 16, -2bp) -- first tighter print after five straight wideners, but still 39bp OVER the 3.5% trigger; IG 1.03% (flat)",
+     "HY OAS 3.71% (Dec 17, -18bp) -- largest one-day tightening in weeks; now 21bp over the 3.5% trigger (from 41bp a week ago); IG 0.99% (-4bp)",
+     3
+    ],
+    [
+     "Early Mon: ALLY 36.62 (+0.5%), CACC 456.97 (+0.6%), COF 169.97 (-0.6%), HYG 76.02 (flat) -- holding Thursday/Friday gains",
      1
     ],
     [
-     "Thu close: ALLY 35.94 (+1.87%), COF 169.27 (+3.52%), CACC 449.06 (+3.00%), HYG 76.26 (+0.24%) -- consumer credit joined the rally",
-     2
-    ],
-    [
-     "MOVE 88.6 (+0.9% today, up from 86.5 at the prior run) -- rates vol rising, still > 80",
-     -1
+     "MOVE 86.9 (-0.1% today; down from 88.6 at the prior run) -- still > 80",
+     0
     ]
    ],
-   "label": "First credit stabilisation in a week: HY OAS ticked in 2bp (3.89%) and consumer-credit names rallied 2-3.5%, after lagging Wednesday. Still well over the 3.5% trigger, and rates vol is rising -- one tighter print is not a turn."
+   "label": "Credit caught up with equities: HY OAS collapsed 18bp to 3.71% on Dec 17, IG under 1%. Two straight tighter prints -- the trend has turned, but HY is still over the 3.5% trigger."
   },
   "inflation": {
    "color": "amber",
-   "value": 53,
+   "value": 50,
    "trend_label": "Deteriorating",
-   "trend_wk": -4,
+   "trend_wk": -3,
    "decomp": [
     [
-     "Breakevens UP again: T5YIE 2.11% / T10YIE 2.13% (Dec 17, +4/+4bp) -- second straight 4bp rise",
-     -3
-    ],
-    [
-     "WTI $80.74 (-0.21% today; +0.45% vs prior run) -- oil paused; no 3% breach",
-     0
-    ],
-    [
-     "Real yields UP: DFII5 2.66% (+3bp) / DFII10 2.81% (+4bp) (Dec 16); implied live real 10Y ~2.86%",
+     "Breakevens edging up: T5YIE 2.13% / T10YIE 2.14% (Dec 18, +2/+1bp) -- slower than last week's +4bp days",
      -1
     ],
     [
-     "Gold $3,637 (-1.54%)",
+     "WTI $81.61 (+1.14% today; +1.1% vs prior run) -- no 3% day",
+     -1
+    ],
+    [
+     "Real yields UP sharply: DFII5 2.71% / DFII10 2.86% (Dec 17, +5/+5bp); whole TIPS ladder +5-6bp; implied live real 10Y ~2.88%",
+     -2
+    ],
+    [
+     "Gold $3,630 (-0.75%)",
      1
     ]
    ],
-   "label": "Breakevens kept rising (+4bp, to 2.11-2.13%) even with oil flat today -- the inflation-compensation bid is now running on its own, not just following crude. Real yields rose too. No 3% oil day."
+   "label": "The rates move is now mostly REAL-YIELD driven: TIPS yields +5bp across the ladder while breakevens rose only 1-2bp. Oil firmer (+1.1%) but under 3%. Read: real-rate pressure more than an inflation scare."
   },
   "vol": {
-   "color": "red",
-   "value": 24,
+   "color": "amber",
+   "value": 32,
    "trend_label": "Improving",
-   "trend_wk": 6,
+   "trend_wk": 8,
    "decomp": [
     [
-     "USDJPY 161.68 (+0.09%) -- below the 162 BOJ threshold for a second run, but only ~0.3 yen away",
+     "USDJPY 161.70 (-0.06%) -- just under 162 for a third run",
      0
     ],
     [
-     "MOVE 88.6 (+0.9%) -- up from 86.5; moving AWAY from 80",
-     -1
+     "MOVE 86.9 -- down from 88.6, still ~7 points over 80",
+     1
     ],
     [
-     "VIX 20.37 (Thu close) -- down 1.7pt vs prior run (22.09)",
+     "VIX 17.63 (early Mon; Fri close 17.40) -- down ~2.7pt vs prior run (20.37)",
      2
     ],
     [
-     "Thu US close: SPY +3.30%, QQQ +4.45%, SOXX +8.73%, NVDA +11.75%",
-     2
+     "US: SPY ~730 (Fri +1.1%, early Mon +0.4%); QQQ flat; SOXX -1.6% early Mon",
+     1
     ],
     [
-     "Asia Fri mixed: NI225 +1.20%, KOSPI -0.06%; JP10Y +3.7bp to 2.704%",
-     0
+     "Asia Mon strong: KOSPI +2.72%, NI225 +1.58%, Samsung +4.21%; JP10Y +4.5bp to 2.728%",
+     1
+    ],
+    [
+     "US10Y through 5% (5.020%) -- a psychological line the equity rally has not yet priced",
+     -2
     ]
    ],
-   "label": "Equity vol eased again (VIX 20.4, a second big up day), but rates vol is moving the other way (MOVE 88.6, rising) as yields climb. USDJPY holding just under 162."
+   "label": "Equity vol back to calm levels (VIX 17.6) and MOVE eased, but the 10Y has broken 5% into tomorrow's 20Y -- the main vol risk is now from rates, not equities."
   }
  },
- "regime_confidence": 42,
+ "regime_confidence": 34,
  "confidence_meta": {
   "base": 55,
-  "catalyst_within_48h": -8,
+  "catalyst_within_48h": -16,
   "move_over_80": -5,
   "scores_split_2_2": 0,
   "floor": 25,
-  "note": "Base 55% - 8% (Fri Dec 18 H.8, 4:15 PM ET -- within 48h) - 5% (MOVE 88.6 > 80) - 0 (not a 2-2 split: Liquidity, Credit and Vol improving, Inflation deteriorating) = 42%."
+  "note": "Base 55% - 16% (two catalysts within 48h: 20Y reopening Tue Dec 22; 5Y TIPS + 2Y FRN reopenings Wed Dec 23) - 5% (MOVE 86.9 > 80) - 0 (not a 2-2 split: Credit and Vol improving, Liquidity stable, Inflation deteriorating) = 34%."
  },
  "structured_conclusion": {
   "structural_liquidity": "Neutral",
   "short_term_conditions": "Improving",
   "long_term_conditions": "Restrictive",
-  "macro_trend": "Two-day equity melt-up (Thu SPY +3.3%, NVDA +11.8%, SOXX +8.7%) on top of a continuing bear move in rates: 2Y 4.826% (+6.7bp), 10Y 4.989%, 30Y 5.379%, breakevens +4bp again and MOVE rising to 88.6. Credit stabilised (HY OAS 3.89%, first tighter print) and plumbing improved (TGA down, SOFR +2bp). Risk assets and the bond market are telling different stories.",
-  "likely_rotation": "Selective, not broad risk-on: cash/short Treasuries stay core; no long duration while nominal, real and breakeven yields all rise (10Y ~1bp from 5.0%, 30Y 5.38%); inflation-linked/real-asset tilt over long-duration growth on valuation. Semis/memory rally now has partial credit confirmation (HY OAS in, consumer credit up) but not rates confirmation. Korea gate 2/3 -- EWY passes only on the distribution-adjusted SMA20; no adds until the raw read clears.",
+  "macro_trend": "Risk-on in equities and credit (HY OAS -18bp to 3.71%, VIX 17.6, KOSPI +2.7%) colliding with a real-yield-driven bond selloff: US10Y through 5% (5.020%), 30Y 5.409%, TIPS +5bp across the ladder, into tomorrow's 20Y reopening. Breakevens only +1-2bp -- this is real-rate pressure, not an inflation panic.",
+  "likely_rotation": "Equity/credit risk can be held but not chased: cash/short Treasuries stay core; no long duration with the 10Y through 5% and real yields rising; quality over long-duration growth. Credit confirmation is now real (HY OAS 3.71%) -- if the 20Y clears cleanly, semis/memory and Korea adds come back on the table. Korea gate 2/3 -- EWY passes only the distribution-adjusted SMA20.",
   "risk_level": "High",
-  "next_catalyst": "Fri Dec 18 H.8 (Dec 9 level) 4:15 PM ET -- today (0 days); 20Y reopening Dec 22 -- 4 days; 5Y TIPS + 2Y FRN reopenings Dec 23 -- 5 days",
-  "korea_gate": "2/3 -- EWY 128.78 < SMA20 138.63 FAILS (raw TradingView read; distribution-adjusted SMA20 ~124.96 would PASS); USDKRW 1,344.82 < 1,530 passes; KOSPI 5,150.49 > 5d SMA 5,097.03 PASSES"
+  "next_catalyst": "Tue Dec 22: 20Y bond reopening (912810UZ9), 1:00 PM ET -- 1 day; Wed Dec 23: 5Y TIPS + 2Y FRN reopenings -- 2 days; H.4.1 (Dec 23 level) later this week",
+  "korea_gate": "2/3 -- EWY 126.88 < SMA20 138.35 FAILS (raw TradingView read; distribution-adjusted SMA20 ~125.49 would PASS); USDKRW 1,334.35 < 1,530 passes; KOSPI 5,290.35 > 5d SMA 5,128.85 PASSES"
  },
- "bias": "Improving for risk assets, deteriorating for duration since Thursday's pre-open run. Thursday's session was a much larger rally than Wednesday's (SPY +3.3%, QQQ +4.5%, SOXX +8.7%, NVDA +11.8%), VIX fell to 20.4, and this time credit took part: HY OAS printed its first tighter level in six (3.89%) and ALLY/COF/CACC rose 2-3.5%. Plumbing also eased -- the Dec 16 H.4.1 showed the TGA falling $18B with reserves steady at ~$3.0T, and SOFR is only 2bp over IORB. Against that: the curve sold off a second day (2Y 4.83%, 10Y 4.99%, 30Y 5.38%), breakevens rose another 4bp without help from oil, real yields rose, and MOVE climbed to 88.6. Read: equity and credit stress has eased meaningfully from Tuesday's lows, but rates are tightening financial conditions from the other side; risk level stays High until MOVE and yields stop rising.",
+ "bias": "Improving for equity and credit risk, deteriorating for duration since Friday's run. Credit has now confirmed the equity rally -- HY OAS fell 18bp to 3.71% (Dec 17), IG under 1%, VIX back to 17.6, MOVE eased to 86.9, and Asia rallied hard Monday (KOSPI +2.7%). Bank Treasury demand resumed (+$17.9B, H.8 Dec 9). Against that: the 10Y has broken through 5% (5.020%) and the 30Y is at 5.41%, ~9bp from the 5.5% stress line, driven mainly by real yields (TIPS +5bp across the ladder) rather than breakevens. Read: financial conditions have eased meaningfully from last Tuesday's lows on the credit/equity side, but the long end is tightening them from the other side going into tomorrow's 20Y -- risk level stays High until that auction clears.",
  "counterargs": {
   "supporting": [
-   "Broad equity rally: SPY +3.30%, QQQ +4.45%, SOXX +8.73%, NVDA +11.75%, DRAM +7.25% (Thu close); VIX 20.37",
-   "Credit joined: HY OAS 3.89% (-2bp, first tighter print in six); ALLY +1.87%, COF +3.52%, CACC +3.00%, HYG +0.24%",
-   "Plumbing better: TGA -$17.8B (Dec 16 H.4.1), reserves $2.996T, net liquidity +$15B; SOFR only +2bp over IORB",
-   "USDJPY 161.68 still under 162; USDKRW 1,345 firm; EWY +4.25% clears its distribution-adjusted SMA20",
-   "Auctions Healthy 81/19; no tails, low dealer take"
+   "Credit confirmed: HY OAS 3.71% (Dec 17, -18bp), IG 0.99% (-4bp) -- second straight tighter print",
+   "Vol calmer: VIX 17.63 (from 20.37), MOVE 86.9 (from 88.6)",
+   "Equities holding gains: SPY ~730 (Fri +1.1%), NVDA ~141.7; Asia Mon KOSPI +2.72%, NI225 +1.58%, Samsung +4.21%",
+   "Bank demand back: H.8 Dec 9 +$17.9B w/w; auctions Healthy 81/19; SOFR only +3bp over IORB",
+   "USDKRW 1,334 (-0.6%), DXY 106.11 (-0.3%); EWY clears its distribution-adjusted SMA20"
   ],
   "against": [
-   "Rates sold off a second day: 2Y 4.826% (+6.7bp), 10Y 4.989% (+4.2bp, ~1bp from 5%), 30Y 5.379% (+3.4bp, ~12bp under 5.5%)",
-   "Breakevens +4bp again (T5YIE 2.11%, T10YIE 2.13%) with oil flat -- inflation compensation rising on its own",
-   "Real yields up: DFII5 2.66% (+3bp), DFII10 2.81% (+4bp); implied live real 10Y ~2.86%",
-   "MOVE 88.6 and rising -- rates vol moving away from 80",
-   "HY OAS still 39bp over the 3.5% trigger; EWY still under its raw SMA20; JP10Y 2.70% (+3.7bp)"
+   "US10Y THROUGH 5% (5.020%, +3.1bp vs prior run); 30Y 5.409% (~9bp under 5.5%) into the Dec 22 20Y",
+   "Real yields up hard: DFII5 2.71%, DFII10 2.86% (+5bp), DFII30 3.24% -- implied live real 10Y ~2.88%",
+   "MOVE 86.9 still > 80; JP10Y 2.728% (+4.5bp) still grinding up",
+   "Semis wobbling early Mon (SOXX -1.6%, DRAM fell ~5.5% Fri); QQQ flat",
+   "HY OAS still 21bp over 3.5%; EWY under its raw SMA20; RRP buffer at ~zero"
   ],
-  "read": "The equity rally now has partial confirmation from credit and plumbing, which makes it more than Wednesday's positioning bounce -- but it is happening against a bond market that keeps selling off with rising breakevens, real yields and MOVE. That combination (equities up hard, yields and breakevens up) is closer to an inflation-reacceleration / reflation tape than a liquidity-expansion one, and it leaves long-duration equities exposed if the 10Y crosses 5% or the Dec 22 20Y tails. Group C (credit) is still active though easing; Group B (MOVE) is active and worsening; Group A (Treasury layer) is clean. A durable turn needs HY OAS back under 3.5% and MOVE back toward 80; a turn worse would be 10Y through 5% with a soft 20Y, or 30Y toward 5.5%."
+  "read": "Credit's 18bp rally turns last week's equity bounce into a broader risk-on move -- that is a genuine improvement. But it is happening while real yields push the 10Y through 5%, which is the classic setup for a valuation shock in long-duration equities if the 20Y tails tomorrow. The yield rise is real-rate driven (breakevens only +1-2bp), matching the James framework read: not CPI panic, real-rate pressure. Group C (credit) is close to switching off; Group B (MOVE) still active; Group A (Treasury layer) clean but about to be tested. Good outcome: 20Y clears with low dealer take, MOVE under 85, HY OAS under 3.5% -- relief confirmed. Bad outcome: 20Y tails, 30Y through 5.5%."
  },
  "trade_table": [
   {
    "theme": "Long-End Treasuries (30Y)",
-   "signal": "30Y 5.379% (+3.4bp vs prior run) -- ~12bp below 5.5%; 10Y 4.989% (+4.2bp, ~1bp from 5%); 2Y 4.826% (+6.7bp); TLT 80.25 (-0.40% Thu)",
+   "signal": "10Y 5.020% (+3.1bp vs prior run) -- THROUGH 5%; 30Y 5.409% (+3.0bp, ~9bp below 5.5%); 2Y 4.848% (+2.2bp); TLT 79.93 (-0.51% early Mon)",
    "signal_color": "red",
    "conviction": 3,
    "horizon": "days",
-   "rationale": "Second bear day with breakevens and real yields both rising -- long duration still offside."
+   "rationale": "Real-yield-driven selloff into the 20Y reopening -- long duration offside."
   },
   {
    "theme": "Credit",
-   "signal": "HY OAS 3.89% (Dec 16 -- -2bp, still 39bp OVER 3.5%), IG 1.03%, HYG 76.26 (+0.24%), CACC 449.06 (+3.00%), ALLY 35.94 (+1.87%), COF 169.27 (+3.52%) (Thu close)",
+   "signal": "HY OAS 3.71% (Dec 17 -- -18bp, 21bp OVER 3.5%), IG 0.99%, HYG 76.02, CACC 456.97, ALLY 36.62, COF 169.97 (early Mon)",
    "signal_color": "red",
    "conviction": 3,
    "horizon": "days",
-   "rationale": "First tighter OAS print in six; consumer credit joined the rally."
+   "rationale": "Two straight tighter prints; credit now confirming the equity rally."
   },
   {
    "theme": "Rates Vol (MOVE/VIX)",
-   "signal": "MOVE 88.60 (+0.9%; up from 86.5 at prior run), VIX 20.37 (Thu close; -1.7pt vs prior run)",
+   "signal": "MOVE 86.93 (-0.1%; down from 88.6 at prior run), VIX 17.63 (early Mon; -2.7pt vs prior run)",
    "signal_color": "red",
    "conviction": 3,
    "horizon": "days",
-   "rationale": "Equity vol easing, rates vol rising -- divergence."
+   "rationale": "Both vol gauges easing; MOVE still over 80."
   },
   {
    "theme": "Korea / Asia Risk",
-   "signal": "Gate CLOSED 2/3 -- EWY 128.78 < SMA20 138.63 (adj. SMA20 ~124.96 -- passes adjusted); USDKRW 1,344.82 < 1,530; KOSPI 5,150.49 > 5d SMA 5,097.03",
+   "signal": "Gate CLOSED 2/3 -- EWY 126.88 < SMA20 138.35 (adj. SMA20 ~125.49 -- passes adjusted); USDKRW 1,334.35 < 1,530; KOSPI 5,290.35 > 5d SMA 5,128.85",
    "signal_color": "red",
    "conviction": 3,
    "horizon": "days",
-   "rationale": "EWY +4.25% clears the distribution-adjusted SMA20 but not the raw TradingView read; one condition from open."
+   "rationale": "KOSPI +2.72%; EWY passes adjusted, fails raw."
   },
   {
    "theme": "USDJPY / BOJ",
-   "signal": "USDJPY 161.68 (+0.09%) -- below 162; JP10Y 2.704% (+3.7bp); NI225 +1.20%; DXY 106.28 (+0.24%)",
+   "signal": "USDJPY 161.70 (-0.06%) -- below 162; JP10Y 2.728% (+4.5bp); NI225 +1.58%; DXY 106.11 (-0.31%)",
    "signal_color": "red",
    "conviction": 3,
    "horizon": "days",
-   "rationale": "Yen steady just under the threshold; JGB yields still grinding higher."
+   "rationale": "Yen pinned just under the threshold; JGB yields still rising."
   },
   {
    "theme": "Liquidity (H.4.1)",
-   "signal": "Net liquidity $5.881T (Dec 16 H.4.1, RRP Dec 17); reserves $2.996T; TGA $849.676B (-$17.8B); SOFR 4.17% vs IORB 4.15% (+2bp, Dec 17); RRP $19.502B",
-   "signal_color": "green",
+   "signal": "Net liquidity $5.9T (Dec 16 H.4.1, RRP Dec 18); reserves $2.996T; TGA $849.676B; SOFR 4.18% vs IORB 4.15% (+3bp, Dec 18); RRP $0.468B",
+   "signal_color": "amber",
    "conviction": 3,
    "horizon": "days",
-   "rationale": "No settlement TGA rebuild; repo spread almost back to normal."
+   "rationale": "Stable; RRP buffer back at zero."
   },
   {
    "theme": "Treasury Auctions",
-   "signal": "HEALTHY -- no new coupons since the Dec 10 30Y reopening (5.300%, BTC 2.57, dealer 8.12%, indirect 70.68%); next: 20Y reopening Dec 22, 5Y TIPS reopening + 2Y FRN Dec 23",
+   "signal": "HEALTHY -- no new coupons since the Dec 10 30Y reopening (5.300%, BTC 2.57, dealer 8.12%, indirect 70.68%); 20Y reopening TOMORROW Dec 22 with the 10Y through 5%; 5Y TIPS + 2Y FRN Dec 23",
    "signal_color": "green",
    "conviction": 3,
    "horizon": "weeks",
@@ -210,19 +214,37 @@
   },
   {
    "theme": "Bank & Corporate Treasury Demand",
-   "signal": "Bank H.8 Dec 2 $4,866.9B (-$26.7B w/w; unchanged vintage); corporate Z.1 Q3 2026 $248.0B (+$26.9B q/q)",
+   "signal": "Bank H.8 Dec 9 $4,886.3B (+$17.9B w/w -- NEW); corporate Z.1 Q3 2026 $248.0B (+$26.9B q/q)",
    "signal_color": "amber",
    "conviction": 2,
    "horizon": "weeks",
-   "rationale": "No new data; next H.8 (Dec 9 level) tonight, after this run."
+   "rationale": "Bank buying resumed after the Dec 2 dip."
   }
  ],
  "catalysts": [
   {
-   "date": "Dec 18",
-   "days": 0,
-   "event": "H.8 (Dec 9 level), 4:15 PM ET",
-   "note": "Does bank Treasury demand resume after the Dec 2 dip?",
+   "date": "Dec 22",
+   "days": 1,
+   "event": "20Y bond reopening (912810UZ9), 1:00 PM ET",
+   "note": "First coupon test with the 10Y through 5% and the 30Y ~9bp from 5.5%. A tail / high dealer take would be the first Group A signal.",
+   "stars": 3,
+   "type": "Auction",
+   "type_color": "grey"
+  },
+  {
+   "date": "Dec 23",
+   "days": 2,
+   "event": "5Y TIPS reopening (91282CRR4) + 2Y FRN reopening",
+   "note": "Real-yield demand test with DFII5 at 2.71% and rising.",
+   "stars": 2,
+   "type": "Auction",
+   "type_color": "grey"
+  },
+  {
+   "date": "This week",
+   "days": 3,
+   "event": "H.4.1 (Dec 23 level) -- release timing may shift for the Dec 25 holiday",
+   "note": "Reserves/TGA into year-end.",
    "stars": 1,
    "type": "Data",
    "type_color": "grey"
@@ -231,7 +253,7 @@
    "date": "Ongoing",
    "days": 0,
    "event": "US10Y vs 5.00% / MOVE",
-   "note": "10Y 4.989% is ~1bp from 5%; MOVE rising (88.6). A clean break with breakevens rising would pressure long-duration equities after the two-day rally.",
+   "note": "10Y 5.020% -- through 5%. Holding above it with MOVE rising would pressure the equity rally.",
    "stars": 2,
    "type": "Rates",
    "type_color": "grey"
@@ -240,27 +262,18 @@
    "date": "Ongoing",
    "days": 0,
    "event": "JGB yields / USDJPY around 162",
-   "note": "USDJPY 161.68, ~0.3 yen under 162; JP10Y 2.704% and rising.",
+   "note": "USDJPY 161.70, ~0.3 yen under 162; JP10Y 2.728% and rising.",
    "stars": 1,
    "type": "FX",
    "type_color": "grey"
   },
   {
-   "date": "Dec 22",
-   "days": 4,
-   "event": "20Y bond reopening (912810UZ9)",
-   "note": "First coupon test after the refunding; 30Y ~12bp from 5.5% into it.",
-   "stars": 2,
-   "type": "Auction",
-   "type_color": "grey"
-  },
-  {
-   "date": "Dec 23",
-   "days": 5,
-   "event": "5Y TIPS reopening (91282CRR4) + 2Y FRN reopening",
-   "note": "Real-yield demand test with DFII5 2.66% and breakevens rising.",
+   "date": "Dec 31",
+   "days": 10,
+   "event": "Year-end funding / SOFR",
+   "note": "Watch SOFR vs IORB into the year-end turn with RRP at ~zero.",
    "stars": 1,
-   "type": "Auction",
+   "type": "Data",
    "type_color": "grey"
   }
  ],
@@ -268,229 +281,229 @@
   "walcl_b": 6749.679,
   "tga_b": 849.676,
   "tga_color": "green",
-  "tga_delta": "$849.676B (Dec 16 H.4.1, -$17.8B w/w -- NEW; no settlement rebuild)",
+  "tga_delta": "$849.676B (Dec 16 H.4.1, -$17.8B w/w; unchanged vintage)",
   "reserves_t": 2.996,
   "reserves_color": "green",
-  "reserves_delta": "$2.996T (Dec 16 H.4.1, +$3.4B w/w -- NEW)",
-  "rrp_b": 19.502,
+  "reserves_delta": "$2.996T (Dec 16 H.4.1, +$3.4B w/w; unchanged vintage)",
+  "rrp_b": 0.468,
   "rrp_color": "amber",
-  "rrp_delta": "$19.502B (Dec 17, +$9.6B) -- small rise, buffer still thin",
-  "sofr_pct": 4.17,
-  "sofr_color": "green",
-  "sofr_delta": "4.17% (Dec 17, -1bp)",
-  "sofr_iorb_bps": 2,
-  "sofr_iorb_note": "SOFR 4.17% vs IORB 4.15% (+2bp) on Dec 17 -- down from +5bp on the Dec 15 settlement/tax date; well below the +10bp stress line.",
+  "rrp_delta": "$0.468B (Dec 18, -$19.0B) -- buffer back at ~zero",
+  "sofr_pct": 4.18,
+  "sofr_color": "amber",
+  "sofr_delta": "4.18% (Dec 18, +1bp)",
+  "sofr_iorb_bps": 3,
+  "sofr_iorb_note": "SOFR 4.18% vs IORB 4.15% (+3bp) on Dec 18 -- a few bp above IORB; well below the +10bp stress line. Watch into year-end with RRP empty.",
   "iorb_pct": 4.15,
   "iorb_delta": "4.15% (since Dec 10)",
-  "net_liquidity_t": 5.881,
+  "net_liquidity_t": 5.9,
   "walcl_delta": "$6.750T (Dec 16 H.4.1, +$6.6B w/w)"
  },
  "duration": {
-  "tlt": 80.25,
+  "tlt": 79.93,
   "tlt_color": "red",
-  "tlt_delta": "-0.40% (Thu close)",
-  "shy": 81.09,
+  "tlt_delta": "-0.51% (early Mon)",
+  "shy": 81.07,
   "shy_color": "amber",
-  "shy_delta": "-0.33% (Thu close)",
-  "tlt_shy_ratio": 0.99,
-  "hyg": 76.26,
+  "shy_delta": "-0.05% (early Mon)",
+  "tlt_shy_ratio": 0.986,
+  "hyg": 76.02,
   "hyg_color": "amber",
-  "hyg_delta": "+0.24% (Thu close)",
-  "move": 88.6,
+  "hyg_delta": "-0.03% (early Mon)",
+  "move": 86.93,
   "move_color": "red",
-  "move_delta": "88.6 (+0.9%, from 86.5 at the prior run) -- ~9 points over the 80 line and rising",
-  "t10yie": 2.13,
-  "t10yie_color": "red",
-  "t10yie_delta": "2.13% (Dec 17, +4bp)",
-  "real_yield": 2.859
+  "move_delta": "86.9 (-0.1%, from 88.6 at the prior run) -- ~7 points over the 80 line",
+  "t10yie": 2.14,
+  "t10yie_color": "amber",
+  "t10yie_delta": "2.14% (Dec 18, +1bp)",
+  "real_yield": 2.88
  },
  "duration_score": {
-  "score": -3,
-  "label": "NEGATIVE -- SECOND BEAR DAY (2Y +6.7BP, 10Y +4.2BP TO 4.99%) WITH BREAKEVENS AND REAL YIELDS BOTH RISING; MOVE 88.6 AND CLIMBING; CREDIT STABILISING (HY OAS 3.89%)",
-  "note": "Since the prior run: 3M +0.6, 6M +1.2, 2Y +6.7, 5Y +5.2, 10Y +4.2, 30Y +3.4bp. DFII5 2.66% / DFII10 2.81% (Dec 16, +3/+4bp); T5YIE 2.11% / T10YIE 2.13% (Dec 17, +4/+4bp). Implied live real 10Y ~2.86% (~5bp over official DFII10). Real-2Y proxy 1.806% (2Y 4.826% - EXPINF2YR 3.02%, Dec model) -- up ~7bp. James framework: nominal 2Y rising with the modeled expectation flat = front-end real-rate pressure ('not CPI panic, real-rate pressure'), now alongside rising market breakevens. Watch signal: 2Y is moving UP, not down -- no cuts/growth-scare transition. Credit calmer, so this is not the recession-type duration case."
+  "score": -4,
+  "label": "NEGATIVE -- 10Y THROUGH 5% (5.020%), 30Y 5.409%; REAL YIELDS +5BP ACROSS THE TIPS LADDER, BREAKEVENS ONLY +1-2BP; 20Y REOPENING TOMORROW; CREDIT CALM (HY OAS 3.71%)",
+  "note": "Since the prior run: 3M +1.7, 6M +2.3, 2Y +2.2, 5Y +2.9, 10Y +3.1, 30Y +3.0bp. DFII5 2.71% / DFII10 2.86% (Dec 17, +5/+5bp); T5YIE 2.13% / T10YIE 2.14% (Dec 18, +2/+1bp). Implied live real 10Y ~2.88%. Real-2Y proxy 1.828% (2Y 4.848% - EXPINF2YR 3.02%, Dec model) -- up ~2bp. James framework: the move is now real-rate dominated -- 'Not CPI panic. Real-rate pressure.' Nominal 2Y still rising (no cuts/growth-scare transition). Chain in play: sticky front end -> rising real yields -> pressure on high-beta equities, but USD/Asia FX are NOT stressed (DXY -0.3%, USDKRW -0.6%), so the chain is only partly transmitting. Credit calm, so this is not the recession-type duration case."
  },
  "breakevens": {
-  "dfii5": 2.66,
-  "dfii10": 2.81,
-  "t5yie": 2.11,
-  "t10yie": 2.13,
+  "dfii5": 2.71,
+  "dfii10": 2.86,
+  "t5yie": 2.13,
+  "t10yie": 2.14,
   "expinf2yr": 3.02,
-  "source_note": "DFII5 2.66% / DFII10 2.81% -- TradingView watchlist, matching FRED Dec 16 print (+3/+4bp). T5YIE 2.11%, T10YIE 2.13% (Dec 17, +4/+4bp). EXPINF2YR 3.02% (Dec monthly model). DFII7/DFII20/DFII30 not rescraped (Dec 15: 2.69% / 3.01% / 3.16%)."
+  "source_note": "DFII5 2.71% / DFII10 2.86% -- TradingView watchlist, matching FRED Dec 17 print (+5/+5bp). T5YIE 2.13%, T10YIE 2.14% (Dec 18, +2/+1bp). EXPINF2YR 3.02% (Dec monthly model). DFII7 2.78% / DFII20 3.10% / DFII30 3.24% (Dec 17)."
  },
  "credit": {
-  "hy_oas": 3.89,
+  "hy_oas": 3.71,
   "hy_oas_color": "red",
-  "hy_oas_delta": "3.89% (Dec 16 FRED print, -2bp) -- first tighter print after five wideners; still 39bp ABOVE the 3.5% trigger",
-  "ig_oas": 1.03,
-  "ig_oas_color": "amber",
-  "ig_oas_delta": "1.03% (Dec 16, flat)",
-  "ally": 35.94,
+  "hy_oas_delta": "3.71% (Dec 17 FRED print, -18bp) -- second straight tighter print; 21bp ABOVE the 3.5% trigger",
+  "ig_oas": 0.99,
+  "ig_oas_color": "green",
+  "ig_oas_delta": "0.99% (Dec 17, -4bp)",
+  "ally": 36.62,
   "ally_color": "green",
-  "ally_delta": "+1.87% (Thu close)",
-  "cacc": 449.06,
+  "ally_delta": "+0.52% (early Mon)",
+  "cacc": 456.97,
   "cacc_color": "green",
-  "cacc_delta": "+3.00% (Thu close)",
-  "cof": 169.27,
-  "cof_color": "green",
-  "cof_delta": "+3.52% (Thu close)",
-  "hyg": 76.26,
-  "hyg_delta": "+0.24% (Thu close)",
+  "cacc_delta": "+0.59% (early Mon)",
+  "cof": 169.97,
+  "cof_color": "amber",
+  "cof_delta": "-0.57% (early Mon)",
+  "hyg": 76.02,
+  "hyg_delta": "-0.03% (early Mon)",
   "hyg_color": "amber"
  },
  "curve": {
-  "us03my": 4.398,
-  "us06my": 4.611,
-  "us02y": 4.826,
-  "us05y": 4.829,
-  "us10y": 4.989,
-  "us30y": 5.379,
+  "us03my": 4.415,
+  "us06my": 4.634,
+  "us02y": 4.848,
+  "us05y": 4.858,
+  "us10y": 5.02,
+  "us30y": 5.409,
   "deltas": {
    "us03my": {
-    "level": 4.398,
-    "chg_1d_bps": 0.1,
-    "chg_since_prior_run_bps": 0.6
+    "level": 4.415,
+    "chg_1d_bps": 0.9,
+    "chg_since_prior_run_bps": 1.7
    },
    "us06my": {
-    "level": 4.611,
-    "chg_1d_bps": -0.4,
-    "chg_since_prior_run_bps": 1.2
+    "level": 4.634,
+    "chg_1d_bps": 1.3,
+    "chg_since_prior_run_bps": 2.3
    },
    "us02y": {
-    "level": 4.826,
-    "chg_1d_bps": 0.9,
-    "chg_since_prior_run_bps": 6.7
+    "level": 4.848,
+    "chg_1d_bps": 2.6,
+    "chg_since_prior_run_bps": 2.2
    },
    "us05y": {
-    "level": 4.829,
-    "chg_1d_bps": 0.0,
-    "chg_since_prior_run_bps": 5.2
+    "level": 4.858,
+    "chg_1d_bps": 3.3,
+    "chg_since_prior_run_bps": 2.9
    },
    "us10y": {
-    "level": 4.989,
-    "chg_1d_bps": 0.0,
-    "chg_since_prior_run_bps": 4.2
+    "level": 5.02,
+    "chg_1d_bps": 3.5,
+    "chg_since_prior_run_bps": 3.1
    },
    "us30y": {
-    "level": 5.379,
-    "chg_1d_bps": 0.6,
-    "chg_since_prior_run_bps": 3.4
+    "level": 5.409,
+    "chg_1d_bps": 3.4,
+    "chg_since_prior_run_bps": 3.0
    }
   },
-  "spread_2s10s": 0.163,
-  "spread_3m10y": 0.591,
-  "spread_2s30s": 0.553,
-  "real_10y": 2.859,
-  "real_2y_proxy": 1.806,
-  "us_japan_spread_bps": 228,
-  "topology": "Fri Dec 18 (15:08 CET): 3M +0.6, 6M +1.2, 2Y +6.7, 5Y +5.2, 10Y +4.2, 30Y +3.4bp vs the prior run -- bear FLATTENING led by 2Y/5Y; bills anchored. 2s10s 16.3bp (from 18.8), 2s30s 55.3bp (from 58.6).",
-  "topology_interp": "BEAR FLATTENER vs Thursday's pre-open run (2Y/5Y +5-7bp, 10Y +4bp, 30Y +3bp) -- the second straight selloff, now front-end led. Breakevens +4bp and TIPS real yields +3-4bp, so it is both inflation compensation and real yield. 10Y at 4.989% is testing 5%. Not STRESS/FISCAL: 30Y 5.379% (~12bp under 5.5%), no auction tails, SOFR-IORB +2bp."
+  "spread_2s10s": 0.172,
+  "spread_3m10y": 0.605,
+  "spread_2s30s": 0.561,
+  "real_10y": 2.88,
+  "real_2y_proxy": 1.828,
+  "us_japan_spread_bps": 229,
+  "topology": "Mon Dec 21 (15:46 CET): 3M +1.7, 6M +2.3, 2Y +2.2, 5Y +2.9, 10Y +3.1, 30Y +3.0bp vs the prior run -- bear STEEPENING in the belly/long end; 10Y through 5%. 2s10s 17.2bp (from 16.3), 2s30s 56.1bp (from 55.3).",
+  "topology_interp": "BEAR STEEPENER vs Friday's run (2Y +2bp, 5Y-30Y +3bp) -- a third straight selloff, now led by the long end and driven by real yields (TIPS +5bp) rather than breakevens. 10Y 5.020% is through 5%. Not yet STRESS/FISCAL: 30Y 5.409% (~9bp under 5.5%), no auction tails, SOFR-IORB +3bp -- tomorrow's 20Y is the test."
  },
  "fx": {
-  "dxy": 106.279,
+  "dxy": 106.113,
   "dxy_color": "amber",
-  "dxy_delta": "+0.24% today (flat vs prior run)",
-  "usdjpy": 161.682,
+  "dxy_delta": "-0.31% today (-0.2% vs prior run)",
+  "usdjpy": 161.704,
   "usdjpy_alert": false,
-  "usdjpy_note": "USDJPY 161.68 (+0.09%) -- below the 162 BOJ threshold for a second run, ~0.3 yen under it",
-  "usdkrw": 1344.82,
-  "usdkrw_note": "USDKRW 1,344.82 (+0.37% today) -- well below the 1,530 BOK watch level",
+  "usdjpy_note": "USDJPY 161.70 (-0.06%) -- below the 162 BOJ threshold for a third run, ~0.3 yen under it",
+  "usdkrw": 1334.35,
+  "usdkrw_note": "USDKRW 1,334.35 (-0.64% today) -- won firmer, well below the 1,530 BOK watch level",
   "usdkrw_pass": true,
-  "usdcny": 6.7025,
-  "jp10y": 2.704,
-  "ni225": 60482.13,
-  "us_japan_spread_bps": 228,
-  "japan_note": "JP10Y 2.704% (+3.7bp, after +10.5bp yesterday); NI225 60,482 (+1.20%, Fri close). US-Japan 10Y spread 228bp (from 227) -- roughly stable."
+  "usdcny": 6.705,
+  "jp10y": 2.728,
+  "ni225": 61438.54,
+  "us_japan_spread_bps": 229,
+  "japan_note": "JP10Y 2.728% (+4.5bp); NI225 61,439 (+1.58%, Mon close). US-Japan 10Y spread 229bp (from 228) -- stable."
  },
  "korea_gate": {
   "status": "closed",
   "conditions_met": 2,
-  "ewy": 128.78,
+  "ewy": 126.88,
   "ewy_pass": false,
-  "ewy_sma20": 138.63,
-  "usdkrw": 1344.82,
+  "ewy_sma20": 138.35,
+  "usdkrw": 1334.35,
   "usdkrw_pass": true,
   "usdkrw_threshold": 1530,
-  "kospi": 5150.49,
+  "kospi": 5290.35,
   "kospi_pass": true,
-  "kospi_sma5": 5097.03,
-  "kospi_threshold": 5097.03,
-  "note": "Gate CLOSED 2/3: EWY 128.78 (Thu close, +4.25%) vs TradingView SMA20 138.63 -- FAIL on the raw read. The SMA20 is unadjusted for the $16.08 distribution (ex Dec 15); distribution-adjusted it is ~124.96 and EWY now PASSES that by ~$3.82 -- the gate is scored on the raw TradingView read, so it stays closed, but on an economic basis EWY has reclaimed trend. USDKRW 1,344.82 passes (<1,530). KOSPI 5,150.49 (-0.06% Fri) is ABOVE its 5-day SMA 5,097.03 -- PASS (closes Dec 14-18: 5,131.24 / 5,010.04 / 5,039.70 / 5,153.67 / 5,150.49 -- logged closes + today's watchlist; Yahoo fetch blocked). One condition (EWY raw) from open."
+  "kospi_sma5": 5128.85,
+  "kospi_threshold": 5128.85,
+  "note": "Gate CLOSED 2/3: EWY 126.88 (early Mon, +1.20%; Fri close ~125.38) vs TradingView SMA20 138.35 -- FAIL on the raw read. The SMA20 is unadjusted for the $16.08 distribution (ex Dec 15); distribution-adjusted it is ~125.49 and EWY PASSES that by ~$1.39 -- gate scored on the raw read, so it stays closed. USDKRW 1,334.35 passes (<1,530). KOSPI 5,290.35 (+2.72% Mon) is ABOVE its 5-day SMA 5,128.85 -- PASS (closes Dec 15-21: 5,010.04 / 5,039.70 / 5,153.67 / 5,150.49 / 5,290.35 -- logged closes + today's watchlist; Yahoo fetch blocked). One condition (EWY raw) from open; the raw SMA20 will converge on the adjusted level as pre-distribution days roll off (~Jan 12)."
  },
  "semis": {
-  "soxx": 148.78,
-  "soxx_color": "green",
-  "soxx_delta": "+8.73% (Thu close)",
-  "qqq": 667.39,
+  "soxx": 146.32,
+  "soxx_color": "amber",
+  "soxx_delta": "-1.63% (early Mon; Fri ~flat at 148.74)",
+  "qqq": 676.32,
   "qqq_color": "green",
-  "qqq_delta": "+4.45% (Thu close)",
-  "spy": 719.14,
+  "qqq_delta": "-0.23% (early Mon; Fri +1.6% to 677.90)",
+  "spy": 730.46,
   "spy_color": "green",
-  "spy_delta": "+3.30% (Thu close)",
-  "soxx_spy_ratio": 0.207
+  "spy_delta": "+0.42% (early Mon; Fri +1.1% to 727.39)",
+  "soxx_spy_ratio": 0.2
  },
  "chain": [
   {
    "ticker": "DRAM",
-   "price": 44.4,
-   "color": "green",
-   "delta": "+7.25% (Thu close)",
-   "note": "Memory ETF up another 7%+ (two-day ~+15%); Seoul Fri flat: SK Hynix +0.08% to 1,225,000, Samsung -0.50% to 178,100."
+   "price": 41.81,
+   "color": "amber",
+   "delta": "-0.36% (early Mon; Fri ~-5.5% to 41.96)",
+   "note": "Memory ETF gave back about a third of its two-day surge on Friday; Seoul Mon strong: SK Hynix +1.80% to 1,247,000, Samsung +4.21% to 185,600."
   },
   {
    "ticker": "NVDA",
-   "price": 137.77,
+   "price": 141.67,
    "color": "green",
-   "delta": "+11.75% (Thu close)",
-   "note": "NVDA 137.77 -- +11.75% on the day, ~+16% from Tuesday's closing low (119.22)."
+   "delta": "+0.32% (early Mon; Fri +2.5% to 141.22)",
+   "note": "NVDA 141.67 -- extended Thursday's +11.75% with another ~2.5% Friday; ~+19% from last Tuesday's low."
   }
  ],
- "chain_note": "Only DRAM and NVDA are present in the watchlist; CRDO, ASX, GLW, LITE, AMKR, MU, APH, POWI, EOSE remain removed. US prices are Thu Dec 17 closes (pre-open Fri run).",
+ "chain_note": "Only DRAM and NVDA are present in the watchlist; CRDO, ASX, GLW, LITE, AMKR, MU, APH, POWI, EOSE remain removed. US prices are early-session Mon Dec 21 (run ~15 minutes after the open).",
  "crosschecks": {
   "oil": {
-   "value": 80.74,
+   "value": 81.61,
    "color": "amber",
-   "delta": "-0.21% today",
-   "note": "WTI $80.74, -0.21% (+0.45% vs prior run) -- oil paused after two ~2.6% gains; no 3% day. Breakevens still rose 4bp, so the inflation-compensation bid is not just oil-driven now."
+   "delta": "+1.14% today",
+   "note": "WTI $81.61, +1.14% (+1.1% vs prior run) -- firmer but well under the 3% threshold. Breakevens only +1-2bp, so the rates move is a real-yield story, not oil-led inflation."
   },
   "gold": {
-   "value": 3636.88,
+   "value": 3630.09,
    "color": "amber",
-   "delta": "-1.54% today",
-   "note": "Gold $3,637 (-1.5%) -- lower as real yields rose (DFII10 +4bp) and DXY firmed slightly."
+   "delta": "-0.75% today",
+   "note": "Gold $3,630 (-0.75%) -- softer as real yields rise (DFII10 2.86%), despite a weaker dollar."
   },
   "vix": {
-   "value": 20.37,
-   "color": "amber",
-   "delta": "-1.72pt vs prior run (Thu close)",
-   "note": "VIX 20.37 -- down from 22.09 on Thursday's broad rally; MOVE 88.6 moving the other way."
+   "value": 17.63,
+   "color": "green",
+   "delta": "-2.74pt vs prior run (early Mon)",
+   "note": "VIX 17.63 -- back below 20 (Fri close 17.40); MOVE 86.9 also easing."
   }
  },
  "sector_rotation": {
   "best_fit": "inflation_reacceleration",
-  "second_fit": "liquidity_shock",
+  "second_fit": "liquidity_expansion",
   "confidence": "Low",
-  "current_regime": "Equity melt-up with a bear move in rates: SPY +3.3%, semis +8.7%, credit stabilising -- while yields, breakevens and real yields all rise and MOVE climbs",
+  "current_regime": "Risk-on in equities and credit (HY OAS 3.71%, VIX 17.6) with a real-yield-driven bond selloff (10Y through 5%)",
   "regime_scores": {
-   "inflation_reacceleration": 22,
-   "liquidity_shock": 18,
-   "liquidity_expansion": 17,
-   "recession": 13,
-   "disinflationary_slowdown": 12
+   "inflation_reacceleration": 21,
+   "liquidity_expansion": 20,
+   "liquidity_shock": 15,
+   "recession": 11,
+   "disinflationary_slowdown": 10
   },
-  "mixed_signals": "Explicitly mixed. Inflation Reacceleration takes the lead: yields up a second day, breakevens +4bp again (now without oil's help), equities rallying -- a reflation-type tape. Liquidity Shock fades but stays second on rising yields and MOVE 88.6, with HY OAS still over trigger. Liquidity Expansion gains on the equity/credit rally and the TGA drawdown, but real yields RISING and the dollar firm argue against it. Recession and Disinflationary Slowdown lose ground (2Y up, breakevens up, credit tighter).",
+  "mixed_signals": "Explicitly mixed, now a two-horse race. Inflation Reacceleration keeps the lead on rising yields, firmer oil and equities up -- but breakevens slowed to +1-2bp, so it is weakening. Liquidity Expansion closes in: credit tightened sharply, VIX < 20, dollar softer, Asia strong -- but REAL yields are rising hard, which is the opposite of that regime's signature. Liquidity Shock fades (credit and dollar both improved). Recession and Disinflationary Slowdown are out (2Y rising, credit tight).",
   "actionable_output": {
-   "current_tactical_leaders": "Cash/short Treasuries; no long duration with 10Y testing 5% and breakevens rising; prefer real assets/value over long-duration growth on valuation; semis/memory rally has credit but not rates confirmation; no Korea adds until EWY clears its raw SMA20 (passes adjusted).",
-   "leaders_if_confirmed": "If HY OAS keeps tightening toward 3.5% and MOVE eases toward 80 with the 10Y holding under 5%, re-open Korea/memory adds. If breakevens keep rising with oil >3%, tilt to energy/value/financials. If the 10Y breaks 5% with a weak 20Y (Dec 22) or 30Y toward 5.5%, go fully to cash/short-duration Treasuries."
+   "current_tactical_leaders": "Cash/short Treasuries core; hold existing equity/credit risk but do not add into the 20Y with the 10Y through 5%; quality balance sheets over long-duration growth; no Korea adds until EWY clears its raw SMA20 (passes adjusted).",
+   "leaders_if_confirmed": "If the 20Y clears cleanly (low dealer take, no tail) and the 10Y slips back under 5% with HY OAS under 3.5%, re-open semis/memory and Korea adds (Liquidity Expansion). If breakevens re-accelerate with oil >3%, tilt to energy/value/financials. If the 20Y tails and the 30Y moves through 5.5%, go fully to cash/short-duration Treasuries."
   }
  },
  "changed_today": [
-  "Thu US rally, much bigger than Wed: SPY +3.30%, QQQ +4.45%, SOXX +8.73%, NVDA +11.75%, DRAM +7.25%; VIX 20.37 (-1.7pt)",
-  "Curve sold off a second day: 2Y +6.7bp to 4.826%, 10Y +4.2bp to 4.989% (~1bp from 5%), 30Y +3.4bp to 5.379%",
-  "Breakevens +4bp again (T5YIE 2.11%, T10YIE 2.13%, Dec 17) with oil flat ($80.74); DFII5/DFII10 +3/+4bp (2.66%/2.81%)",
-  "HY OAS 3.89% (Dec 16, -2bp) -- first tighter print after five wideners; ALLY +1.87%, COF +3.52%, CACC +3.00%",
-  "H.4.1 Dec 16 (NEW): TGA $849.676B (-$17.8B), reserves $2.996T; net liquidity $5.881T (+$15B)",
-  "SOFR 4.17% (Dec 17) -- +2bp over IORB, from +3bp; MOVE 88.6 (up from 86.5)",
-  "EWY +4.25% to 128.78 -- clears distribution-adjusted SMA20 (~124.96) but not the raw TradingView SMA20 138.63; Korea gate stays 2/3"
+  "US10Y THROUGH 5%: 5.020% (+3.1bp vs prior run); 30Y 5.409% (+3.0bp, ~9bp from 5.5%); 2Y 4.848% (+2.2bp)",
+  "Real yields +5bp across the TIPS ladder (DFII5 2.71%, DFII10 2.86%, DFII30 3.24%, Dec 17); breakevens only +2/+1bp (2.13%/2.14%, Dec 18)",
+  "HY OAS 3.71% (Dec 17, -18bp) -- second tighter print, now 21bp over trigger; IG 0.99%",
+  "VIX 17.63 (from 20.37); MOVE 86.9 (from 88.6); SPY Fri +1.1%, ~730 early Mon; DRAM -5.5% Fri",
+  "H.8 Dec 9 (NEW): bank Treasury+agency $4,886.3B (+$17.9B w/w) -- banks buying again",
+  "RRP drained to $0.468B; SOFR 4.18% (+3bp over IORB); net liquidity $5.9T",
+  "Asia Mon: KOSPI +2.72% to 5,290 (over 5d SMA 5,129), Samsung +4.2%, NI225 +1.6%; Korea gate stays 2/3 (EWY passes adjusted, fails raw SMA20)"
  ],
  "section_horizons": {
   "plumbing": "structural",
@@ -505,17 +518,17 @@
  },
  "treasury_auctions": {
   "meta": {
-   "last_updated": "2026-12-18T14:25:00.000Z",
+   "last_updated": "2026-12-21T15:05:00.000Z",
    "source": "TreasuryDirect TA_WS (securities/search)",
    "status": "ok",
-   "methodology_note": "Checked TreasuryDirect TA_WS 2026-12-18: no new Note/Bond/TIPS auctions since Dec 10; scores carried forward. Shares are % of total accepted incl. SOMA/noncompetitive.",
-   "checked": "2026-12-18"
+   "methodology_note": "Checked TreasuryDirect TA_WS 2026-12-21: no new Note/Bond/TIPS auctions since Dec 10; scores carried forward. Shares are % of total accepted incl. SOMA/noncompetitive.",
+   "checked": "2026-12-21"
   },
   "state": "Healthy",
   "state_since": "2026-10-08",
   "absorption_score": 81,
   "dealer_stress_score": 19,
-  "sofr_iorb_bps": 2,
+  "sofr_iorb_bps": 3,
   "latest_settled_auctions": [
    {
     "cusip": "912810UY2",
@@ -637,34 +650,34 @@
    "dealer_pressure": false,
    "repo_confirmation": false
   },
-  "narrative": "No new coupon auctions since the Dec 10 30Y reopening (5.300%, BTC 2.57, dealer 8.12%, indirect 70.68%), so absorption 81 / dealer stress 19 carry forward and the module stays HEALTHY. Repo has normalised after the Dec 15 settlement/tax-date spike: SOFR 4.17% on Dec 17, 2bp over IORB 4.15% (from +5bp), and the Dec 16 H.4.1 showed the TGA falling $17.8B with reserves steady at $2.996T. Yields rose again (10Y 4.989%, 30Y 5.379%) with breakevens and real yields both up -- this is DURATION REPRICING (inflation compensation plus real yield), not TREASURY INTERMEDIATION STRESS: no auction tails, dealer take low, repo calm. Transmission flags all false. Next test: the 20Y reopening on Dec 22 with the 10Y at the 5% line and the 30Y ~12bp from 5.5%.",
+  "narrative": "No new coupon auctions since the Dec 10 30Y reopening (5.300%, BTC 2.57, dealer 8.12%, indirect 70.68%), so absorption 81 / dealer stress 19 carry forward and the module stays HEALTHY. Repo is calm: SOFR 4.18% on Dec 18, 3bp over IORB, with RRP drained to ~zero -- worth watching into year-end but well under the +10bp line. Bank demand resumed (+$17.9B, H.8 Dec 9). Yields have broken higher (10Y 5.020%, 30Y 5.409%), driven by real yields -- this is still DURATION REPRICING, not TREASURY INTERMEDIATION STRESS: no tails, dealer take low, repo normal. Transmission flags all false. Tomorrow's 20Y reopening is the first coupon auction with the 10Y through 5%; a tail or a jump in dealer take there would be the first evidence of intermediation stress.",
   "pending": [],
   "iorb_pct": 4.15,
-  "sofr_pct": 4.17,
+  "sofr_pct": 4.18,
   "tail_bps": null
  },
  "v2": {
   "regime_header": {
-   "label": "EQUITY MELT-UP VS BOND SELLOFF -- SPY +3.3%, SEMIS +8.7%, HY OAS FIRST TIGHTER PRINT; BUT 10Y 4.99% (+4BP), BREAKEVENS +4BP, MOVE 88.6 RISING; KOREA GATE 2/3",
+   "label": "CREDIT CONFIRMS THE RALLY (HY OAS 3.71%, -18BP; VIX 17.6) -- BUT 10Y THROUGH 5% ON REAL YIELDS (TIPS +5BP) INTO TOMORROW'S 20Y; KOREA GATE 2/3",
    "state_confidence": "MEDIUM",
    "mechanism_confidence": "MEDIUM",
    "confidence_level": "STATE: MEDIUM / MECHANISM: MEDIUM",
    "confidence_level_legacy": "MEDIUM",
    "provisional": true,
-   "one_liner": "Fri Dec 18 (15:08 CET): Thu close SPY +3.3%, QQQ +4.5%, SOXX +8.7%, NVDA +11.8%; VIX 20.4. 2Y 4.826% (+6.7bp), 10Y 4.989%, 30Y 5.379%. Breakevens 2.11/2.13% (+4bp); WTI $80.74. HY OAS 3.89% (-2bp). TGA $849.7B (-$17.8B). SOFR 4.17% vs IORB 4.15%. MOVE 88.6. USDJPY 161.68."
+   "one_liner": "Mon Dec 21 (15:46 CET): 10Y 5.020% (+3.1bp), 30Y 5.409%, 2Y 4.848%. DFII5/10 2.71/2.86% (+5bp); breakevens 2.13/2.14%. HY OAS 3.71% (-18bp), IG 0.99%. VIX 17.6, MOVE 86.9. SPY ~730. KOSPI +2.7%. Bank H.8 +$17.9B. SOFR 4.18% vs IORB 4.15%. USDJPY 161.70. 20Y reopening Dec 22."
   },
   "master_scores": {
    "liquidity_resilience": {
-    "value": 53,
+    "value": 54,
     "bucket": "MODERATE",
-    "label": "HOLDING / IMPROVING -- RESERVES $2.996T (DEC 16); TGA -$17.8B; SOFR +2BP OVER IORB; BANK DEMAND DIPPED (H.8 DEC 2); AUCTIONS HEALTHY"
+    "label": "HOLDING -- RESERVES $2.996T (DEC 16); SOFR +3BP OVER IORB; RRP ~ZERO; BANK DEMAND BACK (+$17.9B, H.8 DEC 9); AUCTIONS HEALTHY"
    },
    "monetary_restrictiveness": {
-    "value": 84,
+    "value": 86,
     "bucket": "HIGH",
-    "label": "HIGH AND RISING -- FED FUNDS 4.00-4.25%; 2Y 4.826%, 10Y 4.989%, 30Y 5.379%; DFII5 2.66%, DFII10 2.81%; BREAKEVENS 2.11-2.13%; MOVE 88.6"
+    "label": "HIGH AND RISING -- FED FUNDS 4.00-4.25%; 2Y 4.848%, 10Y 5.020% (THROUGH 5%), 30Y 5.409%; DFII5 2.71%, DFII10 2.86%; MOVE 86.9"
    },
-   "system_regime": "CONTROLLED TIGHTENING / LIQUIDITY PROTECTED -- TREASURY LAYER CLEAN (SOFR-IORB +2BP, AUCTIONS STRONG, TGA DOWN); CREDIT STABILISING BUT OVER TRIGGER (HY OAS 3.89%); YIELDS, BREAKEVENS AND MOVE (88.6) RISING; EQUITY STRESS RELIEVED",
+   "system_regime": "CONTROLLED TIGHTENING / LIQUIDITY PROTECTED -- TREASURY LAYER CLEAN (SOFR-IORB +3BP, AUCTIONS STRONG) BUT 10Y THROUGH 5% ON REAL YIELDS INTO THE 20Y; CREDIT RALLYING (HY OAS 3.71%, NEAR TRIGGER); EQUITY VOL CALM (VIX 17.6), MOVE 86.9",
    "regime_matrix_note": "LOW restrictiveness + HIGH resilience = Liquidity-Driven Risk-On · HIGH+HIGH = Controlled Tightening/Liquidity Protected · HIGH+LOW = Liquidity Contraction/Risk-Off · LOW+LOW = Weak/Transitional."
   },
   "transmission": {
@@ -678,107 +691,107 @@
     "FX / Japan"
    ],
    "monetary_restrictiveness": {
-    "state": "HIGH -- SECOND BEAR DAY, FRONT-END LED; BREAKEVENS AND REAL YIELDS BOTH RISING",
+    "state": "HIGH -- THIRD BEAR DAY; 10Y THROUGH 5%; REAL-YIELD DRIVEN",
     "bullets": [
-     "Fed funds 4.00-4.25% (Dec 9 hike); IORB 4.15%; SOFR 4.17% (Dec 17)",
-     "US02Y 4.826% (+6.7bp vs prior run), US10Y 4.989% (+4.2bp), US30Y 5.379% (+3.4bp) -- ~12bp under 5.5%; 2s10s 16.3bp",
-     "DFII5 2.66% / DFII10 2.81% (Dec 16, +3/+4bp); T5YIE 2.11% / T10YIE 2.13% (Dec 17, +4/+4bp); implied live real 10Y ~2.86%",
-     "DXY 106.28 (+0.24%); USDJPY 161.68 (under 162); JP10Y 2.704% (+3.7bp)"
+     "Fed funds 4.00-4.25% (Dec 9 hike); IORB 4.15%; SOFR 4.18% (Dec 18)",
+     "US02Y 4.848% (+2.2bp vs prior run), US10Y 5.020% (+3.1bp), US30Y 5.409% (+3.0bp) -- ~9bp under 5.5%; 2s10s 17.2bp",
+     "DFII5 2.71% / DFII10 2.86% (Dec 17, +5/+5bp); T5YIE 2.13% / T10YIE 2.14% (Dec 18, +2/+1bp); implied live real 10Y ~2.88%",
+     "DXY 106.11 (-0.31%); USDJPY 161.70 (under 162); JP10Y 2.728% (+4.5bp)"
     ],
-    "note": "Real-2Y proxy (US02Y - EXPINF2YR 3.02%, Dec) is 1.806% (+7bp). James framework: nominal 2Y rising with a flat modeled expectation = front-end real-rate pressure -- 'not CPI panic, real-rate pressure' -- with market breakevens also rising. Watch signal: the 2Y is moving up, not down -- no cuts/growth-scare transition."
+    "note": "Real-2Y proxy (US02Y - EXPINF2YR 3.02%, Dec) is 1.828% (+2bp). James framework: 'Not CPI panic. Real-rate pressure.' -- TIPS yields +5bp vs breakevens +1-2bp. Watch signal: nominal 2Y still rising, so no cuts/growth-scare transition. Chain: sticky front end -> rising real yields -> but USD firm/Asia FX stress is NOT happening (DXY and USDKRW lower), so the equity hit is so far contained."
    },
    "shock_absorbers": {
-    "state": "CONFIRMED / STRONG AUCTION ABSORPTION; BANK AND CORPORATE DEMAND CONFIRMED (NO NEW VINTAGE)",
+    "state": "CONFIRMED / STRONG AUCTION ABSORPTION; BANK DEMAND RESUMED (H.8 DEC 9); CORPORATE CONFIRMED (Q3)",
     "bullets": [
      "MMF assets $7.93T -- CONFIRMED, not rescraped this run (ICI, stale vintage)",
-     "Bank demand CONFIRMED: $4,866.9B Treasury+agency (H.8 Dec 2, unchanged vintage, Dec 9 level tonight), -$26.7B w/w -- first decline after five weekly adds, still ~$108B above the Sep 30 low; corporate demand CONFIRMED (low frequency): $248.0B (Z.1 Q3 2026, +$26.9B q/q, +12.2%)",
+     "Bank demand CONFIRMED: $4,886.3B Treasury+agency (H.8 Dec 9, NEW), +$17.9B w/w -- buying resumed after the Dec 2 dip (Dec 2 revised to $4,868.4B); corporate demand CONFIRMED (low frequency): $248.0B (Z.1 Q3 2026, +$26.9B q/q, +12.2%)",
      "Treasury buybacks: not rescraped this run",
-     "Auctions: Dec refunding complete and settled Dec 15 -- 30Y reopening dealer 8.12% / indirect 70.68%, 10Y dealer 3.98%, 3Y indirect 69.47%; no new coupons since"
+     "Auctions: Dec refunding complete and settled Dec 15 -- 30Y reopening dealer 8.12% / indirect 70.68%, 10Y dealer 3.98%, 3Y indirect 69.47%; next: 20Y Dec 22"
     ]
    },
    "market_liquidity_outcome": {
-    "state": "REPO NORMALISING (+2BP OVER IORB); TGA DOWN, RESERVES $3.0T; CREDIT STABILISING (HY OAS 3.89%), MOVE 88.6 RISING",
+    "state": "REPO CALM (+3BP OVER IORB); RRP ~ZERO; CREDIT RALLYING (HY OAS 3.71%); MOVE 86.9 EASING",
     "bullets": [
-     "Dec 16 H.4.1 (NEW): WALCL $6.750T, TGA $849.676B (-$17.8B), reserves $2.996T; net liquidity $5.881T (RRP Dec 17)",
-     "RRP $19.502B (Dec 17); SOFR 4.17% vs IORB 4.15% (+2bp, Dec 17)",
-     "MOVE 88.60 (+0.9%); HY OAS 3.89% (Dec 16, -2bp), IG 1.03%"
+     "Dec 16 H.4.1 (unchanged): WALCL $6.750T, TGA $849.676B, reserves $2.996T; net liquidity $5.9T (RRP Dec 18)",
+     "RRP $0.468B (Dec 18); SOFR 4.18% vs IORB 4.15% (+3bp, Dec 18)",
+     "MOVE 86.93; HY OAS 3.71% (Dec 17, -18bp), IG 0.99%"
     ]
    },
    "market_impact": {
-    "state": "BROAD EQUITY RALLY LED BY SEMIS; CREDIT JOINS; RATES SELL OFF; USDJPY < 162; KOREA GATE 2/3",
+    "state": "EQUITIES HOLD GAINS; CREDIT CONFIRMS; ASIA STRONG; LONG END SELLS OFF; KOREA GATE 2/3",
     "bullets": [
-     "US Thu close: SPY +3.30%, QQQ +4.45%, SOXX +8.73%, DRAM +7.25%, NVDA +11.75%; ALLY +1.87%, COF +3.52%, CACC +3.00%; TLT -0.40%, HYG +0.24%",
-     "Asia Fri: KOSPI -0.06% to 5,150.49 (over 5d SMA 5,097.03), SK Hynix +0.08%, Samsung -0.50%, NI225 +1.20%; USDKRW 1,344.82; EWY +4.25% (Thu)",
-     "Oil $80.74 (-0.21%), gold $3,637 (-1.54%), DXY 106.28; USDJPY 161.68; JP10Y 2.704%"
+     "US: Fri close SPY 727.39 (+1.1%), QQQ 677.90 (+1.6%), NVDA 141.22 (+2.5%), DRAM 41.96 (-5.5%); early Mon SPY 730.46, QQQ 676.32, SOXX -1.6%; TLT 79.93",
+     "Asia Mon: KOSPI +2.72% to 5,290.35 (over 5d SMA 5,128.85), SK Hynix +1.80%, Samsung +4.21%, NI225 +1.58%; USDKRW 1,334.35 (-0.64%); EWY 126.88",
+     "Oil $81.61 (+1.14%), gold $3,630 (-0.75%), DXY 106.11; USDJPY 161.70; JP10Y 2.728%"
     ]
    },
-   "bottom_line": "Equity and credit stress eased further -- SPY +3.3%, NVDA +11.8%, VIX 20.4, HY OAS in 2bp and consumer credit up 2-3.5% -- and plumbing improved (TGA down $18B, SOFR +2bp over IORB). But the rates layer is tightening from the other side: a second day of selling took the 10Y to 4.99% with breakevens and real yields both rising and MOVE climbing to 88.6. Group B (MOVE) is active and worsening; Group C (HY OAS 3.89%) active but easing; Group A clean. What would change the read: 10Y through 5% or 30Y toward 5.5% with a weak 20Y (Dec 22) (toward risk-off); HY OAS under 3.5% with MOVE toward 80 and EWY over its raw SMA20 (relief confirmed)."
+   "bottom_line": "Credit has now confirmed the equity rally -- HY OAS -18bp to 3.71%, IG under 1%, VIX 17.6, MOVE easing, bank Treasury demand back -- which is a real improvement in the risk layer. But the long end is going the other way: the 10Y has broken 5% and the 30Y is ~9bp from 5.5%, driven by real yields, on the eve of the 20Y reopening. Group C (credit) nearly off; Group B (MOVE 86.9) active; Group A clean but about to be tested. What would change the read: a 20Y tail / high dealer take with 30Y toward 5.5% (toward risk-off); a clean 20Y, 10Y back under 5%, HY OAS under 3.5% and MOVE under 85 (relief confirmed)."
   },
   "curve_topology": {
-   "classification": "BEAR FLATTENER VS PRIOR RUN (2Y +6.7BP, 10Y +4.2BP, 30Y +3.4BP) -- 2Y 4.826%, 10Y 4.989%, 30Y 5.379%; BREAKEVENS +4BP, TIPS +3-4BP",
+   "classification": "BEAR STEEPENER VS PRIOR RUN (2Y +2.2BP, 10Y +3.1BP, 30Y +3.0BP) -- 10Y 5.020% THROUGH 5%; REAL YIELDS +5BP, BREAKEVENS +1-2BP",
    "points": {
-    "us03my": 4.398,
-    "us06my": 4.611,
-    "us02y": 4.826,
-    "us05y": 4.829,
-    "us10y": 4.989,
-    "us30y": 5.379
+    "us03my": 4.415,
+    "us06my": 4.634,
+    "us02y": 4.848,
+    "us05y": 4.858,
+    "us10y": 5.02,
+    "us30y": 5.409
    },
    "deltas": {
     "us03my": {
-     "level": 4.398,
-     "chg_1d_bps": 0.1,
-     "chg_since_prior_run_bps": 0.6,
+     "level": 4.415,
+     "chg_1d_bps": 0.9,
+     "chg_since_prior_run_bps": 1.7,
      "chg_1w_bps": null
     },
     "us06my": {
-     "level": 4.611,
-     "chg_1d_bps": -0.4,
-     "chg_since_prior_run_bps": 1.2,
+     "level": 4.634,
+     "chg_1d_bps": 1.3,
+     "chg_since_prior_run_bps": 2.3,
      "chg_1w_bps": null
     },
     "us02y": {
-     "level": 4.826,
-     "chg_1d_bps": 0.9,
-     "chg_since_prior_run_bps": 6.7,
+     "level": 4.848,
+     "chg_1d_bps": 2.6,
+     "chg_since_prior_run_bps": 2.2,
      "chg_1w_bps": null
     },
     "us05y": {
-     "level": 4.829,
-     "chg_1d_bps": 0.0,
-     "chg_since_prior_run_bps": 5.2,
+     "level": 4.858,
+     "chg_1d_bps": 3.3,
+     "chg_since_prior_run_bps": 2.9,
      "chg_1w_bps": null
     },
     "us10y": {
-     "level": 4.989,
-     "chg_1d_bps": 0.0,
-     "chg_since_prior_run_bps": 4.2,
+     "level": 5.02,
+     "chg_1d_bps": 3.5,
+     "chg_since_prior_run_bps": 3.1,
      "chg_1w_bps": null
     },
     "us30y": {
-     "level": 5.379,
-     "chg_1d_bps": 0.6,
-     "chg_since_prior_run_bps": 3.4,
+     "level": 5.409,
+     "chg_1d_bps": 3.4,
+     "chg_since_prior_run_bps": 3.0,
      "chg_1w_bps": null
     }
    },
-   "spread_2s10s": 0.163,
-   "spread_2s30s": 0.553,
-   "interpretation": "Since the prior run: 3M +0.6, 6M +1.2, 2Y +6.7, 5Y +5.2, 10Y +4.2, 30Y +3.4bp -- a second bear move, this time led by 2Y/5Y, with bills anchored. Breakevens and real yields both rose, so it is a broad repricing of inflation compensation and real rates alongside the equity rally. Not STRESS/FISCAL (no tails, 30Y under 5.5%, SOFR-IORB +2bp), but 10Y at the 5% line and MOVE 88.6 keep it on watch.",
-   "so_what": "2s10s 16.3bp (from 18.8), 2s30s 55.3bp (from 58.6). 10Y 4.989% ~1bp from 5%; 30Y 5.379% ~12bp from 5.5%; next long-end test is the 20Y reopening Dec 22."
+   "spread_2s10s": 0.172,
+   "spread_2s30s": 0.561,
+   "interpretation": "Since the prior run: 3M +1.7, 6M +2.3, 2Y +2.2, 5Y +2.9, 10Y +3.1, 30Y +3.0bp -- third straight selloff, now led by the belly and long end, with the 10Y through 5%. Driven by real yields (TIPS +5bp) rather than breakevens. Not STRESS/FISCAL yet (no tails, 30Y under 5.5%, SOFR-IORB +3bp); the 20Y reopening tomorrow is the test.",
+   "so_what": "2s10s 17.2bp (from 16.3), 2s30s 56.1bp (from 55.3). 10Y 5.020% through 5%; 30Y 5.409% ~9bp from 5.5% into the Dec 22 20Y."
   },
   "real_yield_breakeven": {
-   "as_of": "2026-12-18 (TIPS DFII5/10 = Dec 16 print; breakevens Dec 17)",
-   "as_of_note": "DFII5 2.66% / DFII10 2.81% (FRED Dec 16); DFII7 2.69% / DFII20 3.01% / DFII30 3.16% (Dec 15, not rescraped); T5YIE 2.11% / T10YIE 2.13% (Dec 17).",
-   "nominal_10y": 4.989,
-   "breakeven_10y": 2.13,
-   "breakeven_5y": 2.11,
+   "as_of": "2026-12-21 (TIPS ladder = Dec 17 print; breakevens Dec 18)",
+   "as_of_note": "DFII5 2.71% / DFII7 2.78% / DFII10 2.86% / DFII20 3.10% / DFII30 3.24% (FRED Dec 17); T5YIE 2.13% / T10YIE 2.14% (Dec 18).",
+   "nominal_10y": 5.02,
+   "breakeven_10y": 2.14,
+   "breakeven_5y": 2.13,
    "breakeven_20y_30y_note": "FRED does not publish official 20Y/30Y breakeven series (only 5Y and 10Y). Implied 20Y/30Y breakevens (DGS-DFII) are not shown here to avoid presenting an unofficial derived figure as an official one.",
-   "classification": "REAL YIELDS UP +3-4BP (DEC 16); BREAKEVENS +4BP (DEC 17) -- IMPLIED LIVE REAL 10Y ~2.86%",
-   "comparison_period": "vs the prior run (Dec 17)",
+   "classification": "REAL YIELDS +5BP ACROSS THE LADDER (DEC 17); BREAKEVENS +1-2BP (DEC 18) -- IMPLIED LIVE REAL 10Y ~2.88%",
+   "comparison_period": "vs the prior run (Dec 18)",
    "data_mismatch": false,
    "source": "TradingView live watchlist (DFII5/DFII10/T5YIE/T10YIE) + live US10Y",
-   "so_what": "Both legs rose: real yields (DFII5 2.66%, DFII10 2.81%) and breakevens (2.11-2.13%). US10Y 4.989% less T10YIE 2.13% implies a live 10Y real yield of ~2.86% -- roughly flat vs the prior run's implied level but now confirmed by the official print. Rising breakevens with oil flat means inflation compensation is being bid on its own.",
+   "so_what": "The selloff has rotated from breakevens to real yields: TIPS +5bp everywhere (DFII10 2.86%, DFII30 3.24%) while breakevens added only 1-2bp. US10Y 5.020% less T10YIE 2.14% implies a live 10Y real yield of ~2.88%. Rising real yields with calm breakevens is the James-framework 'real-rate pressure' case -- the one that hurts long-duration equities most.",
    "ladder": [
     {
      "tenor": "2Y",
@@ -790,54 +803,54 @@
     },
     {
      "tenor": "5Y",
-     "real": 2.66,
+     "real": 2.71,
      "role": "PRIMARY",
-     "chg_1d_bps": 3,
+     "chg_1d_bps": 5,
      "chg_1w_bps": null,
-     "note": "DFII5 (Dec 16 print)"
+     "note": "DFII5 (Dec 17 print)"
     },
     {
      "tenor": "7Y",
-     "real": 2.69,
+     "real": 2.78,
      "role": "secondary",
-     "chg_1d_bps": 0,
+     "chg_1d_bps": 6,
      "chg_1w_bps": null,
-     "note": "DFII7 (Dec 15 print)"
+     "note": "DFII7 (Dec 17 print)"
     },
     {
      "tenor": "10Y",
-     "real": 2.81,
+     "real": 2.86,
      "role": "CONFIRMATION",
-     "chg_1d_bps": 4,
+     "chg_1d_bps": 5,
      "chg_1w_bps": null,
-     "note": "DFII10 (Dec 16 print)"
+     "note": "DFII10 (Dec 17 print)"
     },
     {
      "tenor": "20Y",
-     "real": 3.01,
+     "real": 3.1,
      "role": "secondary",
-     "chg_1d_bps": 0,
+     "chg_1d_bps": 5,
      "chg_1w_bps": null,
-     "note": "DFII20 (Dec 15 print)"
+     "note": "DFII20 (Dec 17 print)"
     },
     {
      "tenor": "30Y",
-     "real": 3.16,
+     "real": 3.24,
      "role": "secondary",
-     "chg_1d_bps": 1,
+     "chg_1d_bps": 5,
      "chg_1w_bps": null,
-     "note": "DFII30 (Dec 15 print)"
+     "note": "DFII30 (Dec 17 print)"
     }
    ],
    "label_intraday": "INTRADAY / MARKET ESTIMATE",
    "label_official": "OFFICIAL DAILY CLASSIFICATION",
    "intraday_market_estimate": {
-    "nominal_10y": 4.989,
-    "breakeven_10y_live": 2.13,
-    "implied_real_10y": 2.859,
+    "nominal_10y": 5.02,
+    "breakeven_10y_live": 2.14,
+    "implied_real_10y": 2.88,
     "source": "TradingView US10Y + T10YIE",
-    "vs_official_real_10y_bps": 4.9,
-    "note": "US10Y 4.989% less T10YIE 2.13% implies a 10Y real yield of ~2.86%, ~5bp over DFII10 2.81% (Dec 16)."
+    "vs_official_real_10y_bps": 2.0,
+    "note": "US10Y 5.020% less T10YIE 2.14% implies a 10Y real yield of ~2.88%, ~2bp over DFII10 2.86% (Dec 17)."
    }
   },
   "structural_demand": {
@@ -872,11 +885,11 @@
    },
    "banks_corporates": {
     "bank": {
-     "as_of": "2026-12-02",
-     "value_b": 4866.9,
-     "wow_change_b": -26.7,
-     "off_recent_high_pct": -0.54,
-     "note": "Dec 2 vintage (H.8, NEW): -$26.7B (-0.54%) w/w to $4,866.9B -- first decline after five straight weekly adds (Nov 25 revised to $4,893.6B, the local high); still ~$108B above the Sep 30 low ($4,758.4B). Includes agency securities. Next H.8 (Dec 9 level) Fri Dec 18, 4:15 PM ET.",
+     "as_of": "2026-12-09",
+     "value_b": 4886.3,
+     "wow_change_b": 17.9,
+     "off_recent_high_pct": -0.17,
+     "note": "Dec 9 vintage (H.8, released Dec 18, NEW): +$17.9B (+0.37%) w/w to $4,886.3B -- buying resumed after the Dec 2 dip (Dec 2 revised to $4,868.4B; Nov 25 revised local high $4,894.5B, now just 0.17% away); ~$128B above the Sep 30 low ($4,758.4B). Includes agency securities. Next H.8 (Dec 16 level) due this week (holiday timing may shift).",
      "source": "FRED H.8 (TASACBW027SBOG), weekly",
      "status": "CONFIRMED"
     },
@@ -889,7 +902,7 @@
      "source": "FRED Z.1 Financial Accounts (TSABSNNCB), quarterly",
      "note": "Q3 2026: $248.0B, +$26.9B (+12.2%) q/q -- reversed two straight declines; highest level in the recent series (Q4 2025 $237.5B, Q1 2026 $228.7B, Q2 2026 $221.1B). Same vintage as the prior run. Next Z.1 (Q4) ~Mar 2027."
     },
-    "note": "Bank demand CONFIRMED weekly (H.8 Dec 2: $4,866.9B, -$26.7B w/w -- first dip after five adds; unchanged vintage, Dec 9 level tonight); corporate demand CONFIRMED quarterly (Q3 2026 $248.0B, +12.2% q/q). The full Dec refunding cleared with low dealer take and settled Dec 15."
+    "note": "Bank demand CONFIRMED weekly (H.8 Dec 9: $4,886.3B, +$17.9B w/w -- buying resumed after the Dec 2 dip, Dec 2 revised to $4,868.4B); corporate demand CONFIRMED quarterly (Q3 2026 $248.0B, +12.2% q/q). The full Dec refunding cleared with low dealer take and settled Dec 15."
    },
    "soma": {
     "status": "CONFIRMED",
@@ -899,9 +912,9 @@
     "status": "PARTIALLY CONFIRMED",
     "note": "Buyback operation cadence confirmed live and active (46 ops YTD 2026, most recent 2026-08-25) — this is Treasury buying back existing issues, not new issuance mix. Net bill/coupon/CMB issuance mix itself still requires the quarterly refunding financing tables and is not yet wired as a standalone series."
    },
-   "demand_vs_supply_read": "CONFIRMED AND HEALTHY AT AUCTION -- MMF buyer base large ($7.93T AUM, stale vintage); SOMA/FIMA CONFIRMED; bank demand CONFIRMED (H.8 Dec 2 $4,866.9B, -$26.7B w/w -- first dip after five straight adds); corporate demand CONFIRMED, quarterly/lagged, and rising (Q3 2026 $248.0B, +12.2% q/q). Dec refunding: 3Y (BTC 2.74, dealer 7.8%, indirect 69.5%), 10Y (BTC 2.64, dealer 4.0%, indirect 73.0%), 30Y (BTC 2.57, dealer 8.1%, indirect 70.7%) -- all strong, the 30Y one day after a Fed hike; settled Dec 15. Net flow-level MMF Treasury purchases remain PENDING DATA.",
+   "demand_vs_supply_read": "CONFIRMED AND HEALTHY AT AUCTION -- MMF buyer base large ($7.93T AUM, stale vintage); SOMA/FIMA CONFIRMED; bank demand CONFIRMED (H.8 Dec 9 $4,886.3B, +$17.9B w/w -- buying resumed after the Dec 2 dip); corporate demand CONFIRMED, quarterly/lagged, and rising (Q3 2026 $248.0B, +12.2% q/q). Dec refunding: 3Y (BTC 2.74, dealer 7.8%, indirect 69.5%), 10Y (BTC 2.64, dealer 4.0%, indirect 73.0%), 30Y (BTC 2.57, dealer 8.1%, indirect 70.7%) -- all strong, the 30Y one day after a Fed hike; settled Dec 15. Net flow-level MMF Treasury purchases remain PENDING DATA.",
    "status": "PARTIALLY CONFIRMED",
-   "status_note": "SOMA, bank and corporate demand are wired and CONFIRMED (bank on the NEW Dec 2 weekly vintage; corporate on the Q3 2026 quarterly vintage). Module remains PARTIALLY CONFIRMED overall only because MMF net Treasury purchases are still unwired; the Dec refunding (3Y/10Y/30Y) cleared strongly."
+   "status_note": "SOMA, bank and corporate demand are wired and CONFIRMED (bank on the NEW Dec 9 weekly vintage; corporate on the Q3 2026 quarterly vintage). Module remains PARTIALLY CONFIRMED overall only because MMF net Treasury purchases are still unwired; the Dec refunding (3Y/10Y/30Y) cleared strongly."
   },
   "shock_absorbers_table": [
    {
@@ -947,13 +960,13 @@
    {
     "name": "Bank demand",
     "status_type": "CONFIRMED",
-    "current_read": "Bank Treasury+agency holdings $4,866.9B (H.8 Dec 2), -$26.7B w/w -- first decline after five straight weekly adds (Nov 25 revised local high $4,893.6B); still ~$108B above the $4,758.4B Sep 30 low. Includes agency debt.",
+    "current_read": "Bank Treasury+agency holdings $4,886.3B (H.8 Dec 9), +$17.9B w/w -- buying resumed after the Dec 2 dip (revised $4,868.4B); within 0.2% of the Nov 25 local high ($4,894.5B), ~$128B above the $4,758.4B Sep 30 low. Includes agency debt.",
     "confidence": "HIGH",
-    "trend": "Paused after a five-week build",
+    "trend": "Rising again after a one-week pause",
     "source": "FRED H.8 (TASACBW027SBOG), weekly",
-    "last_updated": "2026-12-14 (Dec 2 vintage)",
+    "last_updated": "2026-12-21 (Dec 9 vintage)",
     "frequency": "Weekly (Wed level)",
-    "note": "Bundles Treasury with agency debt. Next H.8 (Dec 9 level) 4:15 PM ET Fri Dec 18."
+    "note": "Bundles Treasury with agency debt. Next H.8 (Dec 16 level) this week; holiday timing may shift."
    },
    {
     "name": "Corporate demand",
@@ -1456,52 +1469,52 @@
   ],
   "next_key_events": [
    {
-    "date": "Dec 18",
-    "day": "Fri",
-    "event": "H.8 (Dec 9 level)",
-    "time_et": "4:15 PM",
-    "why": "Does bank Treasury demand resume after the Dec 2 dip?"
-   },
-   {
-    "date": "Ongoing",
-    "day": "--",
-    "event": "US10Y vs 5% / MOVE",
-    "time_et": "--",
-    "why": "10Y 4.989% ~1bp from 5% with MOVE rising -- a break would test the two-day equity rally."
-   },
-   {
-    "date": "Ongoing",
-    "day": "--",
-    "event": "JGB yields / USDJPY",
-    "time_et": "--",
-    "why": "JP10Y 2.70% and rising; USDJPY 161.68, ~0.3 yen under 162."
-   },
-   {
     "date": "Dec 22",
     "day": "Tue",
     "event": "20Y bond reopening",
     "time_et": "1:00 PM",
-    "why": "First post-refunding coupon test; 30Y ~12bp from 5.5% into it."
+    "why": "First coupon auction with the 10Y through 5% and 30Y ~9bp from 5.5% -- the Group A test."
    },
    {
     "date": "Dec 23",
     "day": "Wed",
     "event": "5Y TIPS reopening + 2Y FRN reopening",
     "time_et": "1:00 PM / 11:30 AM",
-    "why": "Real-yield demand test with DFII5 2.66% and breakevens rising."
+    "why": "Real-yield demand test with DFII5 2.71% and rising."
+   },
+   {
+    "date": "This week",
+    "day": "--",
+    "event": "H.4.1 (Dec 23 level)",
+    "time_et": "4:30 PM",
+    "why": "Reserves/TGA into year-end; release may shift for the Dec 25 holiday."
+   },
+   {
+    "date": "Ongoing",
+    "day": "--",
+    "event": "US10Y vs 5% / MOVE",
+    "time_et": "--",
+    "why": "10Y 5.020% through 5% -- does it hold above?"
+   },
+   {
+    "date": "Dec 31",
+    "day": "Thu",
+    "event": "Year-end funding turn",
+    "time_et": "--",
+    "why": "SOFR vs IORB with RRP at ~zero."
    }
   ],
   "scenarios": {
    "base": {
-    "label": "CONTROLLED TIGHTENING / LIQUIDITY PROTECTED -- TREASURY LAYER CLEAN; YIELDS, BREAKEVENS AND MOVE RISING; CREDIT STABILISING; EQUITY STRESS RELIEVED",
+    "label": "CONTROLLED TIGHTENING / LIQUIDITY PROTECTED -- TREASURY LAYER CLEAN; 10Y THROUGH 5% ON REAL YIELDS; CREDIT RALLYING; EQUITY VOL CALM",
     "confidence": "MEDIUM",
     "evidence": [
-     "Monetary restrictiveness high and rising: Fed funds 4.00-4.25%; 2Y 4.826%, 10Y 4.989%, 30Y 5.379%; DFII5 2.66%, DFII10 2.81%; breakevens 2.11/2.13%",
-     "Plumbing: reserves $2.996T, TGA $849.676B (Dec 16 H.4.1, -$17.8B); RRP $19.502B; SOFR-IORB +2bp (Dec 17); net liquidity $5.881T",
-     "Auctions Healthy: Dec refunding complete and settled (30Y BTC 2.57, dealer 8.12%); no new coupons",
-     "HY OAS 3.89% (OVER trigger, first tighter print), IG 1.03%, MOVE 88.6 (rising), VIX 20.4; USDJPY 161.68; Korea gate CLOSED 2/3"
+     "Monetary restrictiveness high and rising: Fed funds 4.00-4.25%; 2Y 4.848%, 10Y 5.020%, 30Y 5.409%; DFII5 2.71%, DFII10 2.86%; breakevens 2.13/2.14%",
+     "Plumbing: reserves $2.996T, TGA $849.676B (Dec 16 H.4.1); RRP $0.468B; SOFR-IORB +3bp (Dec 18); net liquidity $5.9T; bank H.8 +$17.9B",
+     "Auctions Healthy: Dec refunding complete and settled (30Y BTC 2.57, dealer 8.12%); 20Y tomorrow",
+     "HY OAS 3.71% (21bp over trigger, two tighter prints), IG 0.99%, MOVE 86.9, VIX 17.6; USDJPY 161.70; Korea gate CLOSED 2/3"
     ],
-    "signal": "CURRENT STATE (AUCTIONS STRONG; SOFR +2BP OVER IORB -- BELOW +10BP LINE; CREDIT OVER TRIGGER BUT EASING; MOVE 88.6 RISING -- GROUPS B+C ACTIVE, GROUP A CLEAN; WATCH 10Y AT 5% INTO THE 20Y)"
+    "signal": "CURRENT STATE (AUCTIONS STRONG; SOFR +3BP OVER IORB -- BELOW +10BP LINE; CREDIT OVER TRIGGER BUT RALLYING; MOVE 86.9 -- GROUPS B+C ACTIVE, GROUP A CLEAN; 10Y THROUGH 5% -- 20Y DEC 22 IS THE TEST)"
    },
    "upside": {
     "label": "LIQUIDITY-DRIVEN RISK-ON",
@@ -1533,7 +1546,7 @@
    }
   },
   "transition_triggers": {
-   "current": "CONTROLLED TIGHTENING / LIQUIDITY PROTECTED (RISK-OFF TRANSITION NOT MET -- GROUP A INACTIVE: 30Y 5.38%, AUCTIONS STRONG; GROUP B 1/3: MOVE 88.6 > 80 ACTIVE, SOFR-IORB +2BP INACTIVE (<+10BP); GROUP C ACTIVE: HY OAS 3.89% > 3.5%)",
+   "current": "CONTROLLED TIGHTENING / LIQUIDITY PROTECTED (RISK-OFF TRANSITION NOT MET -- GROUP A INACTIVE: 30Y 5.41%, AUCTIONS STRONG; GROUP B 1/3: MOVE 86.9 > 80 ACTIVE, SOFR-IORB +3BP INACTIVE (<+10BP); GROUP C ACTIVE: HY OAS 3.71% > 3.5%)",
    "to_risk_on": [
     "Real yields ↓",
     "USD ↓",
@@ -1557,81 +1570,81 @@
     "USD strength"
    ],
    "headwinds": [
-    "Gold -- $3,637 (-1.5%) lower as real yields rose and DXY firmed; see Gold Conditional Module.",
-    "Bitcoin / crypto -- headwind when real yields AND USD both rise while liquidity is flat/down. Today real yields up (DFII10 2.81%, implied live ~2.86%), DXY slightly firmer (106.28), net liquidity up ~$15B to $5.881T, equities rallied hard -- mixed, mildly negative on rates. See Crypto Conditional Module.",
-    "Highly speculative long-duration equities / AI & memory chain -- two-day surge (Thu SOXX +8.7%, NVDA +11.8%, DRAM +7.3%) with credit now confirming, but yields, real yields and MOVE all rising -- valuation risk if the 10Y breaks 5%.",
+    "Gold -- $3,630 (-0.75%) softer as real yields rise despite a weaker dollar; see Gold Conditional Module.",
+    "Bitcoin / crypto -- headwind when real yields AND USD both rise while liquidity is flat/down. Today real yields up (DFII10 2.86%, implied live ~2.88%) but DXY softer (106.11), net liquidity flat at $5.9T, credit tightening -- mixed. See Crypto Conditional Module.",
+    "Highly speculative long-duration equities / AI & memory chain -- held most of last week's surge (NVDA ~141.7) but DRAM -5.5% Fri and SOXX -1.6% early Mon; the 10Y through 5% on real yields is the direct valuation threat.",
     "Weak-balance-sheet companies / consumer credit -- HY OAS 3.76%; CACC -0.6%, COF -0.2%.",
     "Yen-funded carry / Japan-exposed risk -- USDJPY 161.85, 0.15 from the BOJ line."
    ]
   },
   "key_takeaways": [
-   "Regime: CONTROLLED TIGHTENING / LIQUIDITY PROTECTED. Second, bigger equity rally (SPY +3.3%, semis +8.7%) now with credit stabilising (HY OAS 3.89%, first tighter print) -- but bonds kept selling off and MOVE rose to 88.6. Groups B and C active; Group A clean.",
-   "Curve: 2Y 4.826% (+6.7bp), 10Y 4.989% (+4.2bp, ~1bp from 5%), 30Y 5.379% (+3.4bp). Breakevens +4bp again (2.11/2.13%) with oil flat; DFII5/10 +3/+4bp.",
-   "Plumbing improved: Dec 16 H.4.1 TGA $849.676B (-$17.8B), reserves $2.996T, net liquidity $5.881T; SOFR 4.17% only +2bp over IORB.",
-   "Korea gate CLOSED 2/3 -- EWY 128.78 under raw SMA20 138.63 but over the distribution-adjusted ~124.96; KOSPI 5,150 over 5d SMA 5,097; USDKRW 1,345 passes. USDJPY 161.68 under 162.",
-   "Auctions Healthy 81/19; next test 20Y Dec 22 with the 10Y at 5%.",
-   "Bank & corporate Treasury demand CONFIRMED (no new vintage): bank H.8 Dec 2 $4,866.9B (-$26.7B w/w; Dec 9 level tonight); corporate Z.1 Q3 2026 $248.0B (+12.2% q/q, quarterly lag)."
+   "Regime: CONTROLLED TIGHTENING / LIQUIDITY PROTECTED. Credit confirmed the rally (HY OAS -18bp to 3.71%, IG 0.99%), VIX 17.6, MOVE 86.9 -- but the 10Y broke 5% on real yields. Groups B and C active (C close to off); Group A clean.",
+   "Curve: 2Y 4.848% (+2.2bp), 10Y 5.020% (+3.1bp, THROUGH 5%), 30Y 5.409% (+3.0bp, ~9bp from 5.5%). TIPS +5bp across the ladder; breakevens only +1-2bp -- real-rate pressure, not CPI panic.",
+   "20Y reopening TOMORROW (Dec 22) is the key test: a tail or high dealer take would be the first Group A signal.",
+   "Korea gate CLOSED 2/3 -- KOSPI 5,290 (+2.7%) over 5d SMA 5,129; USDKRW 1,334 passes; EWY 126.88 under raw SMA20 138.35 but over adjusted ~125.49. USDJPY 161.70 under 162.",
+   "Plumbing steady: reserves $2.996T, net liquidity $5.9T; RRP ~zero; SOFR +3bp over IORB. Auctions Healthy 81/19.",
+   "Bank & corporate Treasury demand CONFIRMED: bank H.8 Dec 9 $4,886.3B (+$17.9B w/w, NEW -- buying resumed); corporate Z.1 Q3 2026 $248.0B (+12.2% q/q, quarterly lag)."
   ],
   "pressure_map": [
    {
     "channel": "Long-duration Treasury",
     "level": "HIGH",
-    "note": "US30Y 5.379% (+3.4bp) -- ~12bp under 5.5%; 10Y 4.989% ~1bp from 5%; TLT 80.25 (-0.40% Thu). Into the Dec 22 20Y."
+    "note": "US10Y 5.020% THROUGH 5%; 30Y 5.409% (+3.0bp) ~9bp under 5.5%; TLT 79.93. 20Y reopening tomorrow."
    },
    {
     "channel": "Real yields",
     "level": "HIGH",
-    "note": "DFII5 2.66% / DFII10 2.81% (Dec 16, +3/+4bp); implied live 10Y real ~2.86%."
+    "note": "DFII5 2.71% / DFII10 2.86% / DFII30 3.24% (Dec 17, +5bp); implied live 10Y real ~2.88%."
    },
    {
     "channel": "Front-end rates",
     "level": "HIGH",
-    "note": "Fed funds 4.00-4.25%; IORB 4.15%; US02Y 4.826% (+6.7bp since prior run); 3M 4.398%."
+    "note": "Fed funds 4.00-4.25%; IORB 4.15%; US02Y 4.848% (+2.2bp since prior run); 3M 4.415%."
    },
    {
     "channel": "Dealer balance sheets",
     "level": "LOW",
-    "note": "Dealer stress score 19/100; 30Y reopening dealer take 8.12%. NY Fed inventory data stale."
+    "note": "Dealer stress score 19/100; 30Y reopening dealer take 8.12%. NY Fed inventory data stale. 20Y tomorrow."
    },
    {
     "channel": "System liquidity",
     "level": "LOW",
-    "note": "Reserves $2.996T, TGA $849.676B (-$17.8B), net liquidity $5.881T (Dec 16 H.4.1); RRP $19.502B."
+    "note": "Reserves $2.996T, TGA $849.676B, net liquidity $5.9T (Dec 16 H.4.1); RRP $0.468B."
    },
    {
     "channel": "USD / FX",
     "level": "MODERATE",
-    "note": "USDJPY 161.68 -- ~0.3 yen under 162; DXY 106.28 (+0.2%); USDKRW 1,344.82."
+    "note": "USDJPY 161.70 -- ~0.3 yen under 162; DXY 106.11 (-0.3%); USDKRW 1,334.35 (-0.6%)."
    },
    {
     "channel": "Funding / repo",
     "level": "LOW",
-    "note": "SOFR 4.17% vs IORB 4.15% (+2bp) on Dec 17 -- settlement spike faded."
+    "note": "SOFR 4.18% vs IORB 4.15% (+3bp) on Dec 18; RRP ~zero -- watch year-end."
    },
    {
     "channel": "Credit",
     "level": "MODERATE",
-    "note": "HY OAS 3.89% (Dec 16; -2bp, still 39bp OVER 3.5%), IG 1.03%; COF +3.5%, CACC +3.0%, ALLY +1.9% Thu."
+    "note": "HY OAS 3.71% (Dec 17; -18bp, 21bp over 3.5%), IG 0.99%; consumer credit names holding gains."
    },
    {
     "channel": "Equity duration / long-duration growth",
-    "level": "MODERATE",
-    "note": "Thu close: SPY +3.30%, QQQ +4.45%, NVDA +11.75%, SOXX +8.73%; VIX 20.37 -- strong rally against rising real yields."
+    "level": "HIGH",
+    "note": "SPY ~730, NVDA ~141.7 after last week's surge; SOXX -1.6% early Mon; 10Y through 5% on real yields is the valuation threat."
    },
    {
     "channel": "Inflation expectations",
-    "level": "HIGH",
-    "note": "T5YIE/T10YIE 2.11%/2.13% (Dec 17, +4bp, second straight rise); oil $80.74 flat; gold $3,637."
+    "level": "MODERATE",
+    "note": "T5YIE/T10YIE 2.13%/2.14% (Dec 18, +2/+1bp -- slowing); oil $81.61 (+1.1%); gold $3,630."
    },
    {
     "channel": "Korea / Asia equities",
     "level": "MODERATE",
-    "note": "Korea gate CLOSED 2/3 -- KOSPI 5,150 over 5d SMA 5,097; EWY under raw SMA20 (over adjusted); NI225 +1.2%."
+    "note": "Korea gate CLOSED 2/3 -- KOSPI 5,290 (+2.7%) over 5d SMA 5,129; EWY under raw SMA20 (over adjusted); NI225 +1.6%."
    },
    {
     "channel": "Rates volatility (MOVE)",
     "level": "HIGH",
-    "note": "MOVE 88.6 (+0.9%) -- ~9 points above 80 and rising."
+    "note": "MOVE 86.9 (-0.1%) -- ~7 points above 80, easing from 88.6."
    }
   ],
   "auction_6avg": {
@@ -1669,7 +1682,7 @@
       "active": true
      }
     ],
-    "distance": "FAR -- 1/6 MET (auctions strong); CREDIT OVER TRIGGER (HY OAS 3.89%, easing), MOVE 88.6 RISING, YIELDS RISING BLOCK; EQUITY/VIX/CREDIT EQUITIES IMPROVED"
+    "distance": "MODERATE -- 1/6 MET (auctions strong); CREDIT NEARING TRIGGER (HY OAS 3.71%), VIX < 20; BLOCKED BY MOVE 86.9 AND 10Y THROUGH 5%"
    },
    "risk_off": {
     "groups": {
@@ -1729,12 +1742,12 @@
     },
     "rule": "Requires Group A + (Group B or Group C). A single-group signal alone does not confirm a transition.",
     "overall_confirmed": false,
-    "distance": "NOT MET -- GROUPS B (MOVE 88.6, RISING) AND C (HY OAS 3.89%, EASING) ACTIVE; GROUP A INACTIVE (30Y ~12BP UNDER 5.5%, AUCTIONS STRONG); SOFR +2BP OVER IORB",
+    "distance": "NOT MET -- GROUPS B (MOVE 86.9) AND C (HY OAS 3.71%, NEAR TRIGGER) ACTIVE; GROUP A INACTIVE (30Y ~9BP UNDER 5.5%, AUCTIONS STRONG) -- 20Y DEC 22 IS THE GROUP A TEST",
     "methodology_note": "Corrected 2026-08-31: replaced the flat 8-condition equal-weight checklist with grouped confirmation per the standing correction -- isolated observations no longer count toward a regime transition without cross-group confirmation.",
-    "provisional_note": "Group A 0/4: 30Y 5.379% is ~12bp under 5.5%; curve sold off again (2Y +6.7bp, 30Y +3.4bp) but with no auction tails and SOFR-IORB +2bp it is not STRESS/FISCAL-type; Dec 10 30Y reopening dealer take 8.12%. Group B 1/3: MOVE 88.6 > 80 ACTIVE (rising), SOFR-IORB +2bp (Dec 17) INACTIVE (below +10bp), reserves $2.996T INACTIVE; Group C 1/1: HY OAS 3.89% (Dec 16) ABOVE 3.5% (first tighter print). Risk-off transition rule NOT MET (requires Group A + B or C; Group A clean). Completion risk: 10Y through 5% / 30Y toward 5.5% into the Dec 22 20Y, MOVE toward 95. Relief: HY OAS back under 3.5% and MOVE under 80."
+    "provisional_note": "Group A 0/4: 30Y 5.409% is ~9bp under 5.5%; 10Y through 5% but with no auction tails and SOFR-IORB +3bp it is not STRESS/FISCAL-type; Dec 10 30Y reopening dealer take 8.12%. Group B 1/3: MOVE 86.9 > 80 ACTIVE (easing), SOFR-IORB +3bp (Dec 18) INACTIVE (below +10bp), reserves $2.996T INACTIVE; Group C 1/1: HY OAS 3.71% (Dec 17) ABOVE 3.5% (21bp, two tighter prints -- close to switching off). Risk-off transition rule NOT MET (requires Group A + B or C; Group A clean). Completion risk: 20Y tail / high dealer take Dec 22 with 30Y toward 5.5%. Relief: HY OAS under 3.5% and MOVE under 80."
    },
-   "distance": "RISK-OFF RULE NOT MET -- CREDIT (HY OAS 3.89%, EASING) AND MOVE 88.6 (RISING) ACTIVE; TREASURY LAYER (GROUP A) CLEAN; 10Y AT 5%, 30Y ~12BP FROM 5.5%",
-   "provisional_note": "Group A 0/4: 30Y 5.379% is ~12bp under 5.5%; curve sold off again (2Y +6.7bp, 30Y +3.4bp) but with no auction tails and SOFR-IORB +2bp it is not STRESS/FISCAL-type; Dec 10 30Y reopening dealer take 8.12%. Group B 1/3: MOVE 88.6 > 80 ACTIVE (rising), SOFR-IORB +2bp (Dec 17) INACTIVE (below +10bp), reserves $2.996T INACTIVE; Group C 1/1: HY OAS 3.89% (Dec 16) ABOVE 3.5% (first tighter print). Risk-off transition rule NOT MET (requires Group A + B or C; Group A clean). Completion risk: 10Y through 5% / 30Y toward 5.5% into the Dec 22 20Y, MOVE toward 95. Relief: HY OAS back under 3.5% and MOVE under 80."
+   "distance": "RISK-OFF RULE NOT MET -- CREDIT (HY OAS 3.71%, RALLYING) AND MOVE 86.9 ACTIVE; TREASURY LAYER (GROUP A) CLEAN; 10Y THROUGH 5%, 30Y ~9BP FROM 5.5% INTO THE 20Y",
+   "provisional_note": "Group A 0/4: 30Y 5.409% is ~9bp under 5.5%; 10Y through 5% but with no auction tails and SOFR-IORB +3bp it is not STRESS/FISCAL-type; Dec 10 30Y reopening dealer take 8.12%. Group B 1/3: MOVE 86.9 > 80 ACTIVE (easing), SOFR-IORB +3bp (Dec 18) INACTIVE (below +10bp), reserves $2.996T INACTIVE; Group C 1/1: HY OAS 3.71% (Dec 17) ABOVE 3.5% (21bp, two tighter prints -- close to switching off). Risk-off transition rule NOT MET (requires Group A + B or C; Group A clean). Completion risk: 20Y tail / high dealer take Dec 22 with 30Y toward 5.5%. Relief: HY OAS under 3.5% and MOVE under 80."
   },
   "state_transition": {
    "states": [
@@ -1760,7 +1773,7 @@
     "Credit spreads ↑",
     "Funding stress ↑"
    ],
-   "transition_in_progress": "NO TRANSITION CONFIRMED -- equity and credit stress eased (VIX 20.4, HY OAS first tighter print, consumer credit up), and plumbing improved (TGA down, SOFR +2bp); but MOVE (88.6, Group B) is rising and the long end (10Y 4.99%, 30Y 5.38%) keeps moving toward the stress lines."
+   "transition_in_progress": "NO TRANSITION CONFIRMED -- risk layer improving (HY OAS -18bp to 3.71%, VIX 17.6, MOVE easing, bank demand back), but the long end (10Y 5.02%, 30Y 5.41%) has moved to the edge of Group A just before the Dec 22 20Y reopening."
   },
   "data_freshness": [
    {
@@ -1773,31 +1786,31 @@
     "input": "RRP (daily)",
     "status": "GREEN",
     "cadence": "Daily",
-    "last": "2026-12-17"
+    "last": "2026-12-18"
    },
    {
     "input": "SOFR / IORB",
     "status": "GREEN",
     "cadence": "Daily",
-    "last": "2026-12-17 (SOFR 4.17%) / 2026-12-18 (IORB 4.15%)"
+    "last": "2026-12-18 (SOFR 4.18%) / 2026-12-21 (IORB 4.15%)"
    },
    {
     "input": "TIPS ladder (DFII5/7/10/20/30)",
     "status": "GREEN",
     "cadence": "Daily/live",
-    "last": "2026-12-16 print for DFII5/10 (DFII5 2.66%); DFII7/20/30 Dec 15"
+    "last": "2026-12-17 print (DFII5 2.71%)"
    },
    {
     "input": "Credit OAS (HY/IG)",
     "status": "GREEN",
     "cadence": "Daily/live",
-    "last": "2026-12-16 (HY OAS 3.89%, IG 1.03%)"
+    "last": "2026-12-17 (HY OAS 3.71%, IG 0.99%)"
    },
    {
     "input": "Treasury curve / FX / equities",
     "status": "GREEN",
     "cadence": "Live/intraday",
-    "last": "2026-12-18 ~14:15 UTC (US equities Thu close)"
+    "last": "2026-12-21 ~14:50 UTC (US equities early session)"
    },
    {
     "input": "MMF assets (ICI)",
@@ -1858,7 +1871,7 @@
     "Credit stress",
     "Long-duration auction weakness"
    ],
-   "current_read": "STRONG RALLY: QQQ closed Thu +4.45% at 667.39, NVDA +11.75%, SOXX +8.73%; VIX 20.4; HY OAS ticked in. But the 10Y rose to 4.989% with real yields (DFII10 2.81%) and breakevens up and MOVE 88.6 -- the rally is running against rising discount rates.",
+   "current_read": "HOLDING GAINS, VALUATION PRESSURE RISING: QQQ closed Fri +1.6% at 677.90 and is ~flat early Mon (676.32); NVDA ~141.7; SOXX -1.6% early. Credit is now supportive (HY OAS 3.71%) and VIX 17.6, but the 10Y through 5% with real yields +5bp is a direct hit to long-duration multiples.",
    "distinction": "VALUATION PRESSURE (real yields high, VIX >20) vs SYSTEMIC LIQUIDITY PRESSURE (funding/credit/auction breakdown) -- credit is in the systemic column; funding and auctions are not."
   },
   "gold_module": {
@@ -1869,7 +1882,7 @@
     "Policy credibility"
    ],
    "classification": "GOLD SOFTER",
-   "current_read": "Gold $3,637 (-1.5% today) as real yields rose (DFII10 2.81%, +4bp) and DXY firmed to 106.28; breakevens rising."
+   "current_read": "Gold $3,630 (-0.75% today) as real yields rise (DFII10 2.86%, +5bp) even with DXY lower at 106.11."
   },
   "crypto_module": {
    "drivers": [
@@ -1879,8 +1892,8 @@
     "Financial conditions",
     "Credit / funding"
    ],
-   "classification": "MIXED -- RISK APPETITE UP, REAL YIELDS UP, LIQUIDITY SLIGHTLY BETTER",
-   "current_read": "Real yields up (DFII10 2.81%, implied live ~2.86%); DXY 106.28 (+0.2%); net liquidity +$15B to $5.881T; equities rallied hard (SPY +3.3% Thu); HY OAS 3.89%, MOVE 88.6."
+   "classification": "MIXED -- RISK APPETITE UP, REAL YIELDS UP, DOLLAR SOFTER",
+   "current_read": "Real yields up (DFII10 2.86%, implied live ~2.88%); DXY 106.11 (-0.3%); net liquidity flat at $5.9T; credit tightening (HY OAS 3.71%), VIX 17.6, MOVE 86.9."
   },
   "auction_recent_evidence": [
    {
@@ -2101,29 +2114,29 @@
   "momentum": {
    "monetary_restrictiveness": {
     "direction": "up",
-    "label": "tightening -- second bear day, real yields and breakevens up",
-    "basis": "2Y +6.7bp, 10Y +4.2bp, 30Y +3.4bp vs prior run; breakevens +4bp; DFII5/10 +3/+4bp; policy 4.00-4.25%.",
+    "label": "tightening -- 10Y through 5% on real yields",
+    "basis": "2Y +2.2bp, 10Y +3.1bp, 30Y +3.0bp vs prior run; TIPS +5bp; breakevens +1-2bp; policy 4.00-4.25%.",
     "horizon": "1d",
-    "horizon_note": "Fri Dec 18 vs prior run (Thu Dec 17 pre-open)"
+    "horizon_note": "Mon Dec 21 vs prior run (Fri Dec 18)"
    },
    "liquidity_resilience": {
-    "direction": "up",
-    "label": "TGA down, repo normalising",
-    "basis": "Dec 16 H.4.1: TGA -$17.8B, reserves +$3.4B; SOFR-IORB +3bp -> +2bp (Dec 17); RRP $19.5B; bank H.8 -$26.7B (Dec 2).",
+    "direction": "flat",
+    "label": "steady, bank demand back",
+    "basis": "H.4.1 unchanged (Dec 16); SOFR-IORB +3bp (Dec 18); RRP $0.5B; bank H.8 +$17.9B (Dec 9).",
     "horizon": "1w",
-    "horizon_note": "H.4.1 Dec 16; SOFR Dec 17; H.8 Dec 2"
+    "horizon_note": "H.4.1 Dec 16; SOFR Dec 18; H.8 Dec 9"
    },
    "state_confidence": {
     "direction": "up",
-    "label": "equities and credit better, rates worse",
-    "basis": "VIX 20.4, SPY +3.3%; HY OAS -2bp to 3.89% (first tighter print), consumer credit +2-3.5%; but MOVE up to 88.6, 10Y 4.99%; Group A still clean.",
+    "label": "credit confirms, rates threaten",
+    "basis": "HY OAS -18bp to 3.71%, IG 0.99%, VIX 17.6, MOVE 86.9 easing; but 10Y 5.02% into the 20Y; Group A still clean.",
     "horizon": "1d",
     "horizon_note": "vs prior run"
    },
    "mechanism_confidence": {
     "direction": "flat",
     "label": "steady",
-    "basis": "New H.4.1 (Dec 16), OAS/DFII5/10 (Dec 16), breakevens/SOFR/RRP (Dec 17); watchlist page read directly; KOSPI SMA from logged closes; MMF/dealer inventory stale.",
+    "basis": "New OAS/TIPS ladder (Dec 17), breakevens/SOFR/RRP (Dec 18), H.8 (Dec 9); watchlist read directly; US equities early-session; KOSPI SMA from logged closes; MMF/dealer inventory stale.",
     "horizon": "1d",
     "horizon_note": "vs prior run"
    }
@@ -2131,7 +2144,7 @@
   "auction_evidence_framing": {
    "historical_label": "HISTORICAL SUPPORTING EVIDENCE (pre-repricing)",
    "forward_label": "FORWARD REGIME VALIDATION (post-repricing)",
-   "note": "The Oct 6-8 trio was strong (indirect 55%/78%/70%, dealer 10.3%/2.5%/6.6%). The Nov 9-12 refunding was softer on bid-to-cover and indirect share but dealer take stayed low. Since then every coupon has cleared cleanly, and the Dec refunding was very strong: 3Y record 69.5% indirect, 10Y reopening dealer 4.0%, 30Y reopening indirect 70.7% one day after a Fed hike. Checked Dec 18 -- no new coupons; Dec refunding settled Dec 15; 20Y/5Y TIPS/2Y FRN reopenings (Dec 22-23) announced Dec 17."
+   "note": "The Oct 6-8 trio was strong (indirect 55%/78%/70%, dealer 10.3%/2.5%/6.6%). The Nov 9-12 refunding was softer on bid-to-cover and indirect share but dealer take stayed low. Since then every coupon has cleared cleanly, and the Dec refunding was very strong: 3Y record 69.5% indirect, 10Y reopening dealer 4.0%, 30Y reopening indirect 70.7% one day after a Fed hike. Checked Dec 21 -- no new coupons; Dec refunding settled Dec 15; 20Y/5Y TIPS/2Y FRN reopenings (Dec 22-23) announced Dec 17."
   },
   "data_freshness_state": {
    "quality": "GOOD",
@@ -2147,31 +2160,31 @@
      "input": "RRP (daily)",
      "status": "GREEN",
      "cadence": "Daily",
-     "last": "2026-12-17"
+     "last": "2026-12-18"
     },
     {
      "input": "SOFR / IORB",
      "status": "GREEN",
      "cadence": "Daily",
-     "last": "2026-12-17 (SOFR 4.17%) / 2026-12-18 (IORB 4.15%)"
+     "last": "2026-12-18 (SOFR 4.18%) / 2026-12-21 (IORB 4.15%)"
     },
     {
      "input": "TIPS ladder (DFII5/7/10/20/30)",
      "status": "GREEN",
      "cadence": "Daily/live",
-     "last": "2026-12-16 print for DFII5/10 (DFII5 2.66%); DFII7/20/30 Dec 15"
+     "last": "2026-12-17 print (DFII5 2.71%)"
     },
     {
      "input": "Credit OAS (HY/IG)",
      "status": "GREEN",
      "cadence": "Daily/live",
-     "last": "2026-12-16 (HY OAS 3.89%, IG 1.03%)"
+     "last": "2026-12-17 (HY OAS 3.71%, IG 0.99%)"
     },
     {
      "input": "Treasury curve / FX / equities",
      "status": "GREEN",
      "cadence": "Live/intraday",
-     "last": "2026-12-18 ~14:15 UTC (US equities Thu close)"
+     "last": "2026-12-21 ~14:50 UTC (US equities early session)"
     },
     {
      "input": "MMF assets (ICI)",
@@ -2250,6 +2263,6 @@
    ],
    "feeds": "MECHANISM CONFIDENCE"
   },
-  "data_freshness_note": "Core headline data pulled Fri Dec 18 ~14:15 UTC (pre-US open: US equities/ETFs = Thu close; MOVE, yields, FX, oil, gold live; VIX Thu close; KOSPI/NI225 Fri close). H.4.1 Dec 16 NEW; OAS and DFII5/10 Dec 16 NEW; breakevens/SOFR/RRP Dec 17 NEW; H.8 Dec 2 unchanged (Dec 9 level tonight). Secondary modules (MMF/SOMA/buybacks/FIMA, NY Fed dealer inventory, DFII7/20/30) carry earlier vintages."
+  "data_freshness_note": "Core headline data pulled Mon Dec 21 ~14:50 UTC (~15 min after the US open: US equities/ETFs and VIX early-session; MOVE, yields, FX, oil, gold live; KOSPI/NI225 Mon close). OAS and full TIPS ladder Dec 17 NEW; breakevens/SOFR/RRP Dec 18 NEW; H.8 Dec 9 NEW; H.4.1 Dec 16 unchanged. Secondary modules (MMF/SOMA/buybacks/FIMA, NY Fed dealer inventory) carry earlier vintages."
  }
 }
