@@ -1,0 +1,2309 @@
+{
+ "meta": {
+  "pulled_at": "2026-12-25T14:12:00.000Z",
+  "pulled_at_cet": "25 Dec 2026, 15:12 CET",
+  "version": "2.3",
+  "source": "Scheduled run Fri Dec 25 (Christmas, US markets shut): FRED (fredgraph, in-browser) + TradingView 'Liquidity Monitor - Jae' watchlist page + TradingView EWY technicals (SMA20) + Yahoo Finance (KOSPI closes) + TreasuryDirect TA_WS; AP / Investing.com / Global View for news context",
+  "weekday_note": "Fri Dec 25 run (~15:12 CET). HOLIDAY: US, European and most Asian markets are shut, so US prices, yields, MOVE, VIX, oil and gold are the last Dec 24 values (US stocks closed early at 1pm ET); KOSPI is also Thu Dec 24. Japan traded today (NI225 -0.61%). Key news: Trump said on Dec 24 he will sign the chip-export bill (NBC interview, via Investing.com). SPY still closed +0.79% while SOXX slipped 0.96%. HY OAS tightened to 3.55% (Dec 23, -3bp), 5bp over its trigger. USDJPY 161.97 is ~0.03 yen under 162. H.4.1 and H.8 are due Mon Dec 28. Korea gate 2/3.",
+  "status": "ok",
+  "partial_note": "Holiday run. NEW since Dec 24: US Dec 24 closes, HY/IG OAS (Dec 23), breakevens and RRP (Dec 24), NI225 (Dec 25), FX. UNCHANGED: SOFR (Dec 23), TIPS ladder (Dec 22; FRED has no Dec 23 print yet), KOSPI (Dec 24), H.4.1 (Dec 16), H.8 (Dec 9), Z.1 (Q3 2026), auctions (none since Dec 23). EWY SMA20 from TradingView is unadjusted for the Dec 15 $16.08 distribution; EWY fails on both the raw and the adjusted (~127.88) basis. NY Fed dealer inventory and MMF/SOMA/buyback/FIMA/stablecoin modules not rescraped (stale vintages carried)."
+ },
+ "scores": {
+  "liquidity": {
+   "color": "amber",
+   "value": 56,
+   "trend_label": "Stable",
+   "trend_wk": 0,
+   "decomp": [
+    [
+     "No new auctions; 5Y TIPS (Dec 23) and 20Y (Dec 22) were very strong; absorption 84 / dealer stress 16 carried",
+     0
+    ],
+    [
+     "H.4.1 Dec 16 (unchanged): TGA $849.676B, reserves $2.996T, WALCL $6.750T; next release Mon Dec 28",
+     0
+    ],
+    [
+     "SOFR 4.19% (Dec 23, latest print) vs IORB 4.15% -- +4bp; under the +10bp stress line",
+     0
+    ],
+    [
+     "RRP $0.850B (Dec 24, from $1.415B) -- buffer ~zero; net liquidity $5.899T",
+     0
+    ],
+    [
+     "H.8 Dec 9 (unchanged): bank Treasury+agency $4,886.3B, +$17.9B w/w",
+     0
+    ]
+   ],
+   "label": "No new plumbing data over the holiday. Monday brings the delayed H.4.1 and H.8 plus $139B of 2Y and 5Y supply; year-end funding follows on Thursday."
+  },
+  "credit": {
+   "color": "red",
+   "value": 39,
+   "trend_label": "Improving",
+   "trend_wk": 3,
+   "decomp": [
+    [
+     "HY OAS 3.55% (Dec 23, -3bp) -- lowest of this run of prints; 5bp over the 3.5% trigger; IG 0.96% (-1bp)",
+     2
+    ],
+    [
+     "Thu close: ALLY 38.25 (+1.16%), CACC 462.87 (+0.29%), COF 171.88 (+0.61%), HYG 76.37 (+0.22%)",
+     1
+    ],
+    [
+     "MOVE 82.72 (-1.8% vs prior run) -- easing, still > 80",
+     0
+    ]
+   ],
+   "label": "Credit is 5bp from clearing its trigger: HY OAS 3.55%, with HYG and all three lenders higher on Thursday."
+  },
+  "inflation": {
+   "color": "amber",
+   "value": 43,
+   "trend_label": "Stable",
+   "trend_wk": 1,
+   "decomp": [
+    [
+     "T5YIE 2.16% (Dec 24, -2bp) reversed Wednesday's rise; T10YIE 2.17% (unch)",
+     1
+    ],
+    [
+     "WTI $80.93, -0.44% Thu (+0.1% vs prior run) -- no >3% move",
+     0
+    ],
+    [
+     "Real yields: no new print (DFII5 2.70% / DFII10 2.86%, Dec 22)",
+     0
+    ],
+    [
+     "Nov core PCE 3.4% y/y (unchanged data)",
+     0
+    ]
+   ],
+   "label": "Little changed. The two-day rise in 5Y breakevens partly reversed on Dec 24 and oil was flat, so there is no reacceleration signal. Core PCE at 3.4% keeps the level uncomfortable."
+  },
+  "vol": {
+   "color": "amber",
+   "value": 39,
+   "trend_label": "Improving",
+   "trend_wk": 2,
+   "decomp": [
+    [
+     "VIX 14.83 (-0.85 Thu; 15.43 at the prior run)",
+     1
+    ],
+    [
+     "MOVE 82.72 (84.25 at the prior run) -- ~2.7 points over 80",
+     2
+    ],
+    [
+     "USDJPY 161.97 (+0.09%) -- only ~0.03 yen under 162",
+     -1
+    ],
+    [
+     "Asia mostly shut; NI225 -0.61% on Dec 25",
+     0
+    ]
+   ],
+   "label": "Equity and rates vol both eased into the holiday (VIX 14.8, MOVE 82.7). Holiday-thin markets flatter these readings, and USDJPY is right under 162."
+  }
+ },
+ "regime_confidence": 50,
+ "confidence_meta": {
+  "base": 55,
+  "catalyst_within_48h": 0,
+  "move_over_80": -5,
+  "scores_split_2_2": 0,
+  "floor": 25,
+  "note": "Base 55% - 0 (no scheduled catalyst within 48h; H.4.1, H.8 and the 2Y/5Y auctions are all Mon Dec 28, ~3 days out) - 5% (MOVE 82.72 > 80) - 0 (not a 2-2 split: Credit and Vol improving, Liquidity and Inflation stable) = 50%. The holiday-thin calendar, not stronger evidence, keeps this at 50%."
+ },
+ "structured_conclusion": {
+  "structural_liquidity": "Neutral",
+  "short_term_conditions": "Improving",
+  "long_term_conditions": "Restrictive",
+  "macro_trend": "Broad equities rose into the holiday (SPY +0.79%, VIX 14.8) and credit moved closer to its line (HY OAS 3.55%). Semis lagged (SOXX -0.96%) after Trump said he will sign the chip-export bill. Rates did not ease: the 10Y is 5.028% and the 30Y 5.432%.",
+  "likely_rotation": "Cash/short Treasuries stay core with the 10Y above 5%. Breadth favors quality and financials over semis while the chip-export bill heads to signature. Wait for HY OAS under 3.5% before adding risk. Korea gate 2/3.",
+  "risk_level": "High",
+  "next_catalyst": "Mon Dec 28: 2Y + 5Y note auctions, plus the delayed H.4.1 and H.8 -- 3 days",
+  "korea_gate": "2/3 -- EWY 126.69 < SMA20 137.53 FAILS (also below the distribution-adjusted ~127.88); USDKRW 1,342.14 < 1,530 passes; KOSPI 5,246.43 > 5d SMA 5,216.82 PASSES (Dec 24 close, Seoul shut today)"
+ },
+ "bias": "Slightly better into the holiday, on thin volume. HY OAS tightened 3bp to 3.55%, VIX fell to 14.8 and MOVE to 82.7, and SPY gained 0.8% on Dec 24. Semis did not take part (SOXX -1.0%, DRAM -1.3%) after Trump said he will sign the chip-export bill. The curve barely moved from the prior run (3M -0.5, 6M +0.3, 2Y -0.7, 5Y -0.6, 10Y +0.2, 30Y +0.5bp): the front end eased a little and the 30Y edged up to 5.432%, about 7bp from the 5.5% line. Read: financial conditions remain restrictive but keep easing at the margin through credit and vol, not through rates. Risk level stays High while the 10Y holds above 5%, MOVE is over 80 and USDJPY is ~0.03 yen from 162.",
+ "counterargs": {
+  "supporting": [
+   "HY OAS 3.55% (Dec 23, -3bp), 5bp from the trigger; HYG +0.22%, ALLY +1.16% (Thu)",
+   "SPY +0.79%, QQQ +0.53% on Dec 24 even with semis lower -- gains were broader than chips",
+   "VIX 14.83 and MOVE 82.72, both lower than the prior run",
+   "Last two auctions very strong (20Y dealer 6.23%, 5Y TIPS dealer 4.23%); none since",
+   "T5YIE back to 2.16% (-2bp); WTI flat near $81"
+  ],
+  "against": [
+   "10Y 5.028% above 5%; 30Y 5.432%, ~7bp under 5.5%",
+   "USDJPY 161.97, ~0.03 yen under 162; USDKRW +0.65% to 1,342",
+   "SOXX -0.96%, DRAM -1.27%: Trump says he will sign the chip-export bill; Beijing has protested (AP)",
+   "MOVE still > 80; HY OAS still over 3.5%",
+   "Holiday-thin prices; $139B of 2Y/5Y supply Monday, then year-end funding with RRP ~zero"
+  ],
+  "read": "Credit and vol keep improving while rates do not. The Dec 24 rally was broader than chips, which is healthier than Wednesday's semis-led bounce, but it came in a shortened session and deserves less weight. The next real evidence is Monday: the 2Y and 5Y auctions, the delayed H.4.1 and H.8, and the first full market reaction to the chip-export bill. James framework: not CPI panic, real-rate pressure; the slip in 5Y breakevens fits that read. Good outcome: HY OAS under 3.5%, MOVE under 80 and the 10Y under 5%. Bad outcome: USDJPY breaks 162, the 30Y goes through 5.5%, or the bill restarts the trade dispute."
+ },
+ "trade_table": [
+  {
+   "theme": "Long-End Treasuries (30Y)",
+   "signal": "10Y 5.028% (+0.2bp vs prior run) -- above 5%; 30Y 5.432% (+0.5bp, ~7bp below 5.5%); 2Y 4.855% (-0.7bp); TLT 79.75 (-0.18% Thu)",
+   "signal_color": "red",
+   "conviction": 3,
+   "horizon": "days",
+   "rationale": "The 30Y keeps edging up despite strong auctions -- the rate level is the problem, not supply."
+  },
+  {
+   "theme": "Credit",
+   "signal": "HY OAS 3.55% (Dec 23, -3bp; 5bp OVER 3.5%), IG 0.96%, HYG 76.37, CACC 462.87, ALLY 38.25, COF 171.88 (Thu close)",
+   "signal_color": "red",
+   "conviction": 3,
+   "horizon": "days",
+   "rationale": "Improving; trigger very close but not cleared."
+  },
+  {
+   "theme": "Rates Vol (MOVE/VIX)",
+   "signal": "MOVE 82.72 (-1.8% vs prior run), VIX 14.83 (-5.4% Thu)",
+   "signal_color": "red",
+   "conviction": 3,
+   "horizon": "days",
+   "rationale": "Both easing into the holiday; MOVE still over 80."
+  },
+  {
+   "theme": "Korea / Asia Risk",
+   "signal": "Gate CLOSED 2/3 -- EWY 126.69 < SMA20 137.53 (adj. ~127.88); USDKRW 1,342.14 < 1,530; KOSPI 5,246.43 > 5d SMA 5,216.82",
+   "signal_color": "red",
+   "conviction": 3,
+   "horizon": "days",
+   "rationale": "Seoul shut today. EWY -0.51% Thu and now fails on both SMA bases."
+  },
+  {
+   "theme": "USDJPY / BOJ",
+   "signal": "USDJPY 161.97 (+0.09%) -- ~0.03 yen below 162; JP10Y 2.726% (-1.4bp vs prior run); NI225 -0.61%; DXY 106.12",
+   "signal_color": "red",
+   "conviction": 3,
+   "horizon": "days",
+   "rationale": "Pinned at the threshold in holiday trading. Tokyo core CPI 3.1% (Dec) vs 3.2% expected."
+  },
+  {
+   "theme": "Liquidity (H.4.1)",
+   "signal": "Net liquidity $5.899T (Dec 16 H.4.1, RRP Dec 24); reserves $2.996T; TGA $849.676B; SOFR 4.19% vs IORB 4.15% (+4bp, Dec 23); RRP $0.850B",
+   "signal_color": "amber",
+   "conviction": 3,
+   "horizon": "days",
+   "rationale": "Stable; next H.4.1 Mon Dec 28."
+  },
+  {
+   "theme": "Treasury Auctions",
+   "signal": "HEALTHY -- no new auctions. Last: Dec 23 5Y TIPS (BTC 2.62, dealer 4.23%, indirect 65.41%). Next: 2Y $69B + 5Y $70B Dec 28, 7Y $44B Dec 29",
+   "signal_color": "green",
+   "conviction": 3,
+   "horizon": "weeks",
+   "rationale": "Absorption 84 / dealer stress 16 (carried)."
+  },
+  {
+   "theme": "Bank & Corporate Treasury Demand",
+   "signal": "Bank H.8 Dec 9 $4,886.3B (+$17.9B w/w, unchanged vintage); corporate Z.1 Q3 2026 $248.0B (+$26.9B q/q)",
+   "signal_color": "amber",
+   "conviction": 2,
+   "horizon": "weeks",
+   "rationale": "No new data this run; next H.8 (Dec 16 level) due Mon Dec 28."
+  }
+ ],
+ "catalysts": [
+  {
+   "date": "Dec 25",
+   "days": 0,
+   "event": "Christmas: US, European and most Asian markets shut",
+   "note": "US trading resumes Mon Dec 28.",
+   "stars": 1,
+   "type": "Holiday",
+   "type_color": "grey"
+  },
+  {
+   "date": "Ongoing",
+   "days": 0,
+   "event": "USDJPY at 161.97 / JGB yields",
+   "note": "~0.03 yen under the 162 BOJ line; JP10Y 2.726%. BOJ December meeting summary due Dec 28.",
+   "stars": 3,
+   "type": "FX",
+   "type_color": "grey"
+  },
+  {
+   "date": "Ongoing",
+   "days": 0,
+   "event": "Chip-export bill: Trump says he will sign",
+   "note": "Passed both chambers; no signing reported as of this run. Beijing has protested (AP).",
+   "stars": 2,
+   "type": "Policy",
+   "type_color": "grey"
+  },
+  {
+   "date": "Dec 28",
+   "days": 3,
+   "event": "2Y ($69B) + 5Y ($70B) note auctions (7Y $44B on Dec 29)",
+   "note": "Month-end coupon supply in thin markets.",
+   "stars": 2,
+   "type": "Auction",
+   "type_color": "grey"
+  },
+  {
+   "date": "Dec 28",
+   "days": 3,
+   "event": "H.4.1 (Dec 23 level) and H.8 (Dec 16 level) -- delayed from Dec 24",
+   "note": "Reserves/TGA and bank demand into year-end. Next H.4.1 after that is Dec 31.",
+   "stars": 2,
+   "type": "Data",
+   "type_color": "grey"
+  },
+  {
+   "date": "Dec 31",
+   "days": 6,
+   "event": "Year-end funding / SOFR",
+   "note": "SOFR is +4bp over IORB going in, with RRP at ~zero.",
+   "stars": 2,
+   "type": "Data",
+   "type_color": "grey"
+  }
+ ],
+ "plumbing": {
+  "walcl_b": 6749.679,
+  "tga_b": 849.676,
+  "tga_color": "green",
+  "tga_delta": "$849.676B (Dec 16 H.4.1, -$17.8B w/w; unchanged vintage)",
+  "reserves_t": 2.996,
+  "reserves_color": "green",
+  "reserves_delta": "$2.996T (Dec 16 H.4.1, +$3.4B w/w; unchanged vintage)",
+  "rrp_b": 0.85,
+  "rrp_color": "amber",
+  "rrp_delta": "$0.850B (Dec 24, from $1.415B) -- buffer ~zero",
+  "sofr_pct": 4.19,
+  "sofr_color": "amber",
+  "sofr_delta": "4.19% (Dec 23, latest print)",
+  "sofr_iorb_bps": 4,
+  "sofr_iorb_note": "SOFR 4.19% vs IORB 4.15% (+4bp) on Dec 23 -- below the +10bp stress line. Watch into year-end with RRP empty.",
+  "iorb_pct": 4.15,
+  "iorb_delta": "4.15% (since Dec 10)",
+  "net_liquidity_t": 5.899,
+  "walcl_delta": "$6.750T (Dec 16 H.4.1, +$6.6B w/w)"
+ },
+ "duration": {
+  "tlt": 79.75,
+  "tlt_color": "red",
+  "tlt_delta": "-0.18% (Thu close)",
+  "shy": 81.13,
+  "shy_color": "amber",
+  "shy_delta": "+0.06% (Thu close)",
+  "tlt_shy_ratio": 0.983,
+  "hyg": 76.37,
+  "hyg_color": "amber",
+  "hyg_delta": "+0.22% (Thu close)",
+  "move": 82.72,
+  "move_color": "red",
+  "move_delta": "82.72 (-1.8% vs prior run) -- ~2.7 points over the 80 line",
+  "t10yie": 2.17,
+  "t10yie_color": "amber",
+  "t10yie_delta": "2.17% (Dec 24, unch)",
+  "real_yield": 2.858
+ },
+ "duration_score": {
+  "score": -3,
+  "label": "NEGATIVE, UNCHANGED -- 10Y STAYS ABOVE 5% (5.028%), 30Y 5.432%; CREDIT IMPROVING (HY OAS 3.55%); MOVE 82.7; NO NEW AUCTIONS OR TIPS PRINTS OVER THE HOLIDAY",
+  "note": "Since the prior run: 3M -0.5, 6M +0.3, 2Y -0.7, 5Y -0.6, 10Y +0.2, 30Y +0.5bp. DFII5 2.70% / DFII10 2.86% (Dec 22, no newer print); T5YIE 2.16% / T10YIE 2.17% (Dec 24, -2bp / unch). Implied real 10Y ~2.86%. Real-2Y proxy 1.83% (2Y 4.855% - EXPINF2YR 3.02%, Dec model), about flat. James framework: 'Not CPI panic. Real-rate pressure.' If nominal 2Y starts falling -> transition to cuts/growth-scare; it slipped 0.7bp, too little to count. The dollar index is flat (106.12) but USDJPY is at 161.97, so the FX leg of the chain is the one to watch."
+ },
+ "breakevens": {
+  "dfii5": 2.7,
+  "dfii10": 2.86,
+  "t5yie": 2.16,
+  "t10yie": 2.17,
+  "expinf2yr": 3.02,
+  "source_note": "DFII5 2.70% / DFII10 2.86% -- TradingView watchlist, matching the FRED Dec 22 print (no newer print yet). T5YIE 2.16%, T10YIE 2.17% (Dec 24, -2bp / unch). EXPINF2YR 3.02% (Dec monthly model). DFII7 2.77% / DFII20 3.11% / DFII30 3.25% (Dec 22)."
+ },
+ "credit": {
+  "hy_oas": 3.55,
+  "hy_oas_color": "red",
+  "hy_oas_delta": "3.55% (Dec 23 FRED print, -3bp) -- 5bp ABOVE the 3.5% trigger",
+  "ig_oas": 0.96,
+  "ig_oas_color": "green",
+  "ig_oas_delta": "0.96% (Dec 23, -1bp)",
+  "ally": 38.25,
+  "ally_color": "green",
+  "ally_delta": "+1.16% (Thu close)",
+  "cacc": 462.87,
+  "cacc_color": "green",
+  "cacc_delta": "+0.29% (Thu close)",
+  "cof": 171.88,
+  "cof_color": "green",
+  "cof_delta": "+0.61% (Thu close)",
+  "hyg": 76.37,
+  "hyg_delta": "+0.22% (Thu close)",
+  "hyg_color": "amber"
+ },
+ "curve": {
+  "us03my": 4.442,
+  "us06my": 4.672,
+  "us02y": 4.855,
+  "us05y": 4.862,
+  "us10y": 5.028,
+  "us30y": 5.432,
+  "deltas": {
+   "us03my": {
+    "level": 4.442,
+    "chg_1d_bps": -1.0,
+    "chg_since_prior_run_bps": -0.5
+   },
+   "us06my": {
+    "level": 4.672,
+    "chg_1d_bps": 0.3,
+    "chg_since_prior_run_bps": 0.3
+   },
+   "us02y": {
+    "level": 4.855,
+    "chg_1d_bps": -0.6,
+    "chg_since_prior_run_bps": -0.7
+   },
+   "us05y": {
+    "level": 4.862,
+    "chg_1d_bps": 0.0,
+    "chg_since_prior_run_bps": -0.6
+   },
+   "us10y": {
+    "level": 5.028,
+    "chg_1d_bps": 1.0,
+    "chg_since_prior_run_bps": 0.2
+   },
+   "us30y": {
+    "level": 5.432,
+    "chg_1d_bps": 2.0,
+    "chg_since_prior_run_bps": 0.5
+   }
+  },
+  "spread_2s10s": 0.173,
+  "spread_3m10y": 0.586,
+  "spread_2s30s": 0.577,
+  "real_10y": 2.858,
+  "real_2y_proxy": 1.835,
+  "us_japan_spread_bps": 230,
+  "topology": "Fri Dec 25 (US shut; last Dec 24 levels): 3M -0.5, 6M +0.3, 2Y -0.7, 5Y -0.6, 10Y +0.2, 30Y +0.5bp vs the prior run. 10Y holds above 5%. 2s10s 17.3bp (from 16.4), 2s30s 57.7bp (from 56.5).",
+  "topology_interp": "LITTLE CHANGED, SLIGHTLY STEEPER: the front end eased under 1bp and the 30Y rose 0.5bp. Not STRESS/FISCAL: 30Y 5.432% is ~7bp under 5.5%, recent auctions were strong, and SOFR-IORB is +4bp (Dec 23)."
+ },
+ "fx": {
+  "dxy": 106.123,
+  "dxy_color": "amber",
+  "dxy_delta": "-0.22% Thu (flat vs prior run)",
+  "usdjpy": 161.966,
+  "usdjpy_alert": false,
+  "usdjpy_note": "USDJPY 161.97 (+0.09%) -- below the 162 BOJ threshold but only ~0.03 yen under it",
+  "usdkrw": 1342.14,
+  "usdkrw_note": "USDKRW 1,342.14 (+0.65%) -- well below the 1,530 BOK watch level",
+  "usdkrw_pass": true,
+  "usdcny": 6.6804,
+  "jp10y": 2.726,
+  "ni225": 60244.82,
+  "us_japan_spread_bps": 230,
+  "japan_note": "JP10Y 2.726% (-1.4bp vs prior run); NI225 60,245 (-0.61%, Dec 25 close). US-Japan 10Y spread 230bp (from 229). Tokyo core CPI 3.1% y/y in December vs 3.2% expected and 2.9% in November (Global View)."
+ },
+ "korea_gate": {
+  "status": "closed",
+  "conditions_met": 2,
+  "ewy": 126.69,
+  "ewy_pass": false,
+  "ewy_sma20": 137.53,
+  "usdkrw": 1342.14,
+  "usdkrw_pass": true,
+  "usdkrw_threshold": 1530,
+  "kospi": 5246.43,
+  "kospi_pass": true,
+  "kospi_sma5": 5216.82,
+  "kospi_threshold": 5216.82,
+  "note": "Gate CLOSED 2/3: EWY 126.69 (Thu Dec 24 close, -0.51%) vs TradingView SMA20 137.53 -- FAIL. The SMA20 is unadjusted for the $16.08 distribution (ex Dec 15); adjusted it is ~127.88, and EWY is below that too, so Wednesday's borderline reading is gone. USDKRW 1,342.14 passes (<1,530). KOSPI 5,246.43 (Dec 24 close; Seoul shut Dec 25) is ~30 points above its 5-day SMA 5,216.82 -- PASS (closes Dec 18-24: 5,150.48 / 5,290.34 / 5,173.41 / 5,223.44 / 5,246.43; Yahoo)."
+ },
+ "semis": {
+  "soxx": 141.76,
+  "soxx_color": "amber",
+  "soxx_delta": "-0.96% (Thu close)",
+  "qqq": 680.84,
+  "qqq_color": "green",
+  "qqq_delta": "+0.53% (Thu close)",
+  "spy": 740.23,
+  "spy_color": "green",
+  "spy_delta": "+0.79% (Thu close)",
+  "soxx_spy_ratio": 0.192
+ },
+ "chain": [
+  {
+   "ticker": "DRAM",
+   "price": 40.37,
+   "color": "amber",
+   "delta": "-1.27% (Thu close)",
+   "note": "Memory ETF slipped with chips Thursday. Seoul was shut Dec 25; Thu closes were SK Hynix 1,178,000 (+0.08%) and Samsung 183,700 (+1.60%)."
+  },
+  {
+   "ticker": "NVDA",
+   "price": 140.72,
+   "color": "amber",
+   "delta": "-0.06% (Thu close)",
+   "note": "NVDA 140.72 -- flat. Trump said on Dec 24 he will sign the chip-export bill (NBC interview, via Investing.com); no signing reported yet."
+  }
+ ],
+ "chain_note": "Only DRAM and NVDA are present in the watchlist; CRDO, ASX, GLW, LITE, AMKR, MU, APH, POWI, EOSE remain removed. US prices are Thu Dec 24 closes (US markets shut Dec 25).",
+ "crosschecks": {
+  "oil": {
+   "value": 80.93,
+   "color": "amber",
+   "delta": "-0.44% (Dec 24; no trading today)",
+   "note": "WTI $80.93 on the watchlist, -0.44% Thu (+0.1% vs prior run) -- no >3% move. Oil is not trading today."
+  },
+  "gold": {
+   "value": 3636.35,
+   "color": "green",
+   "delta": "+0.30% (Dec 24)",
+   "note": "Gold $3,636 (-0.1% vs prior run) -- steady, with the dollar index flat and no new real-yield print."
+  },
+  "vix": {
+   "value": 14.83,
+   "color": "green",
+   "delta": "-0.85pt Thu; -0.60 vs prior run",
+   "note": "VIX 14.83 at the Dec 24 close -- lower in a shortened session; MOVE eased to 82.72."
+  }
+ },
+ "sector_rotation": {
+  "best_fit": "liquidity_expansion",
+  "second_fit": "inflation_reacceleration",
+  "confidence": "Low",
+  "current_regime": "Broad equity gains and tighter credit (HY OAS 3.55%) with lagging semis, against a 10Y above 5% and a yen at 162",
+  "regime_scores": {
+   "liquidity_expansion": 22,
+   "inflation_reacceleration": 20,
+   "liquidity_shock": 12,
+   "disinflationary_slowdown": 11,
+   "recession": 10
+  },
+  "mixed_signals": "Explicitly mixed. Liquidity Expansion has improving credit, lower vol and broader equity gains, but not semis leadership, falling real yields (no new print) or a weaker dollar (flat). Inflation Reacceleration still has high yields and core PCE at 3.4%, but 5Y breakevens slipped 2bp and oil was flat. Two points on holiday data is not a rotation signal.",
+  "actionable_output": {
+   "current_tactical_leaders": "Cash/short Treasuries core; quality growth and financials next. Hold off adding semis until the chip-export bill is signed and priced in a full session; no Korea adds while the gate is closed.",
+   "leaders_if_confirmed": "If HY OAS goes under 3.5%, MOVE under 80 and the 10Y under 5%, re-open semis/memory (Liquidity Expansion). If breakevens keep rising, tilt to energy/value/financials (Inflation Reacceleration). If USDJPY breaks 162 or the 30Y moves through 5.5%, go to cash/short-duration Treasuries."
+  }
+ },
+ "changed_today": [
+  "Holiday run: US, European and most Asian markets shut Dec 25; US values are Dec 24 closes",
+  "Trump said on Dec 24 he will sign the chip-export bill; SOXX -0.96%, DRAM -1.27%, NVDA flat, while SPY rose 0.79%",
+  "HY OAS 3.55% (Dec 23, -3bp) -- 5bp over the trigger; IG 0.96%; HYG and all three lenders up Thu",
+  "VIX 14.83 (from 15.43) and MOVE 82.72 (from 84.25)",
+  "Curve little changed: 10Y 5.028%, 30Y 5.432% (~7bp from 5.5%), 2Y 4.855%",
+  "USDJPY 161.97, ~0.03 yen under 162; NI225 -0.61%; Tokyo core CPI 3.1% vs 3.2% expected",
+  "Korea gate stays 2/3; EWY 126.69 is now below the adjusted SMA20 (~127.88) as well as the raw one",
+  "T5YIE 2.16% (Dec 24, -2bp), T10YIE 2.17% (unch); no new auctions, H.4.1, H.8, SOFR or TIPS prints"
+ ],
+ "section_horizons": {
+  "plumbing": "structural",
+  "curve": "structural",
+  "fx": "structural",
+  "credit": "structural",
+  "duration": "tactical",
+  "crosschecks": "tactical",
+  "semis": "tactical",
+  "korea_gate": "structural",
+  "treasury_auctions": "structural"
+ },
+ "treasury_auctions": {
+  "meta": {
+   "last_updated": "2026-12-25T14:12:00.000Z",
+   "source": "TreasuryDirect TA_WS (securities/search)",
+   "status": "ok",
+   "methodology_note": "Checked TreasuryDirect TA_WS 2026-12-25: no new auctions since the Dec 23 5Y TIPS reopening; scores carried forward unchanged. Shares are % of total accepted incl. SOMA/noncompetitive. FRNs are described but not scored.",
+   "checked": "2026-12-25"
+  },
+  "state": "Healthy",
+  "state_since": "2026-10-08",
+  "absorption_score": 84,
+  "dealer_stress_score": 16,
+  "sofr_iorb_bps": 4,
+  "latest_settled_auctions": [
+   {
+    "cusip": "91282CRR4",
+    "type": "TIPS",
+    "term": "5-Year TIPS (4Y10M reopening)",
+    "auctionDate": "2026-12-23",
+    "issueDate": "2026-12-31",
+    "highYield": 2.712,
+    "bidToCover": 2.62,
+    "totalAccepted_b": 26.364,
+    "dealer_pct": 4.23,
+    "direct_pct": 20.82,
+    "indirect_pct": 65.41,
+    "dealer_pctile": null,
+    "indirect_pctile": null,
+    "direct_pctile": null,
+    "btc_pctile": null,
+    "tail_bps": null,
+    "pctile_note": "Fewer than 8 comparable 5Y TIPS auctions in the ledger (2 incl. this one) -- percentile not valid. $24B offering; shares are of $26.36B total accepted, which exceeds the offering (add-on), so they sum to <100% (competitive par awarded: dealer $1.12B / direct $5.49B / indirect $17.24B). Allotted at high 28.36%. Vs the Oct 22 auction of the same CUSIP (2.367%, BTC 2.41, dealer 5.46%, direct 32.03%, indirect 61.27%): higher BTC, lower dealer take, higher indirect share -- very strong."
+   },
+   {
+    "cusip": "912810UZ9",
+    "type": "Bond",
+    "term": "20-Year (19Y11M reopening)",
+    "auctionDate": "2026-12-22",
+    "issueDate": "2026-12-28",
+    "highYield": 5.44,
+    "bidToCover": 2.8,
+    "totalAccepted_b": 13.0,
+    "dealer_pct": 6.23,
+    "direct_pct": 32.0,
+    "indirect_pct": 61.21,
+    "dealer_pctile": null,
+    "indirect_pctile": null,
+    "direct_pctile": null,
+    "btc_pctile": null,
+    "tail_bps": null,
+    "pctile_note": "Fewer than 8 comparable 20Y auctions in the ledger -- percentile not valid. Shares are of $13.00B total accepted (competitive par awarded: dealer $0.81B / direct $4.16B / indirect $7.96B). Allotted at high 19.58%. Vs prior 20Ys: Nov 18 original (5.459%, BTC 2.63, dealer 11.73%, indirect 54.01%), Oct 21 (5.469%, BTC 2.73, dealer 10.18%, indirect 57.71%), Sep 15 (5.420%, BTC 2.57, dealer 16.74%, indirect 52.12%), Jul 22 (BTC 2.64, dealer 14.5%, indirect 68.5%) -- highest BTC and lowest dealer take of any 20Y in the ledger: very strong."
+   },
+   {
+    "cusip": "912810UY2",
+    "type": "Bond",
+    "term": "30-Year (29Y11M reopening)",
+    "auctionDate": "2026-12-10",
+    "issueDate": "2026-12-15",
+    "highYield": 5.3,
+    "bidToCover": 2.57,
+    "totalAccepted_b": 22.0,
+    "dealer_pct": 8.12,
+    "direct_pct": 21.06,
+    "indirect_pct": 70.68,
+    "dealer_pctile": null,
+    "indirect_pctile": null,
+    "direct_pctile": null,
+    "btc_pctile": null,
+    "tail_bps": null,
+    "pctile_note": "Fewer than 8 comparable 30Y auctions in the ledger (4 incl. this one) -- percentile not valid. Shares are of $22.00B total accepted (competitive par awarded: dealer $1.79B / direct $4.63B / indirect $15.55B). Vs prior 30Ys: Nov 12 original (5.441%, BTC 2.36, dealer 9.45%, indirect 56.49%), Oct 8 (5.618%, BTC 2.54, dealer 6.62%, indirect 70.45%), Sep 10 (5.308%, BTC 2.61, dealer 2.2%, indirect 79.33%) -- BTC up sharply from Nov, indirect share back to the Oct level, dealer take lower than Nov: strong, one day after a Fed hike."
+   },
+   {
+    "cusip": "91282CRX1",
+    "type": "Note",
+    "term": "10-Year (reopening)",
+    "auctionDate": "2026-12-08",
+    "issueDate": "2026-12-15",
+    "highYield": 4.977,
+    "bidToCover": 2.64,
+    "totalAccepted_b": 39.0,
+    "dealer_pct": 3.98,
+    "direct_pct": 22.47,
+    "indirect_pct": 73.0,
+    "dealer_pctile": null,
+    "indirect_pctile": null,
+    "direct_pctile": null,
+    "btc_pctile": null,
+    "tail_bps": null,
+    "pctile_note": "Fewer than 8 comparable nominal 10Y auctions in the ledger -- percentile not valid. Shares are of $39.00B total accepted (competitive par awarded: dealer $1.55B / direct $8.76B / indirect $28.47B). Allotted at high 14.77%. Vs prior 10Ys: Nov 10 (5.020%, BTC 2.46, dealer 8.08%, indirect 50.61%), Oct 7 (BTC 2.77, dealer 2.46%, indirect 77.8%), Sep 9 (BTC 2.71, dealer 4.3%, indirect 78.99%) -- dealer take second-lowest in the ledger, BTC up sharply from November: very strong."
+   },
+   {
+    "cusip": "91282CSB8",
+    "type": "Note",
+    "term": "3-Year",
+    "auctionDate": "2026-12-07",
+    "issueDate": "2026-12-15",
+    "highYield": 4.819,
+    "bidToCover": 2.74,
+    "totalAccepted_b": 58.0,
+    "dealer_pct": 7.82,
+    "direct_pct": 21.66,
+    "indirect_pct": 69.47,
+    "dealer_pctile": null,
+    "indirect_pctile": null,
+    "direct_pctile": null,
+    "btc_pctile": null,
+    "tail_bps": null,
+    "pctile_note": "Fewer than 8 comparable 3Y auctions in the ledger (5 incl. this one) -- percentile not valid. Shares are of $58.00B total accepted (competitive-only: dealer 7.9% / direct 21.9% / indirect 70.2% of $57.39B). Allotted at high 79.26%. Vs prior 3Ys: Nov 9 (4.627%, BTC 2.53, dealer 7.84%, indirect 45.9%), Oct 6 (BTC 2.62, dealer 10.31%, indirect 55.3%), Sep 8 (BTC 2.72, dealer 10.84%, indirect 61.7%), Aug 11 (BTC 2.71, dealer 9.3%) -- highest BTC and indirect share of any 3Y in the ledger, dealer take tied for lowest: very strong."
+   },
+   {
+    "cusip": "91282CSA0",
+    "type": "Note",
+    "term": "7-Year",
+    "auctionDate": "2026-11-25",
+    "issueDate": "2026-11-30",
+    "highYield": 4.708,
+    "bidToCover": 2.43,
+    "totalAccepted_b": 48.536,
+    "dealer_pct": 7.72,
+    "direct_pct": 29.76,
+    "indirect_pct": 52.18,
+    "dealer_pctile": null,
+    "indirect_pctile": null,
+    "direct_pctile": null,
+    "btc_pctile": null,
+    "tail_bps": null,
+    "pctile_note": "Fewer than 8 comparable 7Y auctions in the ledger (5 incl. this one) -- percentile not valid. Shares are of $48.54B total accepted incl. SOMA/noncompetitive (competitive-only: dealer 8.6% / direct 33.2% / indirect 58.2% of $43.52B). Allotted at high 41.41%. Vs prior 7Ys: Oct 29 (4.894%, BTC 2.46, dealer 8.4%, indirect 51.6%), Sep 24 (BTC 2.42, dealer 10.8%), Aug 27 (BTC 2.50, dealer 10.8%), Jul 28 (BTC 2.49, dealer 11.7%) -- lowest 7Y dealer take in the ledger; BTC in line; indirect steady: solid."
+   }
+  ],
+  "transmission": {
+   "auction_weakness": false,
+   "dealer_pressure": false,
+   "repo_confirmation": false
+  },
+  "narrative": "No auctions settled or were held since the prior run, so absorption (84) and dealer stress (16) carry forward and the module stays HEALTHY. The last two coupons were very strong: the Dec 23 5Y TIPS reopening (2.712%, BTC 2.62, dealer 4.23%, indirect 65.41%) and the Dec 22 20Y (5.440%, BTC 2.80, dealer 6.23%, indirect 61.21%). Repo was calm at the last print: SOFR 4.19% on Dec 23, 4bp over IORB. With the 10Y (5.028%) and 30Y (5.432%) still elevated, this is DURATION REPRICING (absorption healthy, dealer take low, repo normal), not TREASURY INTERMEDIATION STRESS. Transmission flags all false. The 20Y and 2Y FRN settle Dec 28, the TIPS Dec 31. Next: 2Y ($69B) and 5Y ($70B) on Dec 28, 7Y ($44B) on Dec 29.",
+  "pending": [],
+  "iorb_pct": 4.15,
+  "sofr_pct": 4.19,
+  "tail_bps": null
+ },
+ "v2": {
+  "regime_header": {
+   "label": "HOLIDAY RUN: CREDIT 5BP FROM ITS TRIGGER (HY OAS 3.55%); VIX 14.8, MOVE 82.7; SEMIS LAG AS TRUMP SAYS HE WILL SIGN CHIP-EXPORT BILL; 10Y ABOVE 5%, 30Y 5.43%; USDJPY AT THE EDGE OF 162; KOREA GATE 2/3",
+   "state_confidence": "MEDIUM",
+   "mechanism_confidence": "MEDIUM",
+   "confidence_level": "STATE: MEDIUM / MECHANISM: MEDIUM",
+   "confidence_level_legacy": "MEDIUM",
+   "provisional": true,
+   "one_liner": "Fri Dec 25 (US shut; Dec 24 closes): 10Y 5.028% (+0.2bp), 30Y 5.432% (+0.5bp), 2Y 4.855% (-0.7bp). DFII5/10 2.70/2.86% (Dec 22); breakevens 2.16/2.17%. HY OAS 3.55% (-3bp), IG 0.96%. VIX 14.8, MOVE 82.7. WTI $80.93. SPY +0.8%, SOXX -1.0% Thu. NI225 -0.6%. SOFR 4.19% vs IORB 4.15% (Dec 23). USDJPY 161.97. No new auctions."
+  },
+  "master_scores": {
+   "liquidity_resilience": {
+    "value": 56,
+    "bucket": "MODERATE",
+    "label": "HOLDING -- LAST AUCTIONS VERY STRONG (5Y TIPS DEALER 4.23%, 20Y 6.23%); RESERVES $2.996T (DEC 16); SOFR +4BP OVER IORB (DEC 23); RRP ~ZERO; BANK DEMAND +$17.9B (H.8 DEC 9)"
+   },
+   "monetary_restrictiveness": {
+    "value": 86,
+    "bucket": "HIGH",
+    "label": "HIGH -- FED FUNDS 4.00-4.25%; 2Y 4.855%, 10Y 5.028% (ABOVE 5%), 30Y 5.432%; DFII5 2.70%, DFII10 2.86%; MOVE 82.7"
+   },
+   "system_regime": "CONTROLLED TIGHTENING / LIQUIDITY PROTECTED -- TREASURY LAYER CLEAN (LAST AUCTIONS VERY STRONG, SOFR-IORB +4BP) WITH THE 10Y ABOVE 5%; CREDIT IMPROVING (HY OAS 3.55%, 5BP OVER TRIGGER); SEMIS LAGGING; VIX 14.8, MOVE 82.7",
+   "regime_matrix_note": "LOW restrictiveness + HIGH resilience = Liquidity-Driven Risk-On · HIGH+HIGH = Controlled Tightening/Liquidity Protected · HIGH+LOW = Liquidity Contraction/Risk-Off · LOW+LOW = Weak/Transitional."
+  },
+  "transmission": {
+   "drivers": [
+    "Fed policy",
+    "Inflation",
+    "Growth / labor",
+    "Fiscal financing",
+    "Treasury supply",
+    "Global monetary conditions",
+    "FX / Japan"
+   ],
+   "monetary_restrictiveness": {
+    "state": "HIGH -- 10Y HOLDS ABOVE 5%; CURVE LITTLE CHANGED; NO NEW TIPS PRINT; 5Y BREAKEVEN -2BP",
+    "bullets": [
+     "Fed funds 4.00-4.25% (Dec 9 hike); IORB 4.15%; SOFR 4.19% (Dec 23)",
+     "US02Y 4.855% (-0.7bp vs prior run), US10Y 5.028% (+0.2bp), US30Y 5.432% (+0.5bp) -- ~7bp under 5.5%; 2s10s 17.3bp",
+     "DFII5 2.70% / DFII10 2.86% (Dec 22); T5YIE 2.16% / T10YIE 2.17% (Dec 24); implied real 10Y ~2.86%",
+     "DXY 106.12 (flat vs prior run); USDJPY 161.97 (~0.03 under 162); JP10Y 2.726%"
+    ],
+    "note": "Real-2Y proxy (US02Y - EXPINF2YR 3.02%, Dec) is 1.83% (about flat). James framework: 'Not CPI panic. Real-rate pressure.' The slip in 5Y breakevens fits that read. Watch signal: nominal 2Y is down under 1bp, so no cuts/growth-scare transition. The dollar index is flat but USDJPY is right at 162."
+   },
+   "shock_absorbers": {
+    "state": "CONFIRMED / VERY STRONG 20Y AND 5Y TIPS ABSORPTION; BANK DEMAND CONFIRMED (H.8 DEC 9); CORPORATE CONFIRMED (Q3)",
+    "bullets": [
+     "MMF assets $7.93T -- CONFIRMED, not rescraped this run (ICI, stale vintage)",
+     "Bank demand CONFIRMED: $4,886.3B Treasury+agency (H.8 Dec 9, unchanged vintage), +$17.9B w/w; corporate demand CONFIRMED (low frequency): $248.0B (Z.1 Q3 2026, +$26.9B q/q, +12.2%)",
+     "Treasury buybacks: not rescraped this run",
+     "Auctions: none since the prior run. Last: 5Y TIPS (Dec 23) 2.712%, BTC 2.62, dealer 4.23%, indirect 65.41%; 20Y (Dec 22) 5.440%, BTC 2.80, dealer 6.23%; next: 2Y + 5Y Dec 28, 7Y Dec 29"
+    ]
+   },
+   "market_liquidity_outcome": {
+    "state": "REPO CALM (+4BP OVER IORB, DEC 23); RRP ~ZERO; CREDIT IMPROVING (HY OAS 3.55%); MOVE EASING (82.7)",
+    "bullets": [
+     "Dec 16 H.4.1 (unchanged; next release Mon Dec 28): WALCL $6.750T, TGA $849.676B, reserves $2.996T; net liquidity $5.899T (RRP Dec 24)",
+     "RRP $0.850B (Dec 24); SOFR 4.19% vs IORB 4.15% (+4bp, Dec 23)",
+     "MOVE 82.72 (from 84.25); HY OAS 3.55% (Dec 23, -3bp), IG 0.96%"
+    ]
+   },
+   "market_impact": {
+    "state": "BROAD MARKET UP, SEMIS LAG ON CHIP-EXPORT BILL; VIX 14.8; OIL FLAT; KOREA GATE 2/3",
+    "bullets": [
+     "US Thu close (short session): SPY 740.23 (+0.79%), QQQ 680.84 (+0.53%), SOXX 141.76 (-0.96%), NVDA 140.72 (-0.06%), DRAM 40.37 (-1.27%); TLT 79.75",
+     "Asia Fri: NI225 -0.61% to 60,245; Seoul shut (KOSPI 5,246.43 on Dec 24, 5d SMA 5,216.82); USDKRW 1,342.14; EWY 126.69 (Thu, -0.51%)",
+     "Oil $80.93 (-0.44% Thu), gold $3,636, DXY 106.12; USDJPY 161.97; JP10Y 2.726%"
+    ]
+   },
+   "bottom_line": "A quiet holiday run with small improvements. HY OAS tightened to 3.55% and MOVE eased to 82.7, so Group C and Group B are both still active but closer to switching off; Group A is clean. Broad equities rose while semis lagged on the chip-export bill. None of this has been tested in a full session. Monday brings the 2Y and 5Y auctions and the delayed H.4.1 and H.8. What would change the read: HY OAS under 3.5% and MOVE under 80 (better); USDJPY through 162, the chip-export bill restarting the trade dispute, or the 30Y through 5.5% with a confirming signal (worse)."
+  },
+  "curve_topology": {
+   "classification": "LITTLE CHANGED (2Y -0.7BP, 10Y +0.2BP, 30Y +0.5BP) -- 10Y 5.028% HOLDS ABOVE 5%",
+   "points": {
+    "us03my": 4.442,
+    "us06my": 4.672,
+    "us02y": 4.855,
+    "us05y": 4.862,
+    "us10y": 5.028,
+    "us30y": 5.432
+   },
+   "deltas": {
+    "us03my": {
+     "level": 4.442,
+     "chg_1d_bps": -1.0,
+     "chg_since_prior_run_bps": -0.5,
+     "chg_1w_bps": null
+    },
+    "us06my": {
+     "level": 4.672,
+     "chg_1d_bps": 0.3,
+     "chg_since_prior_run_bps": 0.3,
+     "chg_1w_bps": null
+    },
+    "us02y": {
+     "level": 4.855,
+     "chg_1d_bps": -0.6,
+     "chg_since_prior_run_bps": -0.7,
+     "chg_1w_bps": null
+    },
+    "us05y": {
+     "level": 4.862,
+     "chg_1d_bps": 0.0,
+     "chg_since_prior_run_bps": -0.6,
+     "chg_1w_bps": null
+    },
+    "us10y": {
+     "level": 5.028,
+     "chg_1d_bps": 1.0,
+     "chg_since_prior_run_bps": 0.2,
+     "chg_1w_bps": null
+    },
+    "us30y": {
+     "level": 5.432,
+     "chg_1d_bps": 2.0,
+     "chg_since_prior_run_bps": 0.5,
+     "chg_1w_bps": null
+    }
+   },
+   "spread_2s10s": 0.173,
+   "spread_2s30s": 0.577,
+   "interpretation": "Since the prior run: 3M -0.5, 6M +0.3, 2Y -0.7, 5Y -0.6, 10Y +0.2, 30Y +0.5bp. No tenor moved 1bp, in a shortened session before the holiday. No new TIPS print. Not STRESS/FISCAL (recent auction demand strong, 30Y under 5.5%, SOFR-IORB +4bp).",
+   "so_what": "2s10s 17.3bp (from 16.4), 2s30s 57.7bp (from 56.5). 10Y 5.028%, 30Y 5.432% (~7bp from 5.5%). Next long-end supply test is in January; 2Y/5Y/7Y come Dec 28-29."
+  },
+  "real_yield_breakeven": {
+   "as_of": "2026-12-25 (TIPS ladder = Dec 22 print; breakevens Dec 24)",
+   "as_of_note": "DFII5 2.70% / DFII7 2.77% / DFII10 2.86% / DFII20 3.11% / DFII30 3.25% (FRED Dec 22, latest available); T5YIE 2.16% / T10YIE 2.17% (Dec 24).",
+   "nominal_10y": 5.028,
+   "breakeven_10y": 2.17,
+   "breakeven_5y": 2.16,
+   "breakeven_20y_30y_note": "FRED does not publish official 20Y/30Y breakeven series (only 5Y and 10Y). Implied 20Y/30Y breakevens (DGS-DFII) are not shown here to avoid presenting an unofficial derived figure as an official one.",
+   "classification": "NO NEW TIPS PRINT (LADDER STILL DEC 22); 5Y BREAKEVEN -2BP, 10Y UNCHANGED (DEC 24) -- IMPLIED REAL 10Y ~2.86%",
+   "comparison_period": "vs the prior run (Dec 24)",
+   "data_mismatch": false,
+   "source": "TradingView live watchlist (DFII5/DFII10/T5YIE/T10YIE) + live US10Y",
+   "so_what": "FRED has not posted a Dec 23 TIPS print, so the ladder is unchanged (DFII5 2.70%, DFII10 2.86%; daily changes shown are for Dec 22). The 5Y breakeven gave back Wednesday's 2bp rise. US10Y 5.028% less T10YIE 2.17% implies a 10Y real yield of ~2.86%, flat vs the prior run.",
+   "ladder": [
+    {
+     "tenor": "2Y",
+     "real": null,
+     "role": "n/a",
+     "chg_1d_bps": null,
+     "chg_1w_bps": null,
+     "note": "2Y TIPS not issued"
+    },
+    {
+     "tenor": "5Y",
+     "real": 2.7,
+     "role": "PRIMARY",
+     "chg_1d_bps": -3,
+     "chg_1w_bps": null,
+     "note": "DFII5 (Dec 22 print)"
+    },
+    {
+     "tenor": "7Y",
+     "real": 2.77,
+     "role": "secondary",
+     "chg_1d_bps": -2,
+     "chg_1w_bps": null,
+     "note": "DFII7 (Dec 22 print)"
+    },
+    {
+     "tenor": "10Y",
+     "real": 2.86,
+     "role": "CONFIRMATION",
+     "chg_1d_bps": -1,
+     "chg_1w_bps": null,
+     "note": "DFII10 (Dec 22 print)"
+    },
+    {
+     "tenor": "20Y",
+     "real": 3.11,
+     "role": "secondary",
+     "chg_1d_bps": 0,
+     "chg_1w_bps": null,
+     "note": "DFII20 (Dec 22 print)"
+    },
+    {
+     "tenor": "30Y",
+     "real": 3.25,
+     "role": "secondary",
+     "chg_1d_bps": -1,
+     "chg_1w_bps": null,
+     "note": "DFII30 (Dec 22 print)"
+    }
+   ],
+   "label_intraday": "INTRADAY / MARKET ESTIMATE",
+   "label_official": "OFFICIAL DAILY CLASSIFICATION",
+   "intraday_market_estimate": {
+    "nominal_10y": 5.028,
+    "breakeven_10y_live": 2.17,
+    "implied_real_10y": 2.858,
+    "source": "TradingView US10Y + T10YIE",
+    "vs_official_real_10y_bps": -0.2,
+    "note": "US10Y 5.028% (Dec 24) less T10YIE 2.17% implies a 10Y real yield of ~2.86%, in line with DFII10 2.86% (Dec 22)."
+   }
+  },
+  "structural_demand": {
+   "core_question": "Is structural short-duration demand sufficient to absorb marginal Treasury financing without forcing materially greater duration supply onto dealer/private-sector balance sheets?",
+   "mmf": {
+    "total_aum_t": 7.93,
+    "total_aum_status": "CONFIRMED",
+    "total_aum_wow_change_b": 6.11,
+    "total_aum_wow_note": "This is the change in TOTAL industry AUM week-over-week -- it is NOT a measure of net Treasury purchases. Inflows can sit in repo or agency paper rather than bills/notes.",
+    "government_fund_aum_t": 6.55,
+    "government_fund_aum_status": "CONFIRMED",
+    "government_fund_aum_note": "Government/Treasury funds are the largest MMF subclass by AUM. This is a buyer-BASE size, not a measure of actual Treasury securities held -- government funds also hold repo (often Treasury-collateralized but not itself a Treasury security) and agency debt.",
+    "treasury_holdings_status": "PENDING DATA",
+    "treasury_holdings_note": "The ICI weekly release does not break out direct Treasury bill/note/bond holdings within government funds separately from repo and agency exposure. Actual $ of Treasury securities held by MMFs is not yet wired into this pipeline.",
+    "net_treasury_purchases_status": "PENDING DATA",
+    "net_treasury_purchases_note": "Marginal net Treasury purchases by MMFs this week cannot be measured from AUM changes alone. Not fabricated -- shown as PENDING until a flow-based source (e.g., Treasury OFR MMF holdings detail, or SEC N-MFP) is integrated.",
+    "retail_t": 3.1,
+    "institutional_t": 4.83,
+    "source": "ICI weekly Money Market Fund Assets release",
+    "last_updated": "2026-08-26",
+    "frequency": "WEEKLY",
+    "status": "PARTIALLY CONFIRMED"
+   },
+   "stablecoins": {
+    "status": "STRUCTURAL / MATERIALLY LOWER WEIGHT THAN MMF",
+    "total_b": 304.58,
+    "chg_7d_pct": 0.48,
+    "source": "DefiLlama aggregate stablecoin market cap",
+    "last_updated": "live",
+    "frequency": "NEAR-LIVE",
+    "note": "At $304.6B, aggregate stablecoin market cap is ~3.8% the size of MMF total AUM ($7.93T). Reserve base is roughly 26x smaller than the MMF industry. Stablecoin reserves are NOT counted as part of the current Treasury buyer base at comparable weight to MMFs -- treated as a structural/growth signal only, not a current-scale demand factor."
+   },
+   "banks_corporates": {
+    "bank": {
+     "as_of": "2026-12-09",
+     "value_b": 4886.3,
+     "wow_change_b": 17.9,
+     "off_recent_high_pct": -0.17,
+     "note": "Dec 9 vintage (H.8, released Dec 18; unchanged this run): +$17.9B (+0.37%) w/w to $4,886.3B -- buying resumed after the Dec 2 dip (Dec 2 revised to $4,868.4B; Nov 25 revised local high $4,894.5B, now just 0.17% away); ~$128B above the Sep 30 low ($4,758.4B). Includes agency securities. Next H.8 (Dec 16 level) due Mon Dec 28, delayed by the holiday.",
+     "source": "FRED H.8 (TASACBW027SBOG), weekly",
+     "status": "CONFIRMED"
+    },
+    "corporate": {
+     "status": "CONFIRMED (LOW FREQUENCY)",
+     "value_b": 248.0,
+     "as_of": "Q3 2026",
+     "qoq_change_b": 26.9,
+     "qoq_change_pct": 12.2,
+     "source": "FRED Z.1 Financial Accounts (TSABSNNCB), quarterly",
+     "note": "Q3 2026: $248.0B, +$26.9B (+12.2%) q/q -- reversed two straight declines; highest level in the recent series (Q4 2025 $237.5B, Q1 2026 $228.7B, Q2 2026 $221.1B). Same vintage as the prior run. Next Z.1 (Q4) ~Mar 2027."
+    },
+    "note": "Bank demand CONFIRMED weekly (H.8 Dec 9: $4,886.3B, +$17.9B w/w -- buying resumed after the Dec 2 dip, Dec 2 revised to $4,868.4B); corporate demand CONFIRMED quarterly (Q3 2026 $248.0B, +12.2% q/q). The full Dec refunding cleared with low dealer take and settled Dec 15; the Dec 22 20Y drew just 6.23% dealer take and the Dec 23 5Y TIPS 4.23%."
+   },
+   "soma": {
+    "status": "CONFIRMED",
+    "note": "Fed's own SOMA holdings: $541.99B T-Bills of $4.440T total Treasury holdings (12.2% bills); total SOMA (incl. agency/MBS/CMBS) $6.356T, -$12.9B w/w (QT runoff continuing). Source: NY Fed SOMA holdings, weekly (Wed level, published Thu). Last: 2026-08-26."
+   },
+   "treasury_issuance": {
+    "status": "PARTIALLY CONFIRMED",
+    "note": "Buyback operation cadence confirmed live and active (46 ops YTD 2026, most recent 2026-08-25) — this is Treasury buying back existing issues, not new issuance mix. Net bill/coupon/CMB issuance mix itself still requires the quarterly refunding financing tables and is not yet wired as a standalone series."
+   },
+   "demand_vs_supply_read": "CONFIRMED AND HEALTHY AT AUCTION -- MMF buyer base large ($7.93T AUM, stale vintage); SOMA/FIMA CONFIRMED; bank demand CONFIRMED (H.8 Dec 9 $4,886.3B, +$17.9B w/w -- buying resumed after the Dec 2 dip); corporate demand CONFIRMED, quarterly/lagged, and rising (Q3 2026 $248.0B, +12.2% q/q). Dec refunding: 3Y (BTC 2.74, dealer 7.8%, indirect 69.5%), 10Y (BTC 2.64, dealer 4.0%, indirect 73.0%), 30Y (BTC 2.57, dealer 8.1%, indirect 70.7%) -- all strong, the 30Y one day after a Fed hike; settled Dec 15. Dec 22 20Y reopening: BTC 2.80, dealer 6.23%, indirect 61.21%. Dec 23 5Y TIPS reopening: BTC 2.62, dealer 4.23%, indirect 65.41%. Net flow-level MMF Treasury purchases remain PENDING DATA.",
+   "status": "PARTIALLY CONFIRMED",
+   "status_note": "SOMA, bank and corporate demand are wired and CONFIRMED (bank on the Dec 9 weekly vintage; corporate on the Q3 2026 quarterly vintage). Module remains PARTIALLY CONFIRMED overall only because MMF net Treasury purchases are still unwired; the Dec refunding (3Y/10Y/30Y), the Dec 22 20Y and the Dec 23 5Y TIPS cleared strongly."
+  },
+  "shock_absorbers_table": [
+   {
+    "name": "Treasury buybacks",
+    "status_type": "CONFIRMED",
+    "current_read": "46 operations YTD 2026, active on a roughly weekly cadence. Most recent: 2026-08-25, Liquidity Support, Nominal Coupons, 5Y-7Y maturity bucket. Mix of regular 'Liquidity Support' operations spanning the coupon curve (bills through 30Y) plus periodic 'Cash Management' bill-area operations. Confirms the buyback mechanism is active and routine, not just structurally available.",
+    "confidence": "HIGH",
+    "trend": "Steady weekly cadence, no acceleration",
+    "source": "TreasuryDirect buyback operation results",
+    "last_updated": "2026-08-25",
+    "frequency": "~Weekly (per operation calendar)"
+   },
+   {
+    "name": "Treasury issuance composition",
+    "status_type": "PARTIALLY CONFIRMED",
+    "current_read": "Buyback operation cadence confirmed active (see Treasury buybacks row) — mostly weekly 'Liquidity Support' operations across the coupon curve, occasional 'Cash Management' bill-area operations. Full bills-vs-coupons issuance mix (as opposed to buyback mix) still requires the quarterly refunding financing tables — not yet wired as a standalone series.",
+    "confidence": "MEDIUM",
+    "trend": "n/a",
+    "source": "TreasuryDirect buyback results + quarterly refunding (financing tables not yet wired)",
+    "last_updated": "2026-08-25",
+    "frequency": "Per-operation / quarterly"
+   },
+   {
+    "name": "MMF demand",
+    "status_type": "CONFIRMED",
+    "current_read": "$7.93T total, +$6.1B w/w; $6.55T government/Treasury-repo.",
+    "confidence": "HIGH",
+    "trend": "Growing modestly",
+    "source": "ICI weekly release",
+    "last_updated": "2026-08-26",
+    "frequency": "WEEKLY"
+   },
+   {
+    "name": "Stablecoin demand",
+    "status_type": "STRUCTURAL / LOW CURRENT WEIGHT",
+    "current_read": "$304.6B aggregate market cap, +0.48% 7d.",
+    "confidence": "MEDIUM",
+    "trend": "Growing",
+    "source": "DefiLlama",
+    "last_updated": "live",
+    "frequency": "NEAR-LIVE"
+   },
+   {
+    "name": "Bank demand",
+    "status_type": "CONFIRMED",
+    "current_read": "Bank Treasury+agency holdings $4,886.3B (H.8 Dec 9), +$17.9B w/w -- buying resumed after the Dec 2 dip (revised $4,868.4B); within 0.2% of the Nov 25 local high ($4,894.5B), ~$128B above the $4,758.4B Sep 30 low. Includes agency debt.",
+    "confidence": "HIGH",
+    "trend": "Rising again after a one-week pause",
+    "source": "FRED H.8 (TASACBW027SBOG), weekly",
+    "last_updated": "2026-12-25 (Dec 9 vintage)",
+    "frequency": "Weekly (Wed level)",
+    "note": "Bundles Treasury with agency debt. Next H.8 (Dec 16 level) due Mon Dec 28, delayed by the holiday."
+   },
+   {
+    "name": "Corporate demand",
+    "status_type": "CONFIRMED (LOW FREQUENCY)",
+    "current_read": "$248.0B in Treasury securities held by nonfinancial corporate business (Fed Z.1) as of Q3 2026 -- +$26.9B (+12.2%) q/q, reversing two straight declines. Same Q3 vintage as the prior run.",
+    "confidence": "MEDIUM",
+    "trend": "Rebounded sharply in Q3 after two quarterly declines",
+    "source": "FRED Z.1 Financial Accounts (TSABSNNCB), quarterly",
+    "last_updated": "2026-12-25 (Q3 2026 vintage)",
+    "frequency": "Quarterly, ~10-12wk lag",
+    "note": "Quarterly Z.1 print with a ~10-12 week lag; next (Q4) ~Mar 2027."
+   },
+   {
+    "name": "SOMA bill composition",
+    "status_type": "CONFIRMED",
+    "current_read": "Fed's own SOMA portfolio: $541.99B T-Bills / $4.440T total Treasury holdings (Bills+Notes/Bonds+FRN+TIPS) = 12.2% bills. Total SOMA (incl. agency/MBS/CMBS) $6.356T, -$12.9B w/w. This is the Fed's own holdings mix, not Treasury's issuance mix (see the separate issuance-composition row).",
+    "confidence": "HIGH",
+    "trend": "SOMA total declining slowly (QT), -$12.9B w/w",
+    "source": "NY Fed SOMA holdings (newyorkfed.org/markets/soma-holdings)",
+    "last_updated": "2026-08-26",
+    "frequency": "Weekly (Wed level, published Thu)"
+   },
+   {
+    "name": "FIMA / Foreign Official Liquidity",
+    "status_type": "AVAILABLE / DORMANT (USAGE $0M)",
+    "current_read": "Backstop: AVAILABLE. Usage: $0M, unchanged w/w — DORMANT, no current draw. Foreign official holders show no need to access the FIMA dollar-liquidity backstop; the facility remains available if Treasury liquidation pressure develops. Context: foreign official Treasury custody (FRED WMTSECL1) $2.615T as of 2026-08-26 (trend vs prior weeks not yet tracked — first pull this run). Usage > $0 = ACTIVATED, flag for review; sustained/rising usage = global dollar/Treasury liquidity watch, not read as bullish.",
+    "confidence": "HIGH",
+    "trend": "→ flat (no draw)",
+    "source": "FRED H41RESPPALGTRFNWW (H.4.1, Repurchase Agreements - Foreign Official) + WMTSECL1 (custody context)",
+    "last_updated": "2026-08-26",
+    "frequency": "Weekly (Wed level, published Thu)"
+   },
+   {
+    "name": "Repo facilities (SRF)",
+    "status_type": "PROXY / INDIRECT",
+    "current_read": "SOFR-IORB +4bp (SOFR 4.19% vs IORB 4.15% on Dec 23) -- funding calm, under the 10bp stress line. RRP $0.850B (Dec 24) -- effectively no buffer left; reserves $2.996T (Dec 16 H.4.1). Next test: year-end.",
+    "confidence": "MEDIUM",
+    "trend": "Normal; SOFR slightly over IORB",
+    "source": "FRED SOFR/IORB",
+    "last_updated": "2026-12-25",
+    "frequency": "DAILY"
+   },
+   {
+    "name": "FX intervention",
+    "status_type": "EVENT-DEPENDENT",
+    "current_read": "No confirmed intervention this period.",
+    "confidence": "LOW",
+    "trend": "n/a",
+    "source": "MOF/BOJ announcements",
+    "last_updated": "not wired",
+    "frequency": "event-driven"
+   }
+  ],
+  "auction_dashboard": [
+   {
+    "maturity": "10-Year",
+    "date": "2026-08-12",
+    "offering_b": 42,
+    "btc": 2.53,
+    "dealer_pct": 6.84,
+    "direct_pct": 11.66,
+    "indirect_pct": 60.98,
+    "high_yield": 4.683,
+    "is_validation": true,
+    "so_what": "STRONG DEMAND — dealer take-down 6.8%, indirect 61.0%, bid-to-cover 2.53.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "30-Year",
+    "date": "2026-08-13",
+    "offering_b": 25,
+    "btc": 2.39,
+    "dealer_pct": 9.15,
+    "direct_pct": 17.21,
+    "indirect_pct": 53.15,
+    "high_yield": 5.216,
+    "is_validation": true,
+    "so_what": "STRONG DEMAND — dealer take-down 9.2%, indirect 53.1%, bid-to-cover 2.39.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "20-Year",
+    "date": "2026-08-19",
+    "offering_b": 16,
+    "btc": 2.53,
+    "dealer_pct": 10.93,
+    "direct_pct": 21.53,
+    "indirect_pct": 55.09,
+    "high_yield": 5.204,
+    "is_validation": true,
+    "so_what": "STRONG DEMAND — dealer take-down 10.9%, indirect 55.1%, bid-to-cover 2.53.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "2-Year",
+    "date": "2026-08-25",
+    "btc": 2.6,
+    "dealer_pct": 9.5,
+    "direct_pct": 20.2,
+    "indirect_pct": 57.7,
+    "high_yield": 4.204,
+    "is_validation": false,
+    "so_what": "STRONG DEMAND — dealer take-down 9.5%, indirect 57.7%, bid-to-cover 2.60.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "5-Year",
+    "date": "2026-08-26",
+    "btc": 2.37,
+    "dealer_pct": 8.9,
+    "direct_pct": 25.1,
+    "indirect_pct": 54.3,
+    "high_yield": 4.393,
+    "is_validation": false,
+    "so_what": "STRONG DEMAND — dealer take-down 8.9%, indirect 54.3%, bid-to-cover 2.37.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "7-Year",
+    "date": "2026-08-27",
+    "btc": 2.5,
+    "dealer_pct": 10.84,
+    "direct_pct": 23.83,
+    "indirect_pct": 53.72,
+    "high_yield": 4.512,
+    "is_validation": false,
+    "so_what": "STRONG DEMAND — dealer take-down 10.8%, indirect 53.7%, bid-to-cover 2.50.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "3-Year",
+    "date": "2026-09-08",
+    "status": "settled",
+    "is_validation": false,
+    "offering_b": 58,
+    "btc": 2.72,
+    "dealer_pct": 10.84,
+    "direct_pct": 26.77,
+    "indirect_pct": 61.74,
+    "high_yield": 4.474,
+    "so_what": "STRONG DEMAND — dealer take-down 10.8%, indirect 61.7%, bid-to-cover 2.72.",
+    "read_color": "green"
+   },
+   {
+    "maturity": "10-Year",
+    "date": "2026-09-09",
+    "status": "settled",
+    "is_validation": true,
+    "offering_b": 39,
+    "btc": 2.71,
+    "dealer_pct": 4.3,
+    "direct_pct": 16.46,
+    "indirect_pct": 78.99,
+    "high_yield": 4.834,
+    "so_what": "STRONG DEMAND — dealer take-down 4.3%, indirect 79.0%, bid-to-cover 2.71.",
+    "read_color": "green"
+   },
+   {
+    "maturity": "30-Year",
+    "date": "2026-09-10",
+    "offering_b": 22,
+    "btc": 2.61,
+    "dealer_pct": 2.2,
+    "direct_pct": 18.27,
+    "indirect_pct": 79.33,
+    "high_yield": 5.308,
+    "is_validation": true,
+    "so_what": "EXCEPTIONALLY STRONG DEMAND — dealer take-down collapses to 2.2% (lowest 30Y print in the ledger), indirect 79.3%, bid-to-cover 2.61.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "2-Year",
+    "date": "2026-09-22",
+    "offering_b": null,
+    "btc": 2.63,
+    "dealer_pct": 11.25,
+    "direct_pct": 24.74,
+    "indirect_pct": 49.27,
+    "high_yield": 4.787,
+    "is_validation": true,
+    "so_what": "SOFT DEMAND MIX -- indirect 49.3% (10th pctile of trailing 20 2Y), dealer take-down 11.3% (75th pctile), BTC 2.63 (median). Softer than August 2Y (indirect 57.7%, dealer 9.5%). Second soft mix in three auctions.",
+    "read_color": "amber",
+    "status": "settled"
+   },
+   {
+    "maturity": "5-Year",
+    "date": "2026-09-23",
+    "offering_b": null,
+    "btc": 2.21,
+    "dealer_pct": 13.65,
+    "direct_pct": 25.88,
+    "indirect_pct": 46.98,
+    "high_yield": 5.033,
+    "is_validation": true,
+    "so_what": "WEAK DEMAND -- BTC 2.21 and indirect 47.0% both the lowest of the trailing 20 5Y auctions; dealer take-down 13.6% (95th pctile). Second consecutive soft Note print -- triggers EARLY WARNING.",
+    "read_color": "red",
+    "status": "settled"
+   },
+   {
+    "maturity": "7-Year",
+    "date": "2026-09-24",
+    "offering_b": 44,
+    "btc": 2.42,
+    "dealer_pct": 10.76,
+    "direct_pct": 26.01,
+    "indirect_pct": 49.13,
+    "high_yield": 5.085,
+    "is_validation": true,
+    "so_what": "MIXED -- BTC 2.42 and dealer 10.76% both decent/in-line, but indirect 49.13% stays thin -- third straight Note auction with soft indirect demand (2Y 49.3%, 5Y 47.0%, 7Y 49.1%).",
+    "read_color": "amber",
+    "status": "settled"
+   },
+   {
+    "maturity": "20-Year (19Y11M reopening)",
+    "date": "2026-09-15",
+    "offering_b": 13,
+    "btc": 2.57,
+    "dealer_pct": 16.74,
+    "direct_pct": 30.48,
+    "indirect_pct": 52.12,
+    "high_yield": 5.42,
+    "is_validation": true,
+    "so_what": "WEAK DEMAND MIX -- dealer take-down 16.7% (100th pctile of trailing 20), indirect 52.1% (5th pctile), the softest print in the ledger; BTC 2.57 only mildly soft.",
+    "read_color": "amber",
+    "status": "settled"
+   },
+   {
+    "maturity": "9Y10M TIPS (reopening)",
+    "date": "2026-09-17",
+    "offering_b": null,
+    "btc": 2.24,
+    "dealer_pct": 10.52,
+    "direct_pct": 24.79,
+    "indirect_pct": 51.07,
+    "high_yield": 2.653,
+    "is_validation": false,
+    "so_what": "UNREMARKABLE -- first TIPS auction in the ledger, no percentile comparison available yet. Different bucket from the weak Sep 15 20Y print; doesn't confirm or reverse it.",
+    "read_color": "grey",
+    "status": "settled"
+   },
+   {
+    "maturity": "3-Year",
+    "date": "2026-10-06",
+    "offering_b": 58,
+    "btc": 2.62,
+    "dealer_pct": 10.31,
+    "direct_pct": 30.39,
+    "indirect_pct": 55.28,
+    "high_yield": 4.932,
+    "is_validation": false,
+    "so_what": "STRONG DEMAND -- dealer take-down 10.3%, indirect 55.3%, bid-to-cover 2.62. Settles Oct 15.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "10-Year",
+    "date": "2026-10-07",
+    "offering_b": null,
+    "btc": 2.77,
+    "dealer_pct": 2.46,
+    "direct_pct": 16.58,
+    "indirect_pct": 77.8,
+    "high_yield": 5.3,
+    "is_validation": true,
+    "so_what": "STRONG DEMAND -- dealer take-down 2.5%, indirect 77.8%, bid-to-cover 2.77. Settles Oct 15.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "30-Year",
+    "date": "2026-10-08",
+    "offering_b": null,
+    "btc": 2.54,
+    "dealer_pct": 6.62,
+    "direct_pct": 20.35,
+    "indirect_pct": 70.45,
+    "high_yield": 5.618,
+    "is_validation": true,
+    "so_what": "STRONG DEMAND -- dealer take-down 6.6%, indirect 70.5%, bid-to-cover 2.54. Settles Oct 15.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "20-Year (19Y10M reopening)",
+    "date": "2026-10-21",
+    "offering_b": null,
+    "btc": 2.73,
+    "dealer_pct": 10.18,
+    "direct_pct": 31.35,
+    "indirect_pct": 57.71,
+    "high_yield": 5.469,
+    "is_validation": false,
+    "so_what": "SOLID DEMAND -- dealer take-down 10.2%, indirect 57.7%, bid-to-cover 2.73. Shares of total incl. SOMA add-on where applicable.",
+    "read_color": "amber",
+    "status": "settled"
+   },
+   {
+    "maturity": "2-Year",
+    "date": "2026-10-26",
+    "offering_b": null,
+    "btc": 2.59,
+    "dealer_pct": 11.5,
+    "direct_pct": 36.56,
+    "indirect_pct": 40.41,
+    "high_yield": 4.708,
+    "is_validation": false,
+    "so_what": "SOLID DEMAND -- dealer take-down 11.5%, indirect 40.4%, bid-to-cover 2.59. Shares of total incl. SOMA add-on where applicable.",
+    "read_color": "amber",
+    "status": "settled"
+   },
+   {
+    "maturity": "5-Year",
+    "date": "2026-10-27",
+    "offering_b": null,
+    "btc": 2.33,
+    "dealer_pct": 9.4,
+    "direct_pct": 26.18,
+    "indirect_pct": 53.47,
+    "high_yield": 4.845,
+    "is_validation": false,
+    "so_what": "SOLID DEMAND -- dealer take-down 9.4%, indirect 53.5%, bid-to-cover 2.33. Shares of total incl. SOMA add-on where applicable.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "7-Year",
+    "date": "2026-10-29",
+    "offering_b": null,
+    "btc": 2.46,
+    "dealer_pct": 8.4,
+    "direct_pct": 29.29,
+    "indirect_pct": 51.57,
+    "high_yield": 4.894,
+    "is_validation": false,
+    "so_what": "SOLID DEMAND -- dealer take-down 8.4%, indirect 51.6%, bid-to-cover 2.46. Shares of total incl. SOMA add-on where applicable.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "3-Year",
+    "date": "2026-11-09",
+    "offering_b": null,
+    "btc": 2.53,
+    "dealer_pct": 7.84,
+    "direct_pct": 28.97,
+    "indirect_pct": 45.88,
+    "high_yield": 4.627,
+    "is_validation": false,
+    "so_what": "STRONG DEMAND -- dealer take-down 7.8%, indirect 45.9%, bid-to-cover 2.53. Shares of total incl. SOMA add-on where applicable.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "10-Year",
+    "date": "2026-11-10",
+    "offering_b": null,
+    "btc": 2.46,
+    "dealer_pct": 8.08,
+    "direct_pct": 23.97,
+    "indirect_pct": 50.61,
+    "high_yield": 5.02,
+    "is_validation": true,
+    "so_what": "SOLID DEMAND -- dealer take-down 8.1%, indirect 50.6%, bid-to-cover 2.46. Shares of total incl. SOMA add-on where applicable.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "30-Year",
+    "date": "2026-11-12",
+    "offering_b": 25,
+    "btc": 2.36,
+    "dealer_pct": 9.45,
+    "direct_pct": 17.0,
+    "indirect_pct": 56.49,
+    "high_yield": 5.441,
+    "is_validation": true,
+    "so_what": "SOLID BUT SOFTER -- BTC 2.36 (vs 2.54 Oct 8, 2.39 Aug 13), dealer take-down 9.45%, indirect 56.5% of total incl. SOMA (68.1% of competitive). In line with the Aug 30Y; weaker than the Sep/Oct reopenings.",
+    "read_color": "amber",
+    "status": "settled"
+   },
+   {
+    "maturity": "20-Year",
+    "date": "2026-11-18",
+    "offering_b": 16,
+    "btc": 2.63,
+    "dealer_pct": 11.73,
+    "direct_pct": 24.0,
+    "indirect_pct": 54.01,
+    "high_yield": 5.459,
+    "is_validation": true,
+    "so_what": "SOLID DEMAND -- BTC 2.63 (vs 2.73 Oct, 2.57 Sep), dealer take-down 11.7%, indirect 54.0% of total incl. SOMA (60.2% of competitive); 70.9% allotted at the high. Slightly softer than Oct, far better than Sep's 16.7% dealer take.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "10-Year TIPS (reopening)",
+    "date": "2026-11-19",
+    "offering_b": 19,
+    "btc": 2.43,
+    "dealer_pct": 5.44,
+    "direct_pct": 22.94,
+    "indirect_pct": 61.9,
+    "high_yield": 2.903,
+    "is_validation": false,
+    "so_what": "VERY STRONG DEMAND -- BTC 2.43 (vs 2.24 Sep), dealer take-down 5.4% (vs 10.5% Sep), indirect 61.9% (vs 51.1%). Real-yield buyers stepped in at 2.90%.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "2-Year",
+    "date": "2026-11-23",
+    "offering_b": 69,
+    "btc": 2.65,
+    "dealer_pct": 9.29,
+    "direct_pct": 33.99,
+    "indirect_pct": 46.02,
+    "high_yield": 4.7,
+    "is_validation": true,
+    "so_what": "SOLID DEMAND -- BTC 2.65 (vs 2.59 Oct, 2.63 Sep), dealer take-down 9.3% (vs 11.5% Oct, 11.25% Sep), indirect 46.0% of total incl. SOMA (51.5% of competitive); 74.5% allotted at the high. First coupon test after Friday's crash cleared cleanly.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "5-Year",
+    "date": "2026-11-24",
+    "offering_b": 70,
+    "btc": 2.37,
+    "dealer_pct": 8.1,
+    "direct_pct": 33.01,
+    "indirect_pct": 48.81,
+    "high_yield": 4.719,
+    "is_validation": true,
+    "so_what": "SOLID DEMAND -- BTC 2.37 (vs 2.33 Oct, 2.21 Sep), dealer take-down 8.1% (vs 9.4% Oct, 13.65% Sep -- lowest 5Y in the ledger), indirect 48.81% of total incl. SOMA (54.3% of competitive), direct 33.01%; 63.5% allotted at the high. Cleared cleanly into a risk-off tape.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "7-Year",
+    "date": "2026-11-25",
+    "offering_b": 44,
+    "btc": 2.43,
+    "dealer_pct": 7.72,
+    "direct_pct": 29.76,
+    "indirect_pct": 52.18,
+    "high_yield": 4.708,
+    "is_validation": true,
+    "so_what": "SOLID DEMAND -- BTC 2.43 (vs 2.46 Oct, 2.42 Sep), dealer take-down 7.72% (vs 8.4% Oct, 10.8% Sep -- lowest 7Y in the ledger), indirect 52.18% of total incl. SOMA (58.2% of competitive), direct 29.76%; 41.4% allotted at the high. Closed the coupon week cleanly.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "3-Year",
+    "date": "2026-12-07",
+    "offering_b": 58,
+    "btc": 2.74,
+    "dealer_pct": 7.82,
+    "direct_pct": 21.66,
+    "indirect_pct": 69.47,
+    "high_yield": 4.819,
+    "is_validation": true,
+    "so_what": "VERY STRONG DEMAND -- BTC 2.74 (vs 2.53 Nov, 2.62 Oct), dealer take-down 7.82% (ties the Nov low), indirect 69.47% (record 3Y), 79.3% allotted at the high.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "10-Year (reopening)",
+    "date": "2026-12-08",
+    "offering_b": 39,
+    "btc": 2.64,
+    "dealer_pct": 3.98,
+    "direct_pct": 22.47,
+    "indirect_pct": 73.0,
+    "high_yield": 4.977,
+    "is_validation": true,
+    "so_what": "VERY STRONG DEMAND -- BTC 2.64 (vs 2.46 Nov, 2.77 Oct), dealer take-down 3.98% (vs 8.08% Nov; second-lowest 10Y in the ledger), indirect 73.00%, direct 22.47%; only 14.8% allotted at the high.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "30-Year (reopening)",
+    "date": "2026-12-10",
+    "offering_b": 22,
+    "btc": 2.57,
+    "dealer_pct": 8.12,
+    "direct_pct": 21.06,
+    "indirect_pct": 70.68,
+    "high_yield": 5.3,
+    "is_validation": true,
+    "so_what": "STRONG DEMAND -- BTC 2.57 (vs 2.36 Nov, 2.54 Oct), dealer take-down 8.12% (vs 9.45% Nov, 6.62% Oct), indirect 70.68% (vs 56.49% Nov), direct 21.06%. Cleared one day after a 25bp Fed hike, into an equity selloff -- completes a strong Dec refunding.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "20-Year (reopening)",
+    "date": "2026-12-22",
+    "offering_b": 13,
+    "btc": 2.8,
+    "dealer_pct": 6.23,
+    "direct_pct": 32.0,
+    "indirect_pct": 61.21,
+    "high_yield": 5.44,
+    "is_validation": true,
+    "so_what": "VERY STRONG DEMAND -- BTC 2.80 (vs 2.63 Nov, 2.73 Oct), dealer take-down 6.23% (vs 11.73% Nov, 10.18% Oct -- lowest 20Y in the ledger), indirect 61.21% (vs 54.01% Nov), direct 32.0%; 19.6% allotted at the high. Cleared with the 10Y above 5%. Settles Dec 28.",
+    "read_color": "green",
+    "status": "settled"
+   },
+   {
+    "maturity": "5-Year TIPS (reopening)",
+    "date": "2026-12-23",
+    "offering_b": 24,
+    "btc": 2.62,
+    "dealer_pct": 4.23,
+    "direct_pct": 20.82,
+    "indirect_pct": 65.41,
+    "high_yield": 2.712,
+    "is_validation": false,
+    "so_what": "VERY STRONG DEMAND -- BTC 2.62 (vs 2.41 Oct), dealer take-down 4.23% (vs 5.46% Oct), indirect 65.41% of total incl. add-on (vs 61.27% Oct), direct 20.82%; 28.4% allotted at the high. Real-yield buyers stepped in at 2.71%. Settles Dec 31.",
+    "read_color": "green",
+    "status": "settled"
+   }
+  ],
+  "next_key_events": [
+   {
+    "date": "Dec 25",
+    "day": "Fri",
+    "event": "Christmas: US markets closed; trading resumes Mon Dec 28",
+    "time_et": "--",
+    "why": "Thin FX trading with USDJPY ~0.03 yen from 162."
+   },
+   {
+    "date": "Dec 28",
+    "day": "Mon",
+    "event": "2Y ($69B) + 5Y ($70B) note auctions; 20Y settles",
+    "time_et": "--",
+    "why": "Month-end coupon supply in thin markets."
+   },
+   {
+    "date": "Dec 28",
+    "day": "Mon",
+    "event": "H.4.1 (Dec 23 level) + H.8 (Dec 16 level), delayed from Dec 24",
+    "time_et": "4:30 PM / 4:15 PM",
+    "why": "Reserves/TGA and bank demand into year-end."
+   },
+   {
+    "date": "Dec 29",
+    "day": "Tue",
+    "event": "7Y note auction ($44B)",
+    "time_et": "--",
+    "why": "Completes the month-end coupon week."
+   },
+   {
+    "date": "Dec 31",
+    "day": "Thu",
+    "event": "Year-end funding turn; H.4.1 (Dec 30 level); 5Y TIPS and 2Y/5Y/7Y settle",
+    "time_et": "4:30 PM (H.4.1)",
+    "why": "SOFR vs IORB with RRP at ~zero."
+   }
+  ],
+  "scenarios": {
+   "base": {
+    "label": "CONTROLLED TIGHTENING / LIQUIDITY PROTECTED -- TREASURY LAYER CLEAN; 10Y ABOVE 5%; CREDIT IMPROVING; SEMIS LAGGING",
+    "confidence": "MEDIUM",
+    "evidence": [
+     "Monetary restrictiveness high: Fed funds 4.00-4.25%; 2Y 4.855%, 10Y 5.028%, 30Y 5.432%; DFII5 2.70%, DFII10 2.86%; breakevens 2.16/2.17%; WTI $80.93",
+     "Plumbing: reserves $2.996T, TGA $849.676B (Dec 16 H.4.1); RRP $0.850B; SOFR-IORB +4bp (Dec 23); net liquidity $5.899T; bank H.8 +$17.9B (Dec 9)",
+     "Auctions Healthy, none new: 5Y TIPS (Dec 23) BTC 2.62, dealer 4.23%, indirect 65.41%; 20Y (Dec 22) dealer 6.23%",
+     "HY OAS 3.55% (5bp over trigger, -3bp), IG 0.96%, MOVE 82.7, VIX 14.8; USDJPY 161.97; Korea gate CLOSED 2/3"
+    ],
+    "signal": "CURRENT STATE (LAST AUCTIONS VERY STRONG; SOFR +4BP OVER IORB -- BELOW +10BP LINE; CREDIT 5BP OVER TRIGGER, IMPROVING; MOVE 82.7 -- GROUPS B+C ACTIVE BUT FADING, GROUP A CLEAN)"
+   },
+   "upside": {
+    "label": "LIQUIDITY-DRIVEN RISK-ON",
+    "triggers": [
+     "Real yields ↓",
+     "USD ↓",
+     "Liquidity ↑",
+     "Credit remains tight",
+     "MOVE remains subdued",
+     "Auctions strong",
+     "Long end stable",
+     "Risk assets broaden"
+    ]
+   },
+   "downside": {
+    "label": "LIQUIDITY CONTRACTION / RISK-OFF",
+    "triggers": [
+     "Bear steepening",
+     "10Y/30Y breakout",
+     "Auction tails",
+     "Weak indirect demand",
+     "Dealer take-down ↑",
+     "MOVE ↑",
+     "Credit spreads ↑",
+     "Repo/funding stress",
+     "Reserves deteriorate",
+     "FX/carry stress"
+    ]
+   }
+  },
+  "transition_triggers": {
+   "current": "CONTROLLED TIGHTENING / LIQUIDITY PROTECTED (RISK-OFF TRANSITION NOT MET -- GROUP A INACTIVE: 30Y 5.43%, LAST AUCTIONS VERY STRONG; GROUP B 1/3: MOVE 82.7 > 80 ACTIVE, SOFR-IORB +4BP INACTIVE (<+10BP); GROUP C ACTIVE: HY OAS 3.55% > 3.5%)",
+   "to_risk_on": [
+    "Real yields ↓",
+    "USD ↓",
+    "Net liquidity ↑",
+    "Credit stable",
+    "Auctions strong"
+   ],
+   "to_risk_off": [
+    "Group A (Duration/Treasury): STRESS-type bear steepening, or Long-End Stress Confirmed (30Y>5.5% + a confirming signal), or auction tails, or dealer take-down rising",
+    "PLUS Group B (Market-functioning): MOVE spike, or repo/funding stress, or reserves deterioration",
+    "OR Group C (Credit): HY/IG spreads widen materially",
+    "A single group alone does not constitute a confirmed transition — see Risk-Off Transition panel."
+   ]
+  },
+  "trade_posture_v2": {
+   "favors": [
+    "Profitable growth / quality growth over speculative growth",
+    "Strong balance sheets",
+    "Banks/financials where curve/NIM structure supports them",
+    "Short-duration fixed income / cash equivalents",
+    "USD strength"
+   ],
+   "headwinds": [
+    "Gold -- $3,636, steady; real yields are still high (DFII10 2.86%) and the dollar is flat; see Gold Conditional Module.",
+    "Bitcoin / crypto -- mild headwind: DFII10 2.86% (Dec 22), DXY 106.12 (flat), VIX 14.8; net liquidity is flat at $5.899T. See Crypto Conditional Module.",
+    "Highly speculative long-duration equities / AI & memory chain -- SOXX -1.0%, DRAM -1.3%, NVDA flat Thu after Trump said he will sign the chip-export bill; the 10Y above 5% adds valuation pressure.",
+    "Weak-balance-sheet companies / consumer credit -- HY OAS 3.55%, improving but over 3.5%; ALLY +1.2%, CACC +0.3%, COF +0.6% (Thu).",
+    "Yen-funded carry / Japan-exposed risk -- USDJPY 161.97, ~0.03 yen from the 162 BOJ line; NI225 -0.6%."
+   ]
+  },
+  "key_takeaways": [
+   "Holiday run: US markets are shut, so US values are Dec 24 closes from a shortened session. Treat small moves with caution.",
+   "Credit is 5bp from clearing its trigger: HY OAS 3.55% (Dec 23, -3bp). MOVE eased to 82.7 and VIX to 14.8. Groups B and C still active but fading; Group A clean.",
+   "Semis lagged a rising market (SOXX -1.0%, SPY +0.8%) after Trump said he will sign the chip-export bill. Monday is the first full session to price it.",
+   "Rates gave no relief: 10Y 5.028% (above 5%), 30Y 5.432% (~7bp from 5.5%), 2Y 4.855%. Breakevens 2.16%/2.17% (Dec 24); oil flat near $81.",
+   "USDJPY 161.97 is ~0.03 yen under 162 in holiday trading.",
+   "Korea gate CLOSED 2/3 -- KOSPI 5,246 (Dec 24) over 5d SMA 5,217; USDKRW 1,342 passes; EWY 126.69 under SMA20 137.53 and under the distribution-adjusted ~127.88.",
+   "Plumbing steady: reserves $2.996T, net liquidity $5.899T; RRP ~zero; SOFR +4bp over IORB (Dec 23). Monday: 2Y + 5Y auctions ($139B), H.4.1 and H.8. Auctions Healthy 84/16, none new.",
+   "Bank & corporate Treasury demand CONFIRMED: bank H.8 Dec 9 $4,886.3B (+$17.9B w/w, unchanged vintage); corporate Z.1 Q3 2026 $248.0B (+12.2% q/q, quarterly lag)."
+  ],
+  "pressure_map": [
+   {
+    "channel": "Long-duration Treasury",
+    "level": "HIGH",
+    "note": "US10Y 5.028% above 5%; 30Y 5.432% (+0.5bp) ~7bp under 5.5%; TLT 79.75. Auction demand strong, but no rally."
+   },
+   {
+    "channel": "Real yields",
+    "level": "HIGH",
+    "note": "DFII5 2.70% / DFII10 2.86% / DFII30 3.25% (Dec 22, no newer print); implied 10Y real ~2.86%."
+   },
+   {
+    "channel": "Front-end rates",
+    "level": "HIGH",
+    "note": "Fed funds 4.00-4.25%; IORB 4.15%; US02Y 4.855% (-0.7bp since prior run); 3M 4.442%."
+   },
+   {
+    "channel": "Dealer balance sheets",
+    "level": "LOW",
+    "note": "Dealer stress score 16/100 (carried); 5Y TIPS dealer take 4.23%, 20Y 6.23%. NY Fed inventory data stale."
+   },
+   {
+    "channel": "System liquidity",
+    "level": "LOW",
+    "note": "Reserves $2.996T, TGA $849.676B, net liquidity $5.899T (Dec 16 H.4.1); RRP $0.850B."
+   },
+   {
+    "channel": "USD / FX",
+    "level": "HIGH",
+    "note": "USDJPY 161.97 -- ~0.03 yen under 162; DXY 106.12 (flat); USDKRW 1,342.14 (+0.65%)."
+   },
+   {
+    "channel": "Funding / repo",
+    "level": "LOW",
+    "note": "SOFR 4.19% vs IORB 4.15% (+4bp) on Dec 23; RRP ~zero -- watch year-end."
+   },
+   {
+    "channel": "Credit",
+    "level": "MODERATE",
+    "note": "HY OAS 3.55% (Dec 23; -3bp, 5bp over 3.5%), IG 0.96%; ALLY +1.2%, CACC +0.3%, COF +0.6% Thu."
+   },
+   {
+    "channel": "Equity duration / long-duration growth",
+    "level": "HIGH",
+    "note": "SOXX -1.0%, NVDA flat, QQQ +0.5%, SPY +0.8% (Thu close); chip-export bill set to be signed and the 10Y is above 5%."
+   },
+   {
+    "channel": "Inflation expectations",
+    "level": "MODERATE",
+    "note": "T5YIE/T10YIE 2.16%/2.17% (Dec 24, -2bp/unch); WTI $80.93; core PCE 3.4% y/y; gold $3,636."
+   },
+   {
+    "channel": "Korea / Asia equities",
+    "level": "MODERATE",
+    "note": "KOSPI 5,246 (Dec 24; shut today), over 5d SMA 5,217; gate CLOSED 2/3; EWY -0.5% Thu; NI225 -0.6%."
+   },
+   {
+    "channel": "Rates volatility (MOVE)",
+    "level": "HIGH",
+    "note": "MOVE 82.72 -- ~2.7 points above 80, down from 84.25."
+   }
+  ],
+  "auction_6avg": {
+   "dealer_pct": 6.4,
+   "indirect_pct": 65.3,
+   "btc": 2.63
+  },
+  "distance_to_transition": {
+   "risk_on": {
+    "met": 1,
+    "total": 6,
+    "conditions": [
+     {
+      "label": "Real yields falling",
+      "active": false
+     },
+     {
+      "label": "USD weakening",
+      "active": false
+     },
+     {
+      "label": "Net liquidity expanding",
+      "active": false
+     },
+     {
+      "label": "Credit stays tight (HY OAS < 3%)",
+      "active": false
+     },
+     {
+      "label": "MOVE stays subdued (<80)",
+      "active": false
+     },
+     {
+      "label": "Treasury auctions strong",
+      "active": true
+     }
+    ],
+    "distance": "MODERATE -- 1/6 MET (auctions strong); CREDIT 5BP OVER THE 3.5% RISK-OFF TRIGGER AND NOT UNDER 3%; BLOCKED BY MOVE 82.7, 10Y ABOVE 5%, A FLAT DOLLAR AND FLAT NET LIQUIDITY; NO NEW REAL-YIELD PRINT"
+   },
+   "risk_off": {
+    "groups": {
+     "a": {
+      "label": "Duration / Treasury Stress",
+      "met": 0,
+      "total": 4,
+      "conditions": [
+       {
+        "label": "Bear steepening confirmed as STRESS/FISCAL type (not benign rotation)",
+        "active": false
+       },
+       {
+        "label": "Long-End Stress Confirmed: 30Y > 5.5% WITH >~1 confirming signal",
+        "active": false
+       },
+       {
+        "label": "Auction tails / weak indirect demand",
+        "active": false
+       },
+       {
+        "label": "Dealer take-down rising",
+        "active": false
+       }
+      ]
+     },
+     "b": {
+      "label": "Market-Functioning Stress",
+      "met": 1,
+      "total": 3,
+      "conditions": [
+       {
+        "label": "MOVE spikes (>80)",
+        "active": true
+       },
+       {
+        "label": "Repo / funding stress (SOFR-IORB > +10bp)",
+        "active": false
+       },
+       {
+        "label": "Reserves deteriorate sharply",
+        "active": false
+       }
+      ]
+     },
+     "c": {
+      "label": "Credit Confirmation",
+      "met": 1,
+      "total": 1,
+      "conditions": [
+       {
+        "label": "HY/IG spreads widen materially (HY OAS > 3.5%)",
+        "active": true
+       }
+      ]
+     }
+    },
+    "rule": "Requires Group A + (Group B or Group C). A single-group signal alone does not confirm a transition.",
+    "overall_confirmed": false,
+    "distance": "NOT MET -- GROUPS B (MOVE 82.7) AND C (HY OAS 3.55%, NEAR TRIGGER) ACTIVE BUT FADING; GROUP A INACTIVE (30Y ~7BP UNDER 5.5%, LAST AUCTIONS VERY STRONG)",
+    "methodology_note": "Corrected 2026-08-31: replaced the flat 8-condition equal-weight checklist with grouped confirmation per the standing correction -- isolated observations no longer count toward a regime transition without cross-group confirmation.",
+    "provisional_note": "Group A 0/4: 30Y 5.432% is ~7bp under 5.5%; the Dec 23 5Y TIPS (BTC 2.62, dealer take 4.23%, indirect 65.41%) and Dec 22 20Y were very strong, with no auctions since. Group B 1/3: MOVE 82.72 > 80 ACTIVE (easing), SOFR-IORB +4bp (Dec 23) INACTIVE (below +10bp), reserves $2.996T INACTIVE; Group C 1/1: HY OAS 3.55% (Dec 23) ABOVE 3.5% (5bp, -3bp on the day). Risk-off transition rule NOT MET (requires Group A + B or C; Group A clean). Completion risk: 30Y through 5.5% with a confirming signal. Relief: HY OAS under 3.5% and MOVE under 80."
+   },
+   "distance": "RISK-OFF RULE NOT MET -- CREDIT (HY OAS 3.55%) AND MOVE 82.7 STILL ACTIVE, BOTH EASING; TREASURY LAYER (GROUP A) CLEAN; 30Y ~7BP FROM 5.5%",
+   "provisional_note": "Group A 0/4: 30Y 5.432% is ~7bp under 5.5%; the Dec 23 5Y TIPS (BTC 2.62, dealer take 4.23%, indirect 65.41%) and Dec 22 20Y were very strong, with no auctions since. Group B 1/3: MOVE 82.72 > 80 ACTIVE (easing), SOFR-IORB +4bp (Dec 23) INACTIVE (below +10bp), reserves $2.996T INACTIVE; Group C 1/1: HY OAS 3.55% (Dec 23) ABOVE 3.5% (5bp, -3bp on the day). Risk-off transition rule NOT MET (requires Group A + B or C; Group A clean). Completion risk: 30Y through 5.5% with a confirming signal. Relief: HY OAS under 3.5% and MOVE under 80."
+  },
+  "state_transition": {
+   "states": [
+    "LIQUIDITY-DRIVEN RISK-ON",
+    "CONTROLLED TIGHTENING / LIQUIDITY PROTECTED",
+    "LIQUIDITY CONTRACTION / RISK-OFF"
+   ],
+   "current": "CONTROLLED TIGHTENING / LIQUIDITY PROTECTED",
+   "to_risk_on_conditions": [
+    "Real yields ↓",
+    "USD ↓",
+    "Liquidity improves",
+    "Credit stable",
+    "MOVE stable",
+    "Auctions strong"
+   ],
+   "to_risk_off_conditions": [
+    "Long end accelerates ↑",
+    "Curve bear-steepens",
+    "MOVE ↑",
+    "Auction quality ↓",
+    "Dealer take-down ↑",
+    "Credit spreads ↑",
+    "Funding stress ↑"
+   ],
+   "transition_in_progress": "NO TRANSITION CONFIRMED -- credit (HY OAS 3.55%), VIX (14.8) and MOVE (82.7) improved in a shortened session, but the 10Y (5.03%) is above 5%, the 30Y is 5.43%, semis lagged and USDJPY is ~0.03 yen from 162."
+  },
+  "data_freshness": [
+   {
+    "input": "WALCL / TGA / Reserves (H.4.1)",
+    "status": "GREEN",
+    "cadence": "Weekly (Wed, published Thu)",
+    "last": "2026-12-16 (H.4.1; next Dec 28)"
+   },
+   {
+    "input": "RRP (daily)",
+    "status": "GREEN",
+    "cadence": "Daily",
+    "last": "2026-12-24"
+   },
+   {
+    "input": "SOFR / IORB",
+    "status": "GREEN",
+    "cadence": "Daily",
+    "last": "2026-12-23 (SOFR 4.19%) / 2026-12-25 (IORB 4.15%)"
+   },
+   {
+    "input": "TIPS ladder (DFII5/7/10/20/30)",
+    "status": "GREEN",
+    "cadence": "Daily/live",
+    "last": "2026-12-22 print (DFII5 2.70%)"
+   },
+   {
+    "input": "Credit OAS (HY/IG)",
+    "status": "GREEN",
+    "cadence": "Daily/live",
+    "last": "2026-12-23 (HY OAS 3.55%, IG 0.96%)"
+   },
+   {
+    "input": "Treasury curve / FX / equities",
+    "status": "GREEN",
+    "cadence": "Live/intraday",
+    "last": "2026-12-24 US close (US shut Dec 25); FX and NI225 Dec 25"
+   },
+   {
+    "input": "MMF assets (ICI)",
+    "status": "GREEN",
+    "cadence": "Weekly",
+    "last": "2026-08-26"
+   },
+   {
+    "input": "Stablecoin market cap",
+    "status": "GREEN",
+    "cadence": "Near-live",
+    "last": "live"
+   },
+   {
+    "input": "NY Fed primary dealer inventory",
+    "status": "AMBER",
+    "cadence": "Weekly, ~2wk lag",
+    "last": "2026-08-12 (not rescraped this run)"
+   },
+   {
+    "input": "SOMA bill/Treasury composition",
+    "status": "GREEN",
+    "cadence": "Weekly (Wed level, published Thu)",
+    "last": "2026-08-26"
+   },
+   {
+    "input": "Treasury buybacks / issuance composition",
+    "status": "GREEN",
+    "cadence": "Per-operation (~weekly)",
+    "last": "2026-08-25"
+   },
+   {
+    "input": "FIMA repo usage",
+    "status": "GREEN",
+    "cadence": "Weekly (Wed level, H.4.1)",
+    "last": "2026-08-26"
+   }
+  ],
+  "qqq_module": {
+   "resilient_if": [
+    "Real yields rise but the long end stays orderly (no STRESS-type steepening confirmed)",
+    "Credit remains stable",
+    "MOVE stays contained",
+    "Funding stays normal",
+    "Auctions clear well",
+    "Earnings remain supportive"
+   ],
+   "warning_if": [
+    "Long-End Stress Confirmed (30Y > 5.5% WITH a confirming signal)",
+    "Bear steepening flips to the STRESS/FISCAL type (MOVE + credit + auctions + dealer take-down together)",
+    "MOVE rises materially",
+    "Auction quality deteriorates",
+    "Credit widens"
+   ],
+   "high_risk_if": [
+    "STRESS/FISCAL bear steepening confirmed",
+    "Funding stress",
+    "Credit stress",
+    "Long-duration auction weakness"
+   ],
+   "current_read": "VALUATION PRESSURE STEADY: QQQ 680.84 (+0.5% Thu) rose even as SOXX fell 1.0% and NVDA was flat. Credit (HY OAS 3.55%), funding and recent auctions are supportive and VIX is 14.8; the 10Y above 5% and the chip-export bill, which Trump says he will sign, still lean against long-duration multiples.",
+   "distinction": "VALUATION PRESSURE (real yields high, VIX >20) vs SYSTEMIC LIQUIDITY PRESSURE (funding/credit/auction breakdown) -- credit is in the systemic column; funding and auctions are not."
+  },
+  "gold_module": {
+   "drivers": [
+    "Real yields",
+    "USD",
+    "Breakevens",
+    "Policy credibility"
+   ],
+   "classification": "GOLD STEADY",
+   "current_read": "Gold $3,636 (-0.1% vs prior run) with no new DFII10 print (2.86%, Dec 22), DXY flat at 106.12 and the 5Y breakeven down 2bp."
+  },
+  "crypto_module": {
+   "drivers": [
+    "Real yields",
+    "USD",
+    "Net / global liquidity",
+    "Financial conditions",
+    "Credit / funding"
+   ],
+   "classification": "NEUTRAL TO MILD HEADWIND -- DOLLAR, REAL YIELDS AND LIQUIDITY ALL FLAT",
+   "current_read": "DFII10 2.86% (Dec 22), implied ~2.86%; DXY 106.12 (flat); net liquidity flat at $5.899T; HY OAS 3.55% improving, VIX 14.8, MOVE 82.7. BTC price not refreshed this run."
+  },
+  "auction_recent_evidence": [
+   {
+    "maturity": "5-Year TIPS (reopening)",
+    "date": "2026-12-23",
+    "offering_b": 24,
+    "btc": 2.62,
+    "dealer_pct": 4.23,
+    "direct_pct": 20.82,
+    "indirect_pct": 65.41,
+    "high_yield": 2.712,
+    "is_validation": false,
+    "so_what": "VERY STRONG DEMAND -- BTC 2.62 (vs 2.41 Oct), dealer take-down 4.23% (vs 5.46% Oct), indirect 65.41% of total incl. add-on (vs 61.27% Oct), direct 20.82%; 28.4% allotted at the high. Real-yield buyers stepped in at 2.71%. Settles Dec 31.",
+    "read_color": "green",
+    "status": "settled",
+    "quality_verdict": "STRONG"
+   },
+   {
+    "maturity": "20-Year (reopening)",
+    "date": "2026-12-22",
+    "offering_b": 13,
+    "btc": 2.8,
+    "dealer_pct": 6.23,
+    "direct_pct": 32.0,
+    "indirect_pct": 61.21,
+    "high_yield": 5.44,
+    "is_validation": true,
+    "so_what": "VERY STRONG DEMAND -- BTC 2.80 (vs 2.63 Nov, 2.73 Oct), dealer take-down 6.23% (vs 11.73% Nov, 10.18% Oct -- lowest 20Y in the ledger), indirect 61.21% (vs 54.01% Nov), direct 32.0%; 19.6% allotted at the high. Cleared with the 10Y above 5%. Settles Dec 28.",
+    "read_color": "green",
+    "status": "settled",
+    "quality_verdict": "STRONG"
+   },
+   {
+    "maturity": "30-Year (reopening)",
+    "date": "2026-12-10",
+    "offering_b": 22,
+    "btc": 2.57,
+    "dealer_pct": 8.12,
+    "direct_pct": 21.06,
+    "indirect_pct": 70.68,
+    "high_yield": 5.3,
+    "is_validation": true,
+    "so_what": "STRONG DEMAND -- BTC 2.57 (vs 2.36 Nov, 2.54 Oct), dealer take-down 8.12% (vs 9.45% Nov, 6.62% Oct), indirect 70.68% (vs 56.49% Nov), direct 21.06%. Cleared one day after a 25bp Fed hike, into an equity selloff -- completes a strong Dec refunding.",
+    "read_color": "green",
+    "status": "settled",
+    "quality_verdict": "STRONG"
+   },
+   {
+    "maturity": "10-Year (reopening)",
+    "date": "2026-12-08",
+    "offering_b": 39,
+    "btc": 2.64,
+    "dealer_pct": 3.98,
+    "direct_pct": 22.47,
+    "indirect_pct": 73.0,
+    "high_yield": 4.977,
+    "is_validation": true,
+    "so_what": "VERY STRONG DEMAND -- BTC 2.64 (vs 2.46 Nov, 2.77 Oct), dealer take-down 3.98% (vs 8.08% Nov; second-lowest 10Y in the ledger), indirect 73.00%, direct 22.47%; only 14.8% allotted at the high. Second strong refunding leg into a risk-off tape.",
+    "read_color": "green",
+    "status": "settled",
+    "quality_verdict": "STRONG"
+   },
+   {
+    "maturity": "3-Year",
+    "date": "2026-12-07",
+    "offering_b": 58,
+    "btc": 2.74,
+    "dealer_pct": 7.82,
+    "direct_pct": 21.66,
+    "indirect_pct": 69.47,
+    "high_yield": 4.819,
+    "is_validation": true,
+    "so_what": "VERY STRONG DEMAND -- BTC 2.74 (vs 2.53 Nov, 2.62 Oct, 2.72 Sep -- highest 3Y in the ledger), dealer take-down 7.82% (vs 7.84% Nov, 10.31% Oct), indirect 69.47% of total (70.2% of competitive -- a 3Y record), direct 21.66%; 79.3% allotted at the high. Opened the Dec refunding into a risk-off tape with a big foreign/real-money bid.",
+    "read_color": "green",
+    "status": "settled",
+    "quality_verdict": "STRONG"
+   },
+   {
+    "maturity": "7-Year",
+    "date": "2026-11-25",
+    "offering_b": 44,
+    "btc": 2.43,
+    "dealer_pct": 7.72,
+    "direct_pct": 29.76,
+    "indirect_pct": 52.18,
+    "high_yield": 4.708,
+    "is_validation": true,
+    "so_what": "SOLID DEMAND -- BTC 2.43 (vs 2.46 Oct, 2.42 Sep), dealer take-down 7.72% (vs 8.4% Oct, 10.8% Sep -- lowest 7Y in the ledger), indirect 52.18% of total incl. SOMA (58.2% of competitive), direct 29.76%; 41.4% allotted at the high. Closed the coupon week cleanly.",
+    "read_color": "green",
+    "status": "settled",
+    "quality_verdict": "SOLID"
+   },
+   {
+    "maturity": "5-Year",
+    "date": "2026-11-24",
+    "offering_b": 70,
+    "btc": 2.37,
+    "dealer_pct": 8.1,
+    "direct_pct": 33.01,
+    "indirect_pct": 48.81,
+    "high_yield": 4.719,
+    "is_validation": true,
+    "so_what": "SOLID DEMAND -- BTC 2.37 (vs 2.33 Oct, 2.21 Sep), dealer take-down 8.1% (vs 9.4% Oct, 13.65% Sep -- lowest 5Y in the ledger), indirect 48.81% of total incl. SOMA (54.3% of competitive), direct 33.01%; 63.5% allotted at the high. Cleared cleanly into a risk-off tape.",
+    "read_color": "green",
+    "status": "settled",
+    "quality_verdict": "SOLID"
+   },
+   {
+    "maturity": "2-Year",
+    "date": "2026-11-23",
+    "offering_b": 69,
+    "btc": 2.65,
+    "dealer_pct": 9.29,
+    "direct_pct": 33.99,
+    "indirect_pct": 46.02,
+    "high_yield": 4.7,
+    "is_validation": true,
+    "so_what": "SOLID DEMAND -- BTC 2.65 (vs 2.59 Oct, 2.63 Sep), dealer take-down 9.3% (vs 11.5% Oct, 11.25% Sep), indirect 46.0% of total incl. SOMA (51.5% of competitive); 74.5% allotted at the high. First coupon test after Friday's crash cleared cleanly.",
+    "read_color": "green",
+    "status": "settled",
+    "quality_verdict": "SOLID"
+   },
+   {
+    "maturity": "10-Year TIPS (reopening)",
+    "date": "2026-11-19",
+    "offering_b": 19,
+    "btc": 2.43,
+    "dealer_pct": 5.44,
+    "direct_pct": 22.94,
+    "indirect_pct": 61.9,
+    "high_yield": 2.903,
+    "is_validation": false,
+    "so_what": "VERY STRONG DEMAND -- BTC 2.43 (vs 2.24 Sep), dealer take-down 5.4% (vs 10.5% Sep), indirect 61.9% (vs 51.1%). Real-yield buyers stepped in at 2.90%.",
+    "read_color": "green",
+    "status": "settled",
+    "quality_verdict": "STRONG"
+   },
+   {
+    "maturity": "20-Year",
+    "date": "2026-11-18",
+    "offering_b": 16,
+    "btc": 2.63,
+    "dealer_pct": 11.73,
+    "direct_pct": 24.0,
+    "indirect_pct": 54.01,
+    "high_yield": 5.459,
+    "is_validation": true,
+    "so_what": "SOLID DEMAND -- BTC 2.63 (vs 2.73 Oct, 2.57 Sep), dealer take-down 11.7%, indirect 54.0% of total incl. SOMA (60.2% of competitive); 70.9% allotted at the high. Slightly softer than Oct, far better than Sep's 16.7% dealer take.",
+    "read_color": "green",
+    "status": "settled",
+    "quality_verdict": "SOLID"
+   },
+   {
+    "maturity": "30-Year",
+    "date": "2026-11-12",
+    "offering_b": 25,
+    "btc": 2.36,
+    "dealer_pct": 9.45,
+    "direct_pct": 17.0,
+    "indirect_pct": 56.49,
+    "high_yield": 5.441,
+    "is_validation": true,
+    "so_what": "SOLID BUT SOFTER -- B/C 2.36 (vs 2.54 Oct 8, 2.61 Sep 10, 2.39 Aug 13), indirect 56.5% of total incl. SOMA (68.1% of competitive), dealer 9.45%. Cleared at 5.441% into Thursday's selloff; similar to the August 30Y, softer than the Sep/Oct reopenings.",
+    "read_color": "amber",
+    "status": "settled",
+    "quality_verdict": "SOLID"
+   },
+   {
+    "maturity": "10-Year",
+    "date": "2026-11-10",
+    "offering_b": 42,
+    "btc": 2.46,
+    "dealer_pct": 8.08,
+    "direct_pct": 23.97,
+    "indirect_pct": 50.61,
+    "high_yield": 5.02,
+    "is_validation": true,
+    "so_what": "SOLID BUT SOFTER -- B/C 2.46 (vs 2.77 Oct 7, 2.53 Aug 12), indirect 50.6% of total incl. SOMA (61.2% of competitive), dealer only 8.1%. Cleared at 5.020% as the 10Y closed at 5.000%.",
+    "read_color": "amber",
+    "status": "settled",
+    "quality_verdict": "SOLID"
+   }
+  ],
+  "auction_next_validation_tests": [
+   {
+    "maturity": "3-Year",
+    "date": "2026-12-07",
+    "status": "Done Dec 7 — STRONG (BTC 2.74, dealer 7.82%, indirect 69.47%; settled Dec 15)",
+    "is_validation": true
+   },
+   {
+    "maturity": "10-Year (reopening)",
+    "date": "2026-12-08",
+    "status": "Done Dec 8 -- STRONG (BTC 2.64, dealer 3.98%, indirect 73.00%; settled Dec 15)",
+    "is_validation": true
+   },
+   {
+    "maturity": "30-Year (reopening)",
+    "date": "2026-12-10",
+    "status": "Done Dec 10 -- STRONG (BTC 2.57, dealer 8.12%, indirect 70.68%; settled Dec 15)",
+    "is_validation": true
+   },
+   {
+    "maturity": "20-Year (reopening)",
+    "date": "2026-12-22",
+    "status": "Done Dec 22 -- STRONG (BTC 2.80, dealer 6.23%, indirect 61.21%; settles Dec 28)",
+    "is_validation": true
+   },
+   {
+    "maturity": "5-Year TIPS (reopening)",
+    "date": "2026-12-23",
+    "status": "Done Dec 23 -- STRONG (BTC 2.62, dealer 4.23%, indirect 65.41%; settles Dec 31)",
+    "is_validation": false
+   },
+   {
+    "maturity": "2-Year",
+    "date": "2026-12-28",
+    "status": "Upcoming",
+    "is_validation": true
+   },
+   {
+    "maturity": "5-Year",
+    "date": "2026-12-28",
+    "status": "Upcoming",
+    "is_validation": true
+   },
+   {
+    "maturity": "7-Year",
+    "date": "2026-12-29",
+    "status": "Upcoming",
+    "is_validation": true
+   }
+  ],
+  "auction_core_question": "Can private markets continue absorbing duration while monetary policy remains restrictive, without destabilizing the long end?",
+  "auction_summary_verdict": "HISTORICAL: the Oct refunding and late-Oct 2Y/5Y/7Y absorbed cleanly (dealer take 8-12%). FORWARD: the Nov refunding, Nov 18 20Y, Nov 19 10Y TIPS and Nov 23-25 2Y/5Y/7Y all cleared without dealer strain; the Dec refunding cleared very strongly end to end -- 3Y record indirect 69.5%, 10Y reopening dealer 4.0% / indirect 73.0%, and the 30Y reopening (the day after a Fed hike) BTC 2.57 / dealer 8.1% / indirect 70.7%. The Dec 22 20Y reopening was very strong with the 10Y above 5% (BTC 2.80, dealer 6.23%, indirect 61.21%). The Dec 23 5Y TIPS reopening was also very strong (BTC 2.62, dealer 4.23%, indirect 65.41%). The module stays HEALTHY (absorption 84 / dealer stress 16).",
+  "momentum": {
+   "monetary_restrictiveness": {
+    "direction": "flat",
+    "label": "high, unchanged -- 10Y above 5%",
+    "basis": "2Y -0.7bp, 10Y +0.2bp, 30Y +0.5bp vs prior run; no new TIPS print; 5Y breakeven -2bp (Dec 24); policy 4.00-4.25%.",
+    "horizon": "1d",
+    "horizon_note": "Fri Dec 25 (Dec 24 levels) vs prior run (Thu Dec 24)"
+   },
+   "liquidity_resilience": {
+    "direction": "flat",
+    "label": "unchanged -- no new data over the holiday",
+    "basis": "No new auctions; H.4.1 unchanged (Dec 16); SOFR-IORB +4bp (Dec 23); RRP $0.85B; bank H.8 +$17.9B (Dec 9).",
+    "horizon": "1w",
+    "horizon_note": "Auction Dec 23; H.4.1 Dec 16; SOFR Dec 23; H.8 Dec 9"
+   },
+   "state_confidence": {
+    "direction": "flat",
+    "label": "small improvements on thin holiday data",
+    "basis": "HY OAS -3bp to 3.55%, VIX 14.8, MOVE 82.7; against semis lagging, USDJPY near 162, 30Y 5.43% and the 10Y above 5%.",
+    "horizon": "1d",
+    "horizon_note": "vs prior run"
+   },
+   "mechanism_confidence": {
+    "direction": "flat",
+    "label": "steady",
+    "basis": "New OAS (Dec 23), breakevens and RRP (Dec 24); no new auction, TIPS, SOFR, H.4.1 or H.8 data; MMF/dealer inventory stale.",
+    "horizon": "1d",
+    "horizon_note": "vs prior run"
+   }
+  },
+  "auction_evidence_framing": {
+   "historical_label": "HISTORICAL SUPPORTING EVIDENCE (pre-repricing)",
+   "forward_label": "FORWARD REGIME VALIDATION (post-repricing)",
+   "note": "The Oct 6-8 trio was strong (indirect 55%/78%/70%, dealer 10.3%/2.5%/6.6%). The Nov 9-12 refunding was softer on bid-to-cover and indirect share but dealer take stayed low. Since then every coupon has cleared cleanly, and the Dec refunding was very strong: 3Y record 69.5% indirect, 10Y reopening dealer 4.0%, 30Y reopening indirect 70.7% one day after a Fed hike. The Dec 22 20Y reopening extended the run: BTC 2.80, dealer 6.23%, indirect 61.21% with the 10Y above 5%. The Dec 23 5Y TIPS reopening followed with BTC 2.62, dealer 4.23%, indirect 65.41%. Checked Dec 25, none new; next are 2Y/5Y (Dec 28) and 7Y (Dec 29)."
+  },
+  "data_freshness_state": {
+   "quality": "GOOD",
+   "stale_fraction": 0.18,
+   "rows": [
+    {
+     "input": "WALCL / TGA / Reserves (H.4.1)",
+     "status": "GREEN",
+     "cadence": "Weekly (Wed, published Thu)",
+     "last": "2026-12-16 (H.4.1; next Dec 28)"
+    },
+    {
+     "input": "RRP (daily)",
+     "status": "GREEN",
+     "cadence": "Daily",
+     "last": "2026-12-24"
+    },
+    {
+     "input": "SOFR / IORB",
+     "status": "GREEN",
+     "cadence": "Daily",
+     "last": "2026-12-23 (SOFR 4.19%) / 2026-12-25 (IORB 4.15%)"
+    },
+    {
+     "input": "TIPS ladder (DFII5/7/10/20/30)",
+     "status": "GREEN",
+     "cadence": "Daily/live",
+     "last": "2026-12-22 print (DFII5 2.70%)"
+    },
+    {
+     "input": "Credit OAS (HY/IG)",
+     "status": "GREEN",
+     "cadence": "Daily/live",
+     "last": "2026-12-23 (HY OAS 3.55%, IG 0.96%)"
+    },
+    {
+     "input": "Treasury curve / FX / equities",
+     "status": "GREEN",
+     "cadence": "Live/intraday",
+     "last": "2026-12-24 US close (US shut Dec 25); FX and NI225 Dec 25"
+    },
+    {
+     "input": "MMF assets (ICI)",
+     "status": "GREEN",
+     "cadence": "Weekly",
+     "last": "2026-08-26"
+    },
+    {
+     "input": "Stablecoin market cap",
+     "status": "GREEN",
+     "cadence": "Near-live",
+     "last": "live"
+    },
+    {
+     "input": "NY Fed primary dealer inventory",
+     "status": "AMBER",
+     "cadence": "Weekly, ~2wk lag",
+     "last": "2026-08-12 (not rescraped this run)"
+    },
+    {
+     "input": "SOMA bill/Treasury composition",
+     "status": "GREEN",
+     "cadence": "Weekly (Wed level, published Thu)",
+     "last": "2026-08-26"
+    },
+    {
+     "input": "Treasury buybacks / issuance composition",
+     "status": "GREEN",
+     "cadence": "Per-operation (~weekly)",
+     "last": "2026-08-25"
+    },
+    {
+     "input": "FIMA repo usage",
+     "status": "GREEN",
+     "cadence": "Weekly (Wed level, H.4.1)",
+     "last": "2026-08-26"
+    }
+   ],
+   "feeds": "STATE CONFIDENCE",
+   "quality_detail": "GOOD (minor gaps)"
+  },
+  "data_freshness_mechanism": {
+   "quality": "GOOD",
+   "stale_fraction": 0,
+   "rows": [
+    {
+     "input": "MMF assets (ICI)",
+     "status": "GREEN",
+     "cadence": "Weekly",
+     "last": "2026-08-26"
+    },
+    {
+     "input": "Stablecoin market cap",
+     "status": "GREEN",
+     "cadence": "Near-live",
+     "last": "live"
+    },
+    {
+     "input": "SOMA bill/Treasury composition",
+     "status": "GREEN",
+     "cadence": "Weekly (Wed level, published Thu)",
+     "last": "2026-08-26"
+    },
+    {
+     "input": "Treasury buybacks / issuance composition",
+     "status": "GREEN",
+     "cadence": "Per-operation (~weekly)",
+     "last": "2026-08-25"
+    },
+    {
+     "input": "FIMA repo usage",
+     "status": "GREEN",
+     "cadence": "Weekly (Wed level, H.4.1)",
+     "last": "2026-08-26"
+    }
+   ],
+   "feeds": "MECHANISM CONFIDENCE"
+  },
+  "data_freshness_note": "Core headline data pulled Fri Dec 25 ~14:15 UTC. US markets are shut: US equities/ETFs, yields, MOVE, VIX, oil and gold are the last Dec 24 values; KOSPI is the Dec 24 close; NI225 is Dec 25. OAS Dec 23 NEW; breakevens and RRP Dec 24 NEW; SOFR (Dec 23), TIPS ladder (Dec 22), H.8 (Dec 9) and H.4.1 (Dec 16) unchanged (next H.4.1/H.8 Mon Dec 28). No new auctions. Secondary modules (MMF/SOMA/buybacks/FIMA/stablecoins, NY Fed dealer inventory) were not refreshed and carry August vintages, even where a row above shows GREEN."
+ }
+}
