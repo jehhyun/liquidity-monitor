@@ -1,0 +1,124 @@
+"""Build, redact and validate snapshots."""
+from datetime import timedelta
+from . import CODE_VERSION, SCHEMA_VERSION, cal, events, flows, futures
+from .pillars import Engine
+from .util import ROOT, config, config_hash, iso, load_json, now, parse_utc, rnd, sha
+
+
+def usable_until(cutoff):
+    """Usable to one hour after the same clock time on the next NYSE session; degraded for one more session."""
+    from zoneinfo import ZoneInfo
+    from .util import local_to_utc
+    c = parse_utc(cutoff); ny = c.astimezone(ZoneInfo("America/New_York")); d = ny.date().isoformat(); hm = ny.strftime("%H:%M")
+    g = timedelta(minutes=config("schedule.json")["usability"]["grace_minutes"])
+    a, b = cal.shift(d, 1), cal.shift(d, 2)
+    return local_to_utc(a, hm, "America/New_York") + g, local_to_utc(b, hm, "America/New_York") + g
+
+
+def build(store, cutoff, session, aux=None, run_id=None, mode="live", computed_at=None, forecasts=None):
+    """aux holds collected non-series inputs: treasury (records), mspd, futures_quotes, each with received_at."""
+    c = parse_utc(cutoff); aux = aux or {}
+    e = Engine(store, c); r = e.run(); d = c.date().isoformat()
+    ok = lambda k: aux.get(k) and parse_utc(aux[k]["received_at"]) <= c
+    tr = aux["treasury"]["records"] if ok("treasury") else None
+    ev = flows.from_treasury(tr, aux["treasury"]["received_at"]) if tr is not None else []
+    if tr is not None and ok("mspd"):
+        cov = {(x["settlement_date"], "Bill" if "BILL" in x["event_id"] else "Coupon") for x in ev if x["kind"] == "maturity"}
+        ev += flows.from_mspd(aux["mspd"]["rows"], aux["mspd"]["record_date"], aux["mspd"]["received_at"], cov)
+    end = cal.shift(d, 20); ev_all = ev  # the plan comparison also needs settlements between the last balance date and today
+    ev = sorted([x for x in ev if d < x["settlement_date"] <= end], key=lambda x: (x["settlement_date"], x["event_id"]))
+    ind = {}
+    for s in e.cfg["separate_indicators"]:
+        rows = [x for x in e.data[s] if x["value"] is not None]
+        ind[s] = {"value": rows[-1]["value"], "period": rows[-1]["period"], "units": rows[-1]["units"], "freshness": e.fresh[s]["status"], "null_reason": None} if rows else \
+                 {"value": None, "period": None, "units": store.reg[s]["units"], "freshness": "missing", "null_reason": "not_collected"}
+    obs = []
+    for s in sorted(e.data):
+        rows = [x for x in e.data[s] if x["value"] is not None]
+        x = rows[-1] if rows else None
+        obs.append({"series_id": s, "obs_id": x and x["obs_id"], "period": x and x["period"], "value": x and x["value"], "units": store.reg[s]["units"], "source": x["source"] if x else store.reg[s]["source"],
+                    "release_ts": x and x["release_ts"], "release_ts_basis": x and x["release_ts_basis"], "received_at": x and x["received_at"], "vintage": x and x["vintage"], "origin": x and x["origin"], "transport": x and x["transport"],
+                    "redistribution": store.reg[s]["redistribution"], **{"freshness": e.fresh[s]["status"], "missed_releases": e.fresh[s]["missed_releases"], "expected_period": e.fresh[s]["expected_period"]}})
+    u1, u2 = usable_until(c)
+    numeric = {"pillars": r["pillars"], "composites": r["composites"], "regime": r["regime"], "separate_indicators": ind, "net_liquidity": flows.net_liquidity_variants(e),
+               "flows": {"status": "ok" if tr is not None else "unavailable", "null_reason": None if tr is not None else "treasury_source_not_collected", "events": ev,
+                         "windows": {f"next_{h}": flows.aggregate(ev, None, d, h) for h in (1, 5, 20)} if tr is not None else {},
+                         "treasury_plan": flows.treasury_plan(config("treasury_plan.json"), e.data["TGA_DAILY"], ev_all, c) if tr is not None else {"status": "unavailable", "null_reason": "treasury_source_not_collected"},
+                         "fed_operations": {"status": "unavailable", "null_reason": "no_verified_schedule_source"}},
+               "events": {"scheduled": events.scheduled(c), "auctions": [a for a in events.auctions(tr or [], c) if cal.shift(d, -10) <= a["scheduled_at"][:10]]},
+               "futures": futures.observe(aux.get("futures_quotes", {}).get("quotes", {}) if ok("futures_quotes") else {}, c), "observations": obs}
+    # digest of every input that can move a number
+    inputs = sha({"obs": [[o["obs_id"], o["freshness"]] for o in obs], "store": {s: sha([[x["obs_id"], x["value"]] for x in e.data[s]], 16) for s in sorted(e.data)},
+                  "aux": {k: sha(aux[k], 16) for k in sorted(aux) if ok(k)}})
+    ch = config_hash()
+    sid = f"{c.strftime('%Y%m%dT%H%M%SZ')}-{session}-{sha([ch, CODE_VERSION, inputs, mode], 10)}"
+    snap = {"schema_version": SCHEMA_VERSION, "snapshot_id": sid, "mode": mode, "session": session, "information_cutoff": iso(c), "computed_at": iso(computed_at or now()), "run_id": run_id or f"manual-{iso(now())}",
+            "calculation_version": CODE_VERSION, "pillar_config_version": e.cfg["calc_version"], "config_hash": ch, "inputs_hash": inputs, "usable_until": iso(u1), "degraded_until": iso(u2), "status": "experimental_shadow",
+            "v1_remains_authoritative": True, **numeric, "commentary": None}
+    snap["data_quality"] = quality(snap)
+    snap["numeric_hash"] = numeric_hash(snap)
+    return snap
+
+
+VOLATILE = ("computed_at", "run_id", "commentary", "numeric_hash", "public_numeric_hash", "view")
+
+
+def numeric_hash(s):
+    return sha({k: v for k, v in s.items() if k not in VOLATILE})
+
+
+def quality(s):
+    ps = s["pillars"]
+    null = [k for k, p in ps.items() if p["condition"] is None]
+    st = {k: [o["series_id"] for o in s["observations"] if o["freshness"] == k] for k in ("delayed", "stale", "missing")}
+    level = "unusable" if len(null) == 4 else "degraded" if null or st["stale"] or st["missing"] else "ok"
+    return {"level": level, "pillars_available": 4 - len(null), "pillars_null": null, "delayed_series": st["delayed"], "stale_series": st["stale"], "missing_series": st["missing"]}
+
+
+def redact(s):
+    """Public view: restricted values and any statistic from which they could be read directly are withheld."""
+    import copy
+    p = copy.deepcopy(s); reg = {x["id"]: x for x in config("registry.json")["series"]}
+    lock = lambda ids: any(reg[i]["redistribution"] == "restricted" for i in ids)
+    for x in p["pillars"].values():
+        for k in x["components"]:
+            k["withheld"] = lock(k["series"])
+            if k["withheld"]:
+                for f in ("raw_value", "trailing_mean", "trailing_sd"):
+                    k[f] = None
+    for o in p["observations"]:
+        o["withheld"] = o["redistribution"] == "restricted" and o["value"] is not None
+        if o["withheld"]:
+            o["value"] = None
+    for q in p["futures"]:
+        q["withheld"] = q["price"] is not None
+        q["price"] = None
+    p["view"] = "public"
+    p["public_numeric_hash"] = numeric_hash({k: v for k, v in p.items() if k != "numeric_hash"})
+    return p
+
+
+def validate(snap):
+    import jsonschema, math
+    jsonschema.Draft202012Validator(load_json(ROOT.parent / "docs/v2/schema.json"), format_checker=jsonschema.FormatChecker()).validate(snap)
+
+    def walk(x, path=""):
+        if isinstance(x, float) and not math.isfinite(x):
+            raise ValueError(f"non-finite number at {path}")
+        if isinstance(x, dict):
+            for k, v in x.items():
+                walk(v, f"{path}.{k}")
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                walk(v, f"{path}[{i}]")
+    walk(snap)
+    for k, p in snap["pillars"].items():
+        if p["condition"] is not None:
+            t = 50 + sum(c["contribution_points"] or 0 for c in p["components"])
+            if abs(t - p["condition"]) > 0.01:
+                raise ValueError(f"{k}: contributions do not add up to the score")
+        elif not p["null_reason"]:
+            raise ValueError(f"{k}: null without a reason")
+    if parse_utc(snap["computed_at"]) < parse_utc(snap["information_cutoff"]) and snap["mode"] == "live":
+        raise ValueError("computed before its own cutoff")
+    return True
