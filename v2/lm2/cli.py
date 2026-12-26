@@ -129,13 +129,20 @@ def cmd_publish(a):
         git(repo, "add", "-A", str(feed.resolve()))
         if git(repo, "status", "--porcelain"):
             git(repo, "commit", "-q", "-m", msg)
+        err = ""
         for i in range(4):
             try:
                 git(repo, "push", "-q", "origin", f"HEAD:{br}"); break
-            except subprocess.CalledProcessError:
-                if i == 3:
-                    raise
-                time.sleep(2 ** i); git(repo, "pull", "-q", "--rebase", "origin", br)
+            except subprocess.CalledProcessError as e:
+                err = (e.stderr or "").strip()[-300:]
+                time.sleep(a.retry_wait * 2 ** i)
+                try:
+                    git(repo, "pull", "-q", "--rebase", "origin", br)
+                except subprocess.CalledProcessError:
+                    pass
+        else:
+            publish.health(feed, f"publish-failed-{iso(now())}", "publish", None, "publish_failed", err)
+            sys.exit(f"publish failed; the public feed is unchanged and no receipt was written: {err}")
         head = git(repo, "rev-parse", "HEAD"); remote = git(repo, "ls-remote", "origin", f"refs/heads/{br}").split()[0]
         if head != remote:
             raise RuntimeError("remote does not show the pushed commit")
@@ -211,7 +218,7 @@ def main(argv=None):
     add("snapshot", cmd_snapshot, B, ("--collect", {"action": "store_true"}), ("--cutoff", {}), ("--session", {"default": "manual"}), ("--run-id", {}))
     add("run-due", cmd_run_due, B, ("--window", {"type": int, "default": 45}))
     add("mark-missed", cmd_mark_missed)
-    add("publish", cmd_publish, ("--branch", {"default": "v2-data"}))
+    add("publish", cmd_publish, ("--branch", {"default": "v2-data"}), ("--retry-wait", {"type": float, "default": 1.0}))
     add("replay", cmd_replay, ("snapshot_id", {}))
     add("validate", cmd_validate)
     add("anchors", cmd_anchors, B, ("--range", {"default": "5d"}), ("--origin", {"default": "live", "choices": ["live", "reconstructed"]}))

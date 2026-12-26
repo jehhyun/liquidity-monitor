@@ -53,7 +53,7 @@ if r["usability"] == "usable":
 | `events.scheduled[].scheduled_at` | UTC time | CPI, employment, FOMC, refunding |
 | `data_quality.level` | ok, degraded, unusable | |
 
-For testing, build one table from the published history: `python -m v2.lm2.cli export --out features.csv`. It contains features and publication times, and no outcomes.
+For testing, build one table from the published history: `python -m v2.lm2.cli export --out features.csv`. It contains features and publication times, and no outcomes. It lists only snapshots with a receipt, so it is empty until the first publish.
 
 ## Schedule once installed
 

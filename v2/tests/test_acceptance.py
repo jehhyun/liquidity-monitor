@@ -184,6 +184,25 @@ def test_retry_out_of_order_and_failed_write(tmp_path, pub, monkeypatch):
     assert (feed / "latest.json").read_text() == before and not list(feed.rglob(".tmp-*"))
 
 
+def test_publish_to_a_git_remote(tmp_path, pub):
+    """Uses a local bare repository in place of GitHub."""
+    g = lambda d, *x: subprocess.run(["git", "-C", str(d), "-c", "user.name=t", "-c", "user.email=t@t", *x], check=True, capture_output=True, text=True).stdout.strip()
+    rem, wk, other = tmp_path / "r.git", tmp_path / "w", tmp_path / "o"; subprocess.run(["git", "init", "-q", "--bare", "-b", "v2-data", str(rem)], check=True)
+    for d in (wk, other):
+        subprocess.run(["git", "clone", "-q", str(rem), str(d)], check=True, capture_output=True); g(d, "config", "user.name", "t"); g(d, "config", "user.email", "t@t"); g(d, "checkout", "-q", "-B", "v2-data")
+    feed = wk / "feed"; s = pub(); rel, _ = publish.write_snapshot(feed, s); publish.update_latest(feed, s, rel)
+    run = lambda: cli.main(["--feed", str(feed), "--private", str(tmp_path / "p"), "publish", "--retry-wait", "0"])
+    run(); r = read_jsonl(feed / "ledgers/receipts.jsonl"); assert len(r) == 1 and r[0]["snapshot_id"] == s["snapshot_id"] and parse_utc(r[0]["published_at"]) > parse_utc(s["information_cutoff"])
+    run(); assert len(read_jsonl(feed / "ledgers/receipts.jsonl")) == 1
+    g(other, "pull", "-q", "origin", "v2-data"); (other / "x.txt").write_text("1"); g(other, "add", "x.txt"); g(other, "commit", "-qm", "x"); g(other, "push", "-q", "origin", "HEAD:v2-data")
+    s2 = pub("2026-12-24T15:00:00Z"); rel, _ = publish.write_snapshot(feed, s2); publish.update_latest(feed, s2, rel); run()  # the remote moved first
+    assert len(read_jsonl(feed / "ledgers/receipts.jsonl")) == 2 and (wk / "x.txt").exists()
+    g(wk, "remote", "set-url", "origin", str(tmp_path / "gone")); s3 = pub("2026-12-24T16:00:00Z"); publish.write_snapshot(feed, s3)
+    with pytest.raises(SystemExit):
+        run()
+    assert len(read_jsonl(feed / "ledgers/receipts.jsonl")) == 2 and read_jsonl(feed / "ledgers/run_health.jsonl")[-1]["status"] == "publish_failed"
+
+
 @pytest.mark.parametrize("mut", [lambda s: s["pillars"]["credit"].update(condition=140), lambda s: s["pillars"]["credit"].update(condition=float("nan")), lambda s: s["pillars"]["credit"].update(condition=1.0), lambda s: s.pop("regime"), lambda s: s.update(surprise_field=1)])
 def test_invalid_values_rejected_before_write(tmp_path, pub, mut):
     s = pub(); mut(s)
