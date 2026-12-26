@@ -51,14 +51,31 @@ def issue(feed, private, snap, issued_at=None):
                     v = _single_contract(k["contract"], s, A)
                 if v is not None:
                     ys.append(math.log(max(v, 1e-5)))
+        fitted, matured = _model_predictions(private, root, d, snap, A, spec)
         for m in X.MODELS:
             need = spec["fit"]["min_training"].get(m, spec["fit"]["min_training"]["others"])
-            pred = rnd(sum(ys) / len(ys), 8) if m == "M0_mean" and len(ys) >= need else None
+            pred = rnd(sum(ys) / len(ys), 8) if m == "M0_mean" and len(ys) >= need else fitted.get(m) if m != "M0_mean" else None
             out.append({"forecast_id": f"P1-{root}-5-{d}-{m}", "experiment": "P1_primary", "snapshot_id": snap["snapshot_id"], "issued_at": iso(issued_at or now()), "information_cutoff": snap["information_cutoff"], "instrument": root, "contract": k["contract"],
-                        "horizon_sessions": 5, "target": "log_realized_vol_5_sessions", "model": m, "model_version": CODE_VERSION, "prediction": pred, "training_count": len(ys) if m == "M0_mean" else 0,
-                        "training_origin": "includes_reconstructed_anchors" if m == "M0_mean" else None, "null_reason": None if pred is not None else f"insufficient_training_history_needs_{need}",
+                        "horizon_sessions": 5, "target": "log_realized_vol_5_sessions", "model": m, "model_version": CODE_VERSION, "prediction": pred, "training_count": len(ys) if m == "M0_mean" else matured,
+                        "training_origin": "includes_reconstructed_anchors" if m == "M0_mean" else None, "null_reason": None if pred is not None else (f"insufficient_training_history_needs_{need}" if (len(ys) if m == "M0_mean" else matured) < need else "input_unavailable"),
                         "first_anchor_session": d, "matures_session": cal.shift(d, 5)})
     return append_jsonl(led, out, "forecast_id")
+
+
+def _model_predictions(private, root, d, snap, A, spec):
+    """M1 to M5. The feature row is stored when the forecast is issued, so training uses what was known then.
+
+    Uses the same walk-forward code as the reconstructed study."""
+    P = snap["pillars"]; raw = {f"raw_{c['feature']}": c["raw_value"] for p in P.values() for c in p["components"]}
+    row = {"key": f"{root}:{d}", "root": root, "date": d, **baseline_features(root, d, A, raw.get("raw_vix_level")), "avg": snap["composites"]["four_pillar_average"], **{k: p["condition"] for k, p in P.items()}, **raw}
+    led = Path(private) / "features.jsonl"; append_jsonl(led, [row], "key")
+    S = cal.sessions(); i0 = S.index(d); rows = []
+    for r in read_jsonl(led):
+        if r["root"] == root and r["date"] <= d:
+            i = S.index(r["date"]); v = futures.realized_vol(root, r["date"], A)[0] if i + 5 < i0 else None
+            rows.append(dict(r, idx=i, matured=i + 5, y=math.log(max(v, 1e-5)) if v is not None else None))
+    pr = X.walk_forward(rows, sorted(raw), spec)
+    return {m: rnd(v, 8) for m, v in pr[-1]["pred"].items() if m != "M0_mean"}, sum(r["y"] is not None for r in rows)
 
 
 def _single_contract(contract, s, A):

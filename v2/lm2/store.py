@@ -23,6 +23,16 @@ class Store:
             self._cache[sid] = read_jsonl(self.root / f"{sid}.jsonl")
         return self._cache[sid]
 
+    def hydrate(self):
+        """On a fresh runner, restore public series from the published feed so receipt times and vintages survive."""
+        n = 0
+        for sid, s in self.reg.items():
+            pub = self.public_root and self.public_root / f"{sid}.jsonl"
+            if s["redistribution"] == "public" and pub and pub.exists() and not (self.root / f"{sid}.jsonl").exists():
+                n += append_jsonl(self.root / f"{sid}.jsonl", [{k: v for k, v in r.items() if k != "withheld"} for r in read_jsonl(pub)], "obs_id")
+        self._cache.clear()
+        return n
+
     def add(self, sid, points, received_at, origin="live", transport="http", source=None, release_actual=None):
         """points: iterable of (period, value or None). Adds first prints and revisions only.
 
@@ -60,7 +70,9 @@ class Store:
             append_jsonl(self.root / f"{sid}.jsonl", out, "obs_id")
             self._cache.pop(sid, None)
             if self.public_root:
-                append_jsonl(self.public_root / f"{sid}.jsonl", [public_view(r, s) for r in out], "obs_id")
+                pub = self.public_root / f"{sid}.jsonl"
+                have = {(r["period"], r["vintage"]) for r in read_jsonl(pub)}
+                append_jsonl(pub, [public_view(r, s) for r in out if (r["period"], r["vintage"]) not in have], "obs_id")
         return len(out)
 
     def as_of(self, sid, cutoff):

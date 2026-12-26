@@ -13,7 +13,8 @@ def enabled():
 
 def paths(a):
     feed = Path(a.feed); private = Path(a.private)
-    return feed, private, Store(private / "observations", feed / "observations")
+    store = Store(private / "observations", feed / "observations"); store.hydrate()
+    return feed, private, store
 
 
 def save_aux(private, aux, stamp):

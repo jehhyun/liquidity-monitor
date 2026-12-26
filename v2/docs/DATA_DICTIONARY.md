@@ -1,0 +1,67 @@
+# LM2 data dictionary (schema 1.0.0)
+
+The authority is [`docs/v2/schema.json`](../../docs/v2/schema.json). Times are UTC. Scores are 0–100. Money is in USD billions where the name ends in `_b`.
+
+## Snapshot
+
+| Field | Meaning |
+|---|---|
+| `snapshot_id` | Cutoff, session and a hash of inputs, code and config. Same inputs give the same ID |
+| `information_cutoff` | Nothing released or received after this time is included |
+| `computed_at` | When the calculation ran. Publication time is in the receipts ledger, not here |
+| `usable_until`, `degraded_until` | End of each stage of the stale-data policy |
+| `config_hash`, `inputs_hash` | Identify the exact rules and inputs |
+| `numeric_hash` | Hash of the full private payload |
+| `public_numeric_hash` | Hash of this public file. Recompute it to check integrity |
+| `pillars.<name>.condition` | Score. Higher = more favourable by definition, not a bullish signal |
+| `pillars.<name>.momentum.d1/d5/d20` | Change in score points |
+| `pillars.<name>.percentile` | Value, window, count and tie rule |
+| `pillars.<name>.components[]` | Inputs, transform, weight, z, subscore and points |
+| `pillars.<name>.data_quality` | Coverage, redistribution, missing and non-current inputs |
+| `composites.four_pillar_average` | Research benchmark |
+| `regime` | Confirmed state, raw state, candidate, start date, recent changes, watch flags |
+| `separate_indicators` | RRP, reserves, SOFR, IORB, repo facility use, daily TGA, 5Y real and nominal yields |
+| `net_liquidity` | Three named definitions |
+| `flows.events[]` | One row per dated flow, with a unique ID and direction |
+| `flows.windows.next_1/5/20` | Gross amounts, known net, unresolved items |
+| `flows.treasury_plan` | Quarter-end cash assumption against the latest balance |
+| `events.scheduled[]`, `events.auctions[]` | Upcoming releases; auctions with results once complete |
+| `futures[]` | Contract, expiry, roll date, trade time and quote age. Prices are withheld |
+| `observations[]` | The exact input records used |
+| `data_quality.level` | `ok`, `degraded` (a null pillar or stale input) or `unusable` |
+| `commentary` | Always null today. Never an input to a number |
+
+## Enums and null reasons
+
+- **Freshness:** `current`, `delayed`, `stale`, `missing`.
+- **Origin:** `live`, `backfill` (history collected at first run), `reconstructed`.
+- **Release basis:** `source_timestamp`, `modelled`, `received_before_modelled_time`, `revision_first_seen`, `unknown_used_receipt`.
+- **Null reasons include:** `missing_required:<feature>`, `coverage_below_minimum`, `insufficient_history`, `not_collected`, `received_after_cutoff`, `no_licensed_consensus_source`, `no_when_issued_yield_source`, `insufficient_training_history_needs_<n>`.
+- **Withheld:** `withheld: true` means the value exists but its licence does not allow republication. It is not missing.
+
+## Series
+
+| ID | Content | Source | Public value |
+|---|---|---|---|
+| WALCL, WTREGEN, WRESBAL | Fed assets, Treasury account, reserves | FRED | Yes |
+| RRPONTSYD, SOFR, IORB | Money-market rates and RRP | FRED | Yes |
+| T5YIE, T10YIE, DFII5, DGS5 | Breakevens, real and nominal yields | FRED | Yes |
+| DCOILWTICO, NFCICREDIT | WTI spot, Chicago Fed credit index | FRED | Yes |
+| TGA_DAILY | Daily Treasury cash balance | Fiscal Data | Yes |
+| SRF_USAGE | Standing Repo Facility use | New York Fed | Yes |
+| HY_OAS, IG_OAS | ICE BofA spreads | FRED | **Withheld** |
+| VIX, MOVE | Cboe and ICE volatility indices | Yahoo; FRED fallback for VIX | **Withheld** |
+| ES, NQ, ZN, GC, CL | Futures | Yahoo | **Withheld** |
+
+## Ledgers (`feed/ledgers/*.jsonl`, append-only)
+
+| File | One row per | Key fields |
+|---|---|---|
+| `receipts` | Published snapshot | `published_at`, `latency_seconds`, commit |
+| `forecasts` | Instrument and model | `prediction` (log volatility) or `null_reason`, `matures_session` |
+| `outcomes` | Matured forecast | `status`: graded, no_prediction, missed_run, unscorable |
+| `run_health` | Run or missed slot | `status`, `scheduled_at`, `completed_at` |
+
+## Compatibility
+
+Minor versions only add optional fields. Removing a field, or changing its meaning or unit, raises the major version. Ignore unknown fields and check that `schema_version` starts with `1.`.
