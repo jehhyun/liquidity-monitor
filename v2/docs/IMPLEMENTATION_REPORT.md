@@ -99,7 +99,7 @@ Error is mean squared error on log 5-session volatility. Lower is better. 343 ma
 | M2 VIX, recent volatility, drawdown | 0.174 | **0.207** |
 | M3 M2 plus four-pillar average | 0.189 | 0.228 |
 | M4 M2 plus four pillars | 0.198 | 0.239 |
-| M5 M2 plus raw inputs | 0.252 | 0.295 |
+| M5 M2 plus raw inputs | 0.251 | 0.295 |
 
 - **Primary comparison:** M3 was worse than M2 by 8.8% (95% range -5.9% to +25.5%) for the S&P 500 and 10.2% (-3.4% to +25.4%) for the Nasdaq 100. **No lift was demonstrated.** The ranges include zero, so harm is not proven either.
 - **Compression:** M3 beat raw inputs by 25% (S&P 500, range excludes zero) and 23% (Nasdaq 100, range includes zero). The scores are a more stable summary than 16 raw inputs. That is an operational benefit, not a predictive one.
