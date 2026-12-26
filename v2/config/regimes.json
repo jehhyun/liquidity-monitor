@@ -1,0 +1,34 @@
+{
+  "regime_version": "1.0.0",
+  "status": "PROVISIONAL",
+  "basis": "Pillar scores recomputed at the same cutoff time on each trading session",
+  "rules_in_priority_order": [
+    {
+      "state": "STRESS",
+      "when": "volatility < 25 AND credit < 35",
+      "persistence_sessions": 2
+    },
+    {
+      "state": "RESTRICTIVE",
+      "when": "average < 42",
+      "persistence_sessions": 3
+    },
+    {
+      "state": "SUPPORTIVE",
+      "when": "average >= 58 AND lowest pillar >= 40",
+      "persistence_sessions": 3
+    },
+    {
+      "state": "MIXED",
+      "when": "otherwise",
+      "persistence_sessions": 3
+    }
+  ],
+  "missing_pillar": "UNCLASSIFIED for that session; the persistence count restarts",
+  "watch_levels": {
+    "source": "v1 documented thresholds",
+    "sofr_iorb_bp": 10,
+    "hy_oas_percent": 3.5,
+    "move": 80
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "spec_version": "1.0.0",
+  "frozen_on": "2026-12-26",
+  "frozen_before_results": true,
+  "P1_primary": {
+    "title": "Live five-session realized volatility, ES and NQ",
+    "status": "collecting",
+    "issue_slot": "pre_us_open",
+    "cutoff": "09:20 America/New_York",
+    "publish_deadline": "09:30 America/New_York",
+    "sessions": "XNYS",
+    "anchor": "First trade price at or after 09:30 ET in the active contract, within 10 minutes. From a 5-minute bar this is the bar's open",
+    "anchor_tolerance_minutes": 10,
+    "target": "sqrt(sum of the 5 squared log returns between successive session anchors), not annualized",
+    "horizon_sessions": 5,
+    "missing_anchor": "Outcome is unscorable. The window is never extended",
+    "roll": "Each return uses one contract at both ends. The contract is the one active at the start of that segment. If it has no price at the end anchor the outcome is unscorable",
+    "zero_volatility": "log(max(rv, 1e-5))",
+    "loss": "mean squared error on log realized volatility",
+    "models": {
+      "M0_mean": "expanding mean of past log targets",
+      "M1_vix": "log VIX",
+      "M2_baseline": "log VIX, log trailing 5- and 20-session realized volatility, drawdown from 252-session high",
+      "M3_average": "M2 + four_pillar_average",
+      "M4_pillars": "M2 + four pillars",
+      "M5_raw": "M2 + raw pillar features"
+    },
+    "primary_comparison": [
+      "M3_average",
+      "M2_baseline"
+    ],
+    "secondary_comparison": [
+      "M3_average",
+      "M5_raw"
+    ],
+    "fit": {
+      "type": "ridge on training-standardized features, unpenalized intercept",
+      "alpha": 10.0,
+      "tuning": "none for any model",
+      "refit_every_sessions": 21,
+      "min_training": {
+        "M0_mean": 20,
+        "others": 126
+      }
+    },
+    "training_labels": "Only outcomes whose last anchor is before the refit cutoff. Reconstructed outcomes may be used for training, never for the live grade",
+    "uncertainty": "moving-block bootstrap of paired loss differences, block 10, 5000 draws, seed 20261226",
+    "evaluation": "operations and preliminary calibration only for the first 60 sessions"
+  },
+  "R1_reconstructed": {
+    "title": "Reconstructed daily study on index closes",
+    "status": "exploratory, separate from P1",
+    "why_separate": "Uses current-vintage data with modelled release times, and cash index closes instead of 09:30 futures prices. SPX and NDX are labelled proxies, not futures",
+    "instruments": [
+      "SPX",
+      "NDX"
+    ],
+    "target": "sqrt(sum of squared log close-to-close returns over sessions t+1 to t+5), forecast from information at 09:20 ET on t",
+    "models": "same as P1",
+    "fit": "same as P1",
+    "evaluation_dates": "All sessions on which every model and the target are available",
+    "checks": [
+      "every fifth date only",
+      "first and second half",
+      "drop 2025-04-02 to 2025-05-02",
+      "drop 2026-11-05 to 2026-12-11"
+    ],
+    "decision_rule": "Aggregation earns its place only if M3 beats M2 with a bootstrap 95% interval that excludes zero for both instruments. Anything else is reported as no demonstrated lift"
+  },
+  "secondary": {
+    "intervals": "5- and 20-session terminal return intervals at 80%: VIX-scaled normal and expanding empirical quantiles. Report coverage, width, interval score",
+    "downside": "At least one 5-minute low 3% or more below the anchor within 5 sessions. Brier score against the expanding event frequency and VIX-only logistic. Null until 20 events have been observed",
+    "real_yield": "Exploratory: 60-session change in DFII5, always compared with DGS5"
+  }
+}

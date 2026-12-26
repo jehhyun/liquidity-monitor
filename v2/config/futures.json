@@ -1,0 +1,82 @@
+{
+  "futures_version": "1.0.0",
+  "vendor": "Yahoo Finance chart API (unofficial, delayed)",
+  "redistribution": "restricted",
+  "roll_note": "Roll dates come from the calendar only, so they are knowable in advance",
+  "roots": {
+    "ES": {
+      "exchange": "CME",
+      "suffix": "CME",
+      "months": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "roll": "monday_before_third_friday",
+      "session_calendar": "CMES",
+      "role": "primary"
+    },
+    "NQ": {
+      "exchange": "CME",
+      "suffix": "CME",
+      "months": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "roll": "monday_before_third_friday",
+      "session_calendar": "CMES",
+      "role": "primary"
+    },
+    "ZN": {
+      "exchange": "CBOT",
+      "suffix": "CBT",
+      "months": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "roll": "5_sessions_before_delivery_month",
+      "session_calendar": "CMES",
+      "role": "support"
+    },
+    "GC": {
+      "exchange": "COMEX",
+      "suffix": "CMX",
+      "months": [
+        2,
+        4,
+        6,
+        8,
+        12
+      ],
+      "roll": "5_sessions_before_delivery_month",
+      "session_calendar": "CMES",
+      "role": "support"
+    },
+    "CL": {
+      "exchange": "NYMEX",
+      "suffix": "NYM",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "roll": "5_sessions_before_cl_expiry",
+      "session_calendar": "CMES",
+      "role": "support"
+    }
+  }
+}

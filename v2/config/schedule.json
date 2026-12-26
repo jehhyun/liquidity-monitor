@@ -1,0 +1,53 @@
+{
+  "schedule_version": "1.0.0",
+  "usability": {
+    "note": "A snapshot is usable until the next session's same slot plus grace, then degraded for one more session, then unusable",
+    "grace_minutes": 60
+  },
+  "collection_lead_seconds": 240,
+  "slots": [
+    {
+      "id": "asia_open",
+      "calendar": "XTKS",
+      "tz": "Asia/Tokyo",
+      "time": "08:45",
+      "reference": "15 minutes before the Tokyo cash open"
+    },
+    {
+      "id": "europe_open",
+      "calendar": "XLON",
+      "tz": "Europe/London",
+      "time": "07:45",
+      "reference": "15 minutes before the London cash open"
+    },
+    {
+      "id": "pre_us_data",
+      "calendar": "XNYS",
+      "tz": "America/New_York",
+      "time": "08:25",
+      "reference": "Before 08:30 ET releases"
+    },
+    {
+      "id": "pre_us_open",
+      "calendar": "XNYS",
+      "tz": "America/New_York",
+      "time": "09:20",
+      "reference": "Primary experiment cutoff; must be published before 09:30 ET",
+      "publish_deadline": "09:30"
+    },
+    {
+      "id": "post_us_close",
+      "calendar": "XNYS",
+      "tz": "America/New_York",
+      "time": "close+30m",
+      "reference": "30 minutes after the NYSE close, including early closes"
+    },
+    {
+      "id": "event",
+      "calendar": null,
+      "tz": "UTC",
+      "time": "ad hoc",
+      "reference": "Run manually or by dispatch after a listed event"
+    }
+  ]
+}

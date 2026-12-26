@@ -1,0 +1,282 @@
+{
+  "calc_version": "1.0.0",
+  "status": "PROVISIONAL - frozen for the 60-session pilot",
+  "scaling": {
+    "method": "normal_cdf_of_signed_z",
+    "z_clip": 3.0,
+    "window": {
+      "daily": 504,
+      "weekly": 104
+    },
+    "min_history": {
+      "daily": 252,
+      "weekly": 52
+    },
+    "note": "z uses the trailing window of the same feature, excluding the current value; sample standard deviation"
+  },
+  "percentile": {
+    "window_sessions": 252,
+    "min_sessions": 126,
+    "ties": "midrank",
+    "excludes_current": true
+  },
+  "momentum_sessions": [
+    1,
+    5,
+    20
+  ],
+  "pillars": {
+    "liquidity": {
+      "definition": "Higher = more central bank and bank reserve liquidity being added and calmer overnight funding",
+      "min_coverage": 0.7,
+      "features": [
+        {
+          "id": "net_liquidity_chg_4w",
+          "series": [
+            "WALCL",
+            "WTREGEN",
+            "RRPONTSYD"
+          ],
+          "transform": "net_liquidity_change",
+          "periods": 4,
+          "sign": 1,
+          "weight": 0.3,
+          "group": "balance_sheet",
+          "unit": "USD billions",
+          "required": true,
+          "frequency": "weekly"
+        },
+        {
+          "id": "reserves_chg_4w",
+          "series": [
+            "WRESBAL"
+          ],
+          "transform": "change",
+          "periods": 4,
+          "sign": 1,
+          "weight": 0.2,
+          "group": "balance_sheet",
+          "unit": "USD millions",
+          "required": true,
+          "frequency": "weekly"
+        },
+        {
+          "id": "sofr_iorb_bp",
+          "series": [
+            "SOFR",
+            "IORB"
+          ],
+          "transform": "spread_bp",
+          "periods": 0,
+          "sign": -1,
+          "weight": 0.3,
+          "group": "funding",
+          "unit": "basis points",
+          "required": true
+        },
+        {
+          "id": "sofr_iorb_chg_5",
+          "series": [
+            "SOFR",
+            "IORB"
+          ],
+          "transform": "spread_bp_change",
+          "periods": 5,
+          "sign": -1,
+          "weight": 0.2,
+          "group": "funding",
+          "unit": "basis points",
+          "required": true
+        }
+      ]
+    },
+    "credit": {
+      "definition": "Higher = tighter and tightening corporate credit spreads and easier credit conditions",
+      "min_coverage": 0.7,
+      "features": [
+        {
+          "id": "hy_oas_level",
+          "series": [
+            "HY_OAS"
+          ],
+          "transform": "level",
+          "periods": 0,
+          "sign": -1,
+          "weight": 0.3,
+          "group": "corporate_spreads",
+          "unit": "percent",
+          "required": true
+        },
+        {
+          "id": "hy_oas_chg_20",
+          "series": [
+            "HY_OAS"
+          ],
+          "transform": "change",
+          "periods": 20,
+          "sign": -1,
+          "weight": 0.3,
+          "group": "corporate_spreads",
+          "unit": "percentage points",
+          "required": true
+        },
+        {
+          "id": "ig_oas_chg_20",
+          "series": [
+            "IG_OAS"
+          ],
+          "transform": "change",
+          "periods": 20,
+          "sign": -1,
+          "weight": 0.15,
+          "group": "corporate_spreads",
+          "unit": "percentage points",
+          "required": false
+        },
+        {
+          "id": "nfci_credit_level",
+          "series": [
+            "NFCICREDIT"
+          ],
+          "transform": "level",
+          "periods": 0,
+          "sign": -1,
+          "weight": 0.25,
+          "group": "broad_credit",
+          "unit": "index",
+          "required": false,
+          "frequency": "weekly"
+        }
+      ]
+    },
+    "inflation": {
+      "definition": "Higher = lower and falling market inflation compensation and falling oil",
+      "min_coverage": 0.7,
+      "features": [
+        {
+          "id": "t5yie_level",
+          "series": [
+            "T5YIE"
+          ],
+          "transform": "level",
+          "periods": 0,
+          "sign": -1,
+          "weight": 0.25,
+          "group": "breakevens",
+          "unit": "percent",
+          "required": true
+        },
+        {
+          "id": "t5yie_chg_20",
+          "series": [
+            "T5YIE"
+          ],
+          "transform": "change",
+          "periods": 20,
+          "sign": -1,
+          "weight": 0.3,
+          "group": "breakevens",
+          "unit": "percentage points",
+          "required": true
+        },
+        {
+          "id": "t10yie_chg_20",
+          "series": [
+            "T10YIE"
+          ],
+          "transform": "change",
+          "periods": 20,
+          "sign": -1,
+          "weight": 0.15,
+          "group": "breakevens",
+          "unit": "percentage points",
+          "required": false
+        },
+        {
+          "id": "wti_chg_20",
+          "series": [
+            "DCOILWTICO"
+          ],
+          "transform": "pct_change",
+          "periods": 20,
+          "sign": -1,
+          "weight": 0.3,
+          "group": "energy",
+          "unit": "percent",
+          "required": false
+        }
+      ]
+    },
+    "volatility": {
+      "definition": "Higher = lower and falling implied volatility in equities and rates",
+      "min_coverage": 0.5,
+      "features": [
+        {
+          "id": "vix_level",
+          "series": [
+            "VIX"
+          ],
+          "transform": "level",
+          "periods": 0,
+          "sign": -1,
+          "weight": 0.35,
+          "group": "equity_vol",
+          "unit": "index points",
+          "required": true
+        },
+        {
+          "id": "vix_chg_5",
+          "series": [
+            "VIX"
+          ],
+          "transform": "change",
+          "periods": 5,
+          "sign": -1,
+          "weight": 0.2,
+          "group": "equity_vol",
+          "unit": "index points",
+          "required": true
+        },
+        {
+          "id": "move_level",
+          "series": [
+            "MOVE"
+          ],
+          "transform": "level",
+          "periods": 0,
+          "sign": -1,
+          "weight": 0.3,
+          "group": "rates_vol",
+          "unit": "index points",
+          "required": false
+        },
+        {
+          "id": "move_chg_5",
+          "series": [
+            "MOVE"
+          ],
+          "transform": "change",
+          "periods": 5,
+          "sign": -1,
+          "weight": 0.15,
+          "group": "rates_vol",
+          "unit": "index points",
+          "required": false
+        }
+      ]
+    }
+  },
+  "composites": {
+    "four_pillar_average": "Simple mean of the four pillar scores. Null unless all four are available. Research benchmark only"
+  },
+  "separate_indicators": [
+    "RRPONTSYD",
+    "WRESBAL",
+    "SOFR",
+    "IORB",
+    "SRF_USAGE",
+    "TGA_DAILY",
+    "DFII5",
+    "DGS5"
+  ]
+}
