@@ -1,29 +1,25 @@
 # LM2 implementation report
 
-26 December 2026. Calculation version `2.0.0-pilot.1`, schema `1.0.0`.
+26 December 2026. Calculation version `2.0.0-pilot.2`, schema and interface `2.0.0`. Updated after ChatGPT's independent review. See [CHANGELOG.md](CHANGELOG.md) for each finding and fix.
 
 ## 1. Status
 
-| Part | Implemented | Tested with fixtures | Checked on live data | Scheduled | Deployed |
-|---|---|---|---|---|---|
-| Point-in-time store, revisions, freshness | Yes | Yes | Yes | No | No |
-| Four pillars, momentum, percentile, regime | Yes | Yes | Yes | No | No |
-| Treasury flows and daily cash balance | Yes | Yes | Yes | No | No |
-| Fed operations schedule | Null with reason | Yes | No source verified | No | No |
-| Event calendar and auctions | Yes | Yes | Yes | No | No |
-| Consensus surprises | Formula and nulls | Yes | No source | No | No |
-| Futures contracts and quotes | Yes | Yes | Yes | No | No |
-| Futures roll handling | Yes | Yes | No roll observed live | No | No |
-| Snapshots, reader, export, replay | Yes | Yes | Yes | No | No |
-| Publishing and receipts | Yes | Yes, local Git remote | **Not on GitHub** | No | No |
-| Forecast ledger and grading | Yes | Yes | No live forecast yet | No | No |
-| 5- and 20-session intervals, 3% downside test | Spec and scoring formula only | No | No | No | No |
-| Research page | Yes | Yes | Yes, local copy | n/a | No |
-| Direct collection over HTTP | Yes | Failure path only | **No** | No | No |
+| Part | Tested with fixtures | Checked on real data | Live on GitHub |
+|---|---|---|---|
+| Point-in-time store, revisions, freshness | Yes | Yes | No |
+| Four pillars, momentum on two bases, percentile, regime | Yes | Yes; issued momentum has no history yet | No |
+| Treasury settlements, evidence and coverage | Yes | Yes | No |
+| Reader, export and eligibility | Yes | Yes | No |
+| Private storage and recovery | Yes, local Git | Yes, with the real archive | No |
+| Three-step publishing | Yes, local Git | Yes, to a stand-in for GitHub | No |
+| Futures anchors and trailing windows | Yes | Yes, 50 unbroken sessions for ES and NQ | No |
+| Futures roll | Yes, simulated | Not possible: the last expired contract is no longer served | No |
+| Forecasts, grading, cohort, matched evaluation | Yes, simulated 138 sessions | No forecast issued | No |
+| Direct source collection over HTTP | Failure path only | **No** | No |
+| Range calibration and 3% downside study | Not implemented | No | No |
+| Consensus surprises, when-issued yields, Fed operations | Null with a reason | No source | No |
 
-"Checked on live data" means real responses fetched on 26 December through Jae's browser and passed to the pipeline as a recorded bundle. A few large responses were trimmed to the needed fields, and MOVE history was rounded to 0.1. The built-in HTTP collector uses the same parsers but has not yet reached a live source, because this environment blocks those sites.
-
-**The 60-session pilot has not started.** It starts with the first `pre_us_open` snapshot confirmed as published before 09:30 ET.
+"Real data" means responses fetched on 26 December through Jae's browser and replayed into the pipeline. It is not a live run. No LM2 run has happened on GitHub. **The pilot has not started.**
 
 ## 2. Audit of v1
 
@@ -59,9 +55,9 @@ sources -> observation store -> features -> pillars -> regime
                               reader.py, export, research page <-+
 ```
 
-- **Private store:** full values. Kept on the runner or in an encrypted archive.
+- **Private store:** full values, model inputs and futures anchors, in a separate private Git repository.
 - **Public feed:** licensed values withheld. Scores, z-values and points are kept.
-- **Publishing takes two commits.** The first adds the snapshot and pointer together. The second adds the receipt, after the remote confirms the first.
+- **Publishing takes three confirmed pushes:** the snapshot, its receipt, then the time the receipt was seen on the remote. Private rows are saved before any of them.
 
 ## 4. Where I departed from the specification
 
@@ -74,19 +70,37 @@ sources -> observation store -> features -> pillars -> regime
 | Real yields with inflation | Kept outside the pillars | Real yields measure rates, not inflation. Exploratory only |
 | Auction quality in Liquidity | Kept in the event ledger | v1's score was judgement. No tested formula exists |
 | Publish futures prices | Contract details only | Exchange data licensing. The Futures Project has its own prices |
-| Projected TGA change added to flows | Shown as a reconciliation | Treasury publishes a quarter-end assumption, not a daily forecast |
+| Projected TGA change added to settlements | Shown as a reconciliation | Treasury publishes a quarter-end assumption, not a daily forecast |
 | Full historical vintages | Parser only | FRED's vintage API needs a key. The public CSV returned the same values for every vintage date I tried |
 
 **Recommendations I question**
 
-- **Sixty sessions cannot settle the primary question.** Five-session targets overlap, so 60 sessions hold about 12 independent outcomes. Models M1 to M5 also need 126 matured outcomes before their first forecast. The pilot can check operations and data quality only.
-- **Six runs a day add little to slow data.** Most inputs change once a day or once a week. `pre_us_open` and `post_us_close` carry nearly all the value. The others are supported and can be removed from the workflow.
+- **Sixty sessions cannot settle the primary question.** Five-session targets overlap, so 60 sessions hold about 12 independent outcomes. Models M1 to M5 need 126 matured outcomes, so their first forecast comes at session 132 at the earliest. The pilot can check operations and data quality only.
+- **Six runs a day add little to slow data.** Most inputs change once a day or once a week. Only `pre_us_open` and `post_us_close` are active. The others are configured but off.
 
 ## 5. Validation
 
-**Tests:** 43 pass on Python 3.13. An earlier set of 42 also passed on a second machine with Python 3.10. Six deliberate faults were introduced, and the tests caught each one. The page and v1 were rendered in Chromium without errors.
+**Tests**
 
-**Replay:** the real snapshot was rebuilt on two machines with an identical hash.
+| Check | Result |
+|---|---|
+| Original 43 tests on the original commit, full checkout, pinned calendar | 43 pass |
+| Current suite: those 43, updated for the new field names, plus 41 new | 84 pass |
+| Review defects reproduced as failing tests before any fix | 7 of 7 failed first, 7 pass now |
+| Deliberate faults | 9 introduced. 8 caught at first. The ninth exposed a missing tampering test, now added |
+| Deployment steps rehearsed on stand-ins for GitHub | Pass. The rehearsal found and fixed one broken step |
+
+**Same numbers after the fixes.** The 26 December snapshot has identical scores, percentiles and recalculated changes. It replays to an identical hash.
+
+**Simulated pilot.** 138 sessions across the March and June 2027 rolls, using the real collection and forecast code with a simulated vendor.
+
+| Case | First M2 forecast, ES | First M2 forecast, NQ |
+|---|---|---|
+| Nothing missing | Session 132 | Session 132 |
+| Collector down for three days over the March roll | Session 135 | Session 135 |
+| No ES price from either contract on roll day | Not within 138 sessions | Session 132 |
+
+It assumes that an expiring contract still has a 09:30 price on roll day. That could not be observed. The real next contract (ESH27, NQH27) had a price in all 41 sessions checked before it became active, so the fallback should cover a gap.
 
 **Reconstructed study R1.** The specification was committed (`1de98c6`) before the code (`920c268`), and both before the run. It ran once and nothing was tuned afterwards.
 
@@ -101,10 +115,27 @@ Error is mean squared error on log 5-session volatility. Lower is better. 343 ma
 | M4 M2 plus four pillars | 0.198 | 0.239 |
 | M5 M2 plus raw inputs | 0.251 | 0.295 |
 
-- **Primary comparison:** M3 was worse than M2 by 8.8% (95% range -5.9% to +25.5%) for the S&P 500 and 10.2% (-3.4% to +25.4%) for the Nasdaq 100. **No lift was demonstrated.** The ranges include zero, so harm is not proven either.
+- **Primary comparison:** M3's error was 8.8% higher than M2's for the S&P 500 and 10.2% higher for the Nasdaq 100. **No lift was demonstrated.** The ranges below include zero, so harm is not proven either.
 - **Compression:** M3 beat raw inputs by 25% (S&P 500, range excludes zero) and 23% (Nasdaq 100, range includes zero). The scores are a more stable summary than 16 raw inputs. That is an operational benefit, not a predictive one.
 - **Checks:** results had the same sign on every fifth date, in both halves, and without November to December 2026. The planned check without April 2025 had no effect, because the first forecast came later.
 - **Limits:** current-vintage data, modelled release times, cash indices rounded to whole points, and one major stress period. This is not the live experiment.
+
+**R1 supplement, exploratory.** ChatGPT's figures were reproduced exactly. The first report scaled an interval for the absolute difference and presented it as a percentage range. The two are now separate:
+
+| M3 against M2 | S&P 500 | Nasdaq 100 |
+|---|---|---|
+| Relative change in error | +8.76% (-5.49% to +28.44%) | +10.18% (-3.38% to +24.60%) |
+| Absolute change in error | +0.0152 (-0.0102 to +0.0442) | +0.0210 (-0.0070 to +0.0526) |
+| Every fifth date, all five starting points | +4.8% to +13.3% | +5.4% to +13.0% |
+
+| One pillar added to M2 | S&P 500 | Nasdaq 100 |
+|---|---|---|
+| Liquidity | +5.30% (+0.33% to +12.84%) | +4.64% (+0.91% to +9.66%) |
+| Credit | -0.84% (-9.61% to +10.49%) | +0.36% (-5.82% to +6.41%) |
+| Inflation | +3.83% (-4.31% to +12.51%) | +6.78% (-1.45% to +15.29%) |
+| Volatility | -0.23% (-9.67% to +15.32%) | -0.05% (-8.08% to +10.29%) |
+
+No pillar helped reliably. Liquidity alone made forecasts slightly worse on both indices, with ranges that exclude zero. That is one of many comparisons on one short period, so it is not a reason to change weights, and none were changed.
 
 This differs from the December study, where v1's scores seemed to add to VIX. That study used v1's judged scores over six months.
 
@@ -112,40 +143,36 @@ This differs from the December study, where v1's scores seemed to add to VIX. Th
 
 | Gap | What is needed |
 |---|---|
-| Nothing is on GitHub | Push from Jae's computer. This environment blocks uploads |
-| No schedule | Install the workflow file. The stored token lacks the Workflows permission |
-| Yahoo may block GitHub's servers | Unknown until the first run. Futures and MOVE would become unavailable, VIX would use FRED |
-| GitHub may start jobs late | Jobs start about 45 minutes early and wait. A later start is recorded as missed |
-| No consensus source | A licensed calendar. Surprises stay null |
-| No when-issued yields | A licensed source. Auction tails stay null |
+| Nothing is on GitHub | Jae follows [DEPLOYMENT.md](DEPLOYMENT.md). This environment blocks uploads |
+| Live collection is unproven | Deployment test A. Yahoo may refuse GitHub's servers |
+| Real publishing delay is unknown | Deployment test E. Three pushes must finish in ten minutes |
+| GitHub may start jobs late | Jobs start about 45 minutes early. A later start is recorded as missed |
+| Real roll behaviour | First evidence on 15 March 2027 |
+| No consensus source or when-issued yields | Licensed sources. Those fields stay null |
 | No true historical vintages | A free FRED API key |
-| Fed operations schedule | A verified source for planned purchases or run-off |
+| Range calibration and 3% downside study | Not implemented |
 | Licensed data | Withheld in LM2. **v1 already publishes VIX, MOVE and ICE spreads**, which Jae may want to review |
-| Intervals and 3% downside test | Specified, not built. They need live outcomes first |
-| Six-session delay in first grades | Normal: outcomes need five sessions |
 
-## 7. Real values from the first snapshot
+## 7. Real values from the sample snapshot
 
-Cutoff 26 December 2026, 10:00:49 UTC. The full file is [`v2/samples/snapshot_valid.json`](../samples/snapshot_valid.json).
+Cutoff 26 December 2026, 10:00:49 UTC, rebuilt from the browser capture. Full file: [`snapshot_valid.json`](../samples/snapshot_valid.json).
 
 ```json
 {
-  "snapshot_id": "20261226T100049Z-manual-4234049c8e",
-  "information_cutoff": "2026-12-26T10:00:49Z",
-  "pillars": {
-    "liquidity":  {"condition": 47.6056},
-    "credit":     {"condition": 36.3087},
-    "inflation":  {"condition": 49.9513},
-    "volatility": {"condition": 73.8013}
-  },
+  "schema_version": "2.0.0",
+  "run_mode": "collection_only",
+  "pillars": {"liquidity": {"condition": 47.6056}, "credit": {"condition": 36.3087},
+              "inflation": {"condition": 49.9513}, "volatility": {"condition": 73.8013}},
   "regime": {"state": "MIXED", "since": "2026-12-01", "sessions_in_state": 19},
-  "flows": {"windows": {"next_5": {"gross_issuance_b": 775.0, "gross_private_maturities_b": 705.183,
-                                   "known_net_private_liquidity_b": -69.817, "complete": true}}},
-  "data_quality": {"level": "ok", "pillars_available": 4}
+  "flows": {"windows": {
+    "next_5":  {"offering_amounts_b": 775.0, "private_maturities_b": 705.183,
+                "announced_net_settlement_b": -69.817, "coverage": {"status": "complete"}},
+    "next_20": {"announced_net_settlement_b": -69.817, "coverage": {"status": "partial"}}}},
+  "data_quality": {"level": "ok", "sections": {"pillars": "ok", "flows": "ok", "futures": "ok"}}
 }
 ```
 
-This excerpt omits most fields. A failure example is in [`snapshot_degraded_fixture.json`](../samples/snapshot_degraded_fixture.json), which uses real data with the high-yield series removed.
+This excerpt omits most fields. [`snapshot_degraded_fixture.json`](../samples/snapshot_degraded_fixture.json) shows a simulated failure of two sources.
 
 ## 8. Files changed
 
