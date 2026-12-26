@@ -26,7 +26,7 @@ def dataset(store, closes, cutoff):
 
 def main():
     p = argparse.ArgumentParser(); [p.add_argument(x, required=True) for x in ("--private", "--prices", "--cutoff", "--out")]; a = p.parse_args()
-    spec = {"fit": config("experiment.json")["P1_primary"]["fit"]}; prices = json.load(open(a.prices)); out = {"experiment": "R1_reconstructed", "spec_version": config("experiment.json")["spec_version"], "cutoff": a.cutoff, "instruments": {}}
+    spec = X.FROZEN_SPEC; assert config("pillars.json")["calc_version"] == spec["pillar_calc_version"], "R1 needs the original pillar rules"; prices = json.load(open(a.prices)); out = {"experiment": "R1_reconstructed", "spec_version": spec["spec_version"], "cutoff": a.cutoff, "instruments": {}}
     for name, key in (("SPX", "^GSPC"), ("NDX", "^NDX")):
         rows, raw = dataset(Store(a.private + "/observations"), dict(prices[key]), a.cutoff); pr = X.walk_forward(rows, raw, spec); full = [q for q in pr if q["y"] is not None and len(q["pred"]) == 6]
         drop = lambda lo, hi: [q for q in full if not lo <= q["date"] <= hi]

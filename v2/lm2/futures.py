@@ -35,15 +35,19 @@ def pick_anchor(bars, d, tolerance_minutes=10):
     return None
 
 
-def realized_vol(root, start_session, anchors, horizon=5):
-    """anchors: (contract, session) -> price. Returns (value, reason). The window is fixed before looking at data."""
+def realized_vol(root, start_session, anchors, horizon=5, detail=False):
+    """anchors: (contract, session) -> price. Returns (value, reason). The window is fixed before looking at data.
+
+    Each return uses one contract at both ends: the one active at the start of the segment, or, only if that one lacks a
+    price at either end, the next contract. Two different contracts are never compared."""
     spec = config("futures.json")["roots"][root]
     days = [start_session] + [cal.shift(start_session, i) for i in range(1, horizon + 1)]
-    s = 0.0
+    s, used, why = 0.0, [], None
     for a, b in zip(days, days[1:]):
-        k = cal.active_contract(root, spec, a)["contract"]  # both ends use the contract active at the start
-        p, q = anchors.get((k, a)), anchors.get((k, b))
-        if p is None or q is None:
-            return None, f"missing_anchor:{k}:{a if p is None else b}"
-        s += math.log(q / p) ** 2
-    return math.sqrt(s), None
+        first = cal.active_contract(root, spec, a); nxt = cal.active_contract(root, spec, cal.on_or_after(first["roll_date"]))
+        k = next((c["contract"] for c in (first, nxt) if anchors.get((c["contract"], a)) is not None and anchors.get((c["contract"], b)) is not None), None)
+        if k is None:
+            c = first["contract"]; why = f"missing_anchor:{c}:{a if anchors.get((c, a)) is None else b}"; break
+        s += math.log(anchors[(k, b)] / anchors[(k, a)]) ** 2; used.append(k)
+    v = None if why else math.sqrt(s)
+    return (v, why, used) if detail else (v, why)

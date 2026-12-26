@@ -38,7 +38,7 @@ def add_anchors(private, contract, bars, received_at, live_from=None):
 def wanted_contracts(root, today, have):
     """Contracts to fetch: today's active one, plus the previous one until its roll-day anchor is stored.
 
-    Only the active contract is reliable at 09:30. Bars for the next contract are often missing before the roll."""
+    The vendor serves about 50 sessions, so once a contract becomes active its earlier anchors arrive too."""
     sp = config("futures.json")["roots"][root]; k = cal.active_contract(root, sp, today); out = [k]
     for i in range(1, 11):
         p = cal.active_contract(root, sp, cal.shift(today, -i))
@@ -152,13 +152,13 @@ def grade(feed, private, at=None):
         base = {"forecast_id": f["forecast_id"], "graded_at": iso(t), "matures_session": m, "outcome": None, "squared_error": None}
         if a is None or a >= dl:
             out.append(dict(base, status="missed_run", reason="receipt_availability_never_confirmed" if a is None else "available_at_or_after_0930_et")); continue
-        v, why = futures.realized_vol(f["instrument"], f["first_anchor_session"], A)
+        v, why, used = futures.realized_vol(f["instrument"], f["first_anchor_session"], A, detail=True)
         if v is None:
             if t < futures.anchor_time(cal.shift(m, 3)):
                 continue  # give anchor collection three sessions to arrive before declaring it unscorable
             out.append(dict(base, status="unscorable", reason=why)); continue
         y = math.log(max(v, 1e-5)); p = f["prediction"]
-        out.append(dict(base, status="graded" if p is not None else "no_prediction", reason=f["null_reason"], outcome=rnd(y, 8), squared_error=rnd((p - y) ** 2, 8) if p is not None else None))
+        out.append(dict(base, status="graded" if p is not None else "no_prediction", reason=f["null_reason"], outcome=rnd(y, 8), contracts=used, squared_error=rnd((p - y) ** 2, 8) if p is not None else None))
     return append_jsonl(feed / "ledgers/outcomes.jsonl", out, "forecast_id")
 
 

@@ -1,0 +1,18 @@
+# Step 2 of deployment, only after the test runs pass and Jae authorizes it. Copy to .github/workflows/lm2-schedule.yml.
+# Deleting that file stops the schedule. Setting the variable LM2_MODE to off also stops it.
+name: LM2 schedule
+on:
+  schedule: # Each job starts early and waits for its exact cutoff. Pairs cover summer and winter time.
+    - cron: "35 12,13 * * 1-5"    # before the NYSE open (primary experiment)
+    - cron: "50 19,20 * * 1-5"    # after the NYSE close
+    - cron: "50 16,17 * * 1-5"    # after early NYSE closes
+    # Optional slots. Most inputs change once a day, so these add little:
+    # - cron: "5 23 * * 0-4"      # Tokyo open
+    # - cron: "5 6,7 * * 1-5"     # London open
+    # - cron: "45 11,12 * * 1-5"  # before 08:30 ET releases
+permissions:
+  contents: write
+jobs:
+  call:
+    uses: ./.github/workflows/lm2.yml
+    secrets: inherit

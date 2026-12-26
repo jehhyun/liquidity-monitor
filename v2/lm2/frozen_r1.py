@@ -5,6 +5,7 @@ import math
 import numpy as np
 from .util import config
 
+FROZEN_SPEC = {"spec_version": "1.0.0", "pillar_calc_version": "1.0.0", "fit": {"alpha": 10.0, "refit_every_sessions": 21, "min_training": {"M0_mean": 20, "others": 126}}}
 MODELS = ["M0_mean", "M1_vix", "M2_baseline", "M3_average", "M4_pillars", "M5_raw"]
 BASE = ["log_vix", "log_rv5", "log_rv20", "drawdown"]
 

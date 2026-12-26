@@ -9,12 +9,12 @@
     "cutoff": "09:20 America/New_York",
     "publish_deadline": "Receipt available before 09:30 America/New_York",
     "sessions": "XNYS",
-    "anchor": "First trade price at or after 09:30 ET in the active contract, within 10 minutes. From a 5-minute bar this is the bar's open",
+    "anchor": "First trade price at or after 09:30 ET within 10 minutes, taken as the open of a 5-minute bar",
     "anchor_tolerance_minutes": 10,
     "target": "sqrt(sum of the 5 squared log returns between successive session anchors), not annualized",
     "horizon_sessions": 5,
     "missing_anchor": "Outcome is unscorable. The window is never extended",
-    "roll": "Each return uses one contract at both ends. The contract is the one active at the start of that segment. If it has no price at the end anchor the outcome is unscorable",
+    "roll": "Each return uses one contract at both ends: the contract active at the start of the segment, or the next contract only if the first lacks a price at either end. If neither has both prices the outcome is unscorable",
     "zero_volatility": "log(max(rv, 1e-5))",
     "loss": "mean squared error on log realized volatility",
     "models": {
@@ -90,7 +90,8 @@
       "Trailing windows are linked across rolls inside single contracts and allow at most one missing session in ten",
       "Eligibility uses the time the receipt was available, not the time data was pushed",
       "Training uses only feature rows recorded before their own anchor and anchors received by the cutoff",
-      "Paired results report absolute and relative loss changes as separate quantities"
+      "Paired results report absolute and relative loss changes as separate quantities",
+      "Roll fallback to the next contract, same contract at both ends"
     ],
     "R1_reconstructed": "unchanged; reproduced by frozen_r1.py"
   }

@@ -1,5 +1,5 @@
 {
-  "schedule_version": "1.0.0",
+  "schedule_version": "1.1.0",
   "usability": {
     "note": "A snapshot is usable until the next session's same slot plus grace, then degraded for one more session, then unusable",
     "grace_minutes": 60
@@ -11,21 +11,24 @@
       "calendar": "XTKS",
       "tz": "Asia/Tokyo",
       "time": "08:45",
-      "reference": "15 minutes before the Tokyo cash open"
+      "reference": "15 minutes before the Tokyo cash open",
+      "active": false
     },
     {
       "id": "europe_open",
       "calendar": "XLON",
       "tz": "Europe/London",
       "time": "07:45",
-      "reference": "15 minutes before the London cash open"
+      "reference": "15 minutes before the London cash open",
+      "active": false
     },
     {
       "id": "pre_us_data",
       "calendar": "XNYS",
       "tz": "America/New_York",
       "time": "08:25",
-      "reference": "Before 08:30 ET releases"
+      "reference": "Before 08:30 ET releases",
+      "active": false
     },
     {
       "id": "pre_us_open",
@@ -33,21 +36,25 @@
       "tz": "America/New_York",
       "time": "09:20",
       "reference": "Primary experiment cutoff; must be published before 09:30 ET",
-      "publish_deadline": "09:30"
+      "publish_deadline": "09:30",
+      "active": true
     },
     {
       "id": "post_us_close",
       "calendar": "XNYS",
       "tz": "America/New_York",
       "time": "close+30m",
-      "reference": "30 minutes after the NYSE close, including early closes"
+      "reference": "30 minutes after the NYSE close, including early closes",
+      "active": true
     },
     {
       "id": "event",
       "calendar": null,
       "tz": "UTC",
       "time": "ad hoc",
-      "reference": "Run manually or by dispatch after a listed event"
+      "reference": "Run manually or by dispatch after a listed event",
+      "active": false
     }
-  ]
+  ],
+  "active_note": "Only active slots are run and counted as missed. To add a slot, set active to true and add its cron line to lm2-schedule.yml"
 }

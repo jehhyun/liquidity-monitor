@@ -126,7 +126,7 @@ def make_snapshot(feed, private, store, cutoff, session, run_id, run_mode, probl
 
 def next_slot(within_minutes):
     t = now(); best = None
-    for s in config("schedule.json")["slots"]:
+    for s in (x for x in config("schedule.json")["slots"] if x["active"]):
         for k in (0, 1):
             c = cal.slot_cutoff(s, (t + timedelta(days=k)).date().isoformat())
             if c and t - timedelta(minutes=1) <= c <= t + timedelta(minutes=within_minutes) and (best is None or c < best[1]):
@@ -138,7 +138,7 @@ def mark_missed(feed):
     """Record scheduled slots in the past 48 hours that produced no snapshot."""
     t = now(); H = read_jsonl(Path(feed) / "ledgers/run_health.jsonl"); have = {r["run_id"] for r in H}; n = 0
     first = min((r["scheduled_at"] for r in H if r["scheduled_at"]), default=None)
-    for s in config("schedule.json")["slots"]:
+    for s in (x for x in config("schedule.json")["slots"] if x["active"]):
         for k in range(3):
             c = cal.slot_cutoff(s, (t - timedelta(days=k)).date().isoformat())
             if first and c and parse_utc(first) < c < t - timedelta(minutes=45) and f"{s['id']}-{iso(c)}" not in have:
@@ -163,6 +163,7 @@ def collect_anchors(private, transport):
 
 def run(feed, work, mode, branch="v2-data", vault_remote=None, vault_repo=None, initialize=False, seed=None, session=None, window=60, transport=None, wait=1.0):
     """Returns an exit code. feed must be a checkout of the public data branch; work is an empty folder for private files."""
+    vb = "main" if branch == "v2-data" else f"test-{branch}"  # a test feed never touches production history
     feed, work = Path(feed), Path(work); private = work / "private"; rid = f"job-{iso(now())}"; say = lambda **k: print(json.dumps(k))
     if mode == "off" or os.environ.get("LM2_ENABLED", "1") in ("0", "false") or not config("flags.json")["enabled"]:
         say(status="off"); return 0
@@ -170,10 +171,14 @@ def run(feed, work, mode, branch="v2-data", vault_remote=None, vault_repo=None, 
         say(status="error", code="unknown_mode"); return 2
     transport = transport or sources.Http(); publish.feed_marker(feed); confirm_older(feed)
 
+    def discard():
+        for c in (["checkout", "-q", "HEAD", "--", "."], ["clean", "-fdq", "."]):
+            subprocess.run(["git", "-C", str(feed), *c], capture_output=True)  # an empty feed has nothing to restore
+
     def stop(code, detail, reset=False):
         """Drop this run's unpublished files, keep the last good archive, record the failure publicly."""
         if reset:
-            git(feed, "checkout", "-q", "HEAD", "--", "."); git(feed, "clean", "-fdq", ".")
+            discard()
         publish.feed_marker(feed); publish.health(feed, f"{rid}-{code}", session or "scheduled", None, code, {"message": str(detail)[:200], "run_mode": mode})
         try:
             push(feed, branch, f"feed: {code}", wait)
@@ -186,8 +191,8 @@ def run(feed, work, mode, branch="v2-data", vault_remote=None, vault_repo=None, 
                 raise vault.VaultUnreachable("no private repository configured")
             if vault_repo:
                 vault.assert_private(vault_repo)
-            info = vault.initialize(vault_remote, private, seed=seed) if initialize else vault.restore(vault_remote, private)
-            say(status="vault_ready", initialized=initialize, **{k: info[k] for k in ("version",)})
+            info = vault.initialize(vault_remote, private, vb, seed) if initialize else vault.restore(vault_remote, private, vb)
+            say(status="vault_ready", branch=vb, initialized=initialize, **{k: info[k] for k in ("version",)})
         except vault.VaultError as e:
             return stop(e.code, e)
     else:
@@ -196,7 +201,7 @@ def run(feed, work, mode, branch="v2-data", vault_remote=None, vault_repo=None, 
 
     def save(tag):
         if mode == "forecast":
-            vault.save(private, f"{rid}-{tag}")
+            vault.save(private, f"{rid}-{tag}", vb)
     try:
         made = None
         if session:
@@ -221,7 +226,7 @@ def run(feed, work, mode, branch="v2-data", vault_remote=None, vault_repo=None, 
     except PublishFailed as e:
         say(status="error", code=e.code, detail=str(e)); return 4
     except Unsafe as e:
-        git(feed, "checkout", "-q", "HEAD", "--", "."); say(status="error", code=e.code, detail=str(e)); return 5
+        discard(); say(status="error", code=e.code, detail=str(e)); return 5
     except Exception as e:
         return stop("run_failed", f"{type(e).__name__}: {e}", reset=True)
 

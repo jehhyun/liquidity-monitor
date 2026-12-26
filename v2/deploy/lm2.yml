@@ -1,67 +1,51 @@
-# Copy this file to .github/workflows/lm2.yml to start v2. Delete it there to stop v2.
-# It writes only to the v2-data branch (and one private-archive branch if a key is set). It never touches main or v1.
-name: LM2 shadow feed
+# Step 1 of deployment. Copy to .github/workflows/lm2.yml. Runs only when started by hand (or called by lm2-schedule.yml).
+# Writes only to the feed branch chosen below and to the separate private repository. Never touches main or v1.
+name: LM2 run
 on:
   workflow_dispatch:
     inputs:
-      session: { description: "manual or event", default: "manual", type: choice, options: [manual, event] }
-  schedule: # Each job starts early, then waits for its exact cutoff. Pairs cover summer and winter time.
-    - cron: "5 23 * * 0-4"        # Tokyo open
-    - cron: "5 6,7 * * 1-5"       # London open
-    - cron: "45 11,12 * * 1-5"    # before 08:30 ET releases
-    - cron: "35 12,13 * * 1-5"    # before the NYSE open (primary experiment)
-    - cron: "50 16,17 * * 1-5"    # early NYSE closes
-    - cron: "50 19,20 * * 1-5"    # NYSE close
+      session: { description: "Snapshot now, or the next scheduled slot", type: choice, default: manual, options: [manual, event, next_slot] }
+      mode: { description: "Blank uses the LM2_MODE variable", type: choice, default: "", options: ["", collection_only, forecast] }
+      feed_branch: { description: "v2-data is production. Use lm2-test first", type: string, default: lm2-test }
+      initialize_vault: { description: "First use only: create the private store", type: boolean, default: false }
+  workflow_call:
 permissions:
   contents: write
-concurrency:
-  group: lm2
-  cancel-in-progress: false
+concurrency: { group: "lm2-${{ inputs.feed_branch || 'v2-data' }}", cancel-in-progress: false }
 jobs:
   run:
-    if: vars.LM2_ENABLED != '0'
     runs-on: ubuntu-latest
-    timeout-minutes: 85
+    timeout-minutes: 90
     env:
-      LM2_FEED: ${{ github.workspace }}/data/feed
-      LM2_PRIVATE: ${{ github.workspace }}/private
-      LM2_ARCHIVE_KEY: ${{ secrets.LM2_ARCHIVE_KEY }}
+      LM2_MODE: ${{ inputs.mode || vars.LM2_MODE || 'off' }}
+      LM2_FEED_BRANCH: ${{ inputs.feed_branch || 'v2-data' }}
+      LM2_VAULT_REPO: ${{ vars.LM2_VAULT_REPO }}
+      LM2_VAULT_TOKEN: ${{ secrets.LM2_VAULT_TOKEN }}
+      SESSION: ${{ inputs.session || 'next_slot' }}
+      INITIALIZE: ${{ inputs.initialize_vault || false }}
+      GIT_AUTHOR_NAME: lm2-bot
+      GIT_AUTHOR_EMAIL: lm2-bot@users.noreply.github.com
+      GIT_COMMITTER_NAME: lm2-bot
+      GIT_COMMITTER_EMAIL: lm2-bot@users.noreply.github.com
     steps:
-      - uses: actions/checkout@v4
-        with: { path: code }
-      - uses: actions/checkout@v4
-        with: { path: data, ref: v2-data }
-      - uses: actions/setup-python@v5
+      - if: env.LM2_MODE == 'off'
+        run: echo "LM2_MODE is off. Nothing will run."
+      - if: env.LM2_MODE != 'off'
+        uses: actions/checkout@v4
+        with: { ref: "${{ github.event.repository.default_branch }}" }
+      - if: env.LM2_MODE != 'off'
+        uses: actions/checkout@v4
+        with: { path: lm2-data, ref: "${{ inputs.feed_branch || 'v2-data' }}", fetch-depth: 1 }
+      - if: env.LM2_MODE != 'off'
+        uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q -r code/v2/requirements.txt
-      - run: git config --global user.name "lm2-bot" && git config --global user.email "lm2-bot@users.noreply.github.com"
-      - name: Restore private store
-        if: env.LM2_ARCHIVE_KEY != ''
+      - if: env.LM2_MODE != 'off'
+        run: pip install -q -r v2/requirements.txt
+      - if: env.LM2_MODE != 'off'
+        id: job
         run: |
-          if git -C data fetch -q --depth 1 origin v2-private-archive; then
-            git -C data show FETCH_HEAD:private.enc | openssl enc -d -aes-256-cbc -pbkdf2 -pass env:LM2_ARCHIVE_KEY | tar xz
-          fi
-      - name: Collect, compute and validate
-        working-directory: code
-        run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then python -m v2.lm2.cli run-due --window 60
-          else python -m v2.lm2.cli snapshot --collect --session "${{ inputs.session }}"; fi
-      - name: Publish and confirm
-        if: always()
-        working-directory: code
-        run: python -m v2.lm2.cli publish
-      - name: Anchors, grading, missed runs
-        if: always()
-        working-directory: code
-        run: |
-          python -m v2.lm2.cli anchors --range 1mo || true
-          python -m v2.lm2.cli grade
-          python -m v2.lm2.cli mark-missed
-          python -m v2.lm2.cli validate
-          python -m v2.lm2.cli publish
-      - name: Save private store
-        if: always() && env.LM2_ARCHIVE_KEY != ''
-        run: |
-          mkdir arch && tar cz private | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:LM2_ARCHIVE_KEY -out arch/private.enc
-          cd arch && git init -q -b v2-private-archive && git add private.enc && git commit -qm "encrypted private store"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" v2-private-archive
+          args=(--feed "$GITHUB_WORKSPACE/lm2-data/feed" --work "$RUNNER_TEMP/lm2" --mode "$LM2_MODE" --branch "$LM2_FEED_BRANCH")
+          if [ "$SESSION" != next_slot ]; then args+=(--session "$SESSION"); fi
+          if [ "$INITIALIZE" = true ]; then args+=(--initialize-vault); fi
+          mkdir -p "$GITHUB_WORKSPACE/lm2-data/feed"
+          python -m v2.lm2.job "${args[@]}"
