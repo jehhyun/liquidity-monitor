@@ -11,57 +11,42 @@ LM2 is a deterministic, point-in-time data feed that runs beside the v1 dashboar
 | `v2/lm2/` | Code |
 | `v2/config/` | Series registry, formulas, thresholds, schedules, events, experiment spec |
 | `v2/tests/` | Acceptance tests |
-| `v2/deploy/lm2.yml` | GitHub Actions workflow, **not installed** |
-| `v2/docs/` | Report, methodology, data dictionary, interface |
+| `v2/deploy/` | Manual workflow and separate schedule, **neither installed** |
+| `v2/docs/` | Deployment, report, methodology, data dictionary, interface, change log |
 | `docs/v2/` | Research page and JSON Schema (GitHub Pages) |
 | `v2-data` branch, `feed/` | Published data |
-| `v2_private/` | Full values and raw payloads. Never commit this |
+| `lm2-private` repository | Full values, forecasts' inputs and futures anchors. Must stay private |
 
-## Commands
+## Modes
 
-Run from the repository root after `pip install -r v2/requirements.txt`. Set the two folders first:
+| `LM2_MODE` | What happens |
+|---|---|
+| `off`, or not set | Nothing |
+| `collection_only` | Snapshots without forecasts. Private inputs are not kept |
+| `forecast` | Snapshots and forecasts. Requires the private repository |
 
-```bash
-git worktree add ../lm2-data v2-data
-export LM2_FEED=../lm2-data/feed LM2_PRIVATE=v2_private
-```
+Start with [DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+## Local commands
+
+Run from the repository root after `pip install -r v2/requirements.txt`. Set `LM2_FEED` to a checkout of the feed and `LM2_PRIVATE` to a clone of the private repository.
 
 | Task | Command |
 |---|---|
-| Collect sources and build a snapshot now | `python -m v2.lm2.cli snapshot --collect` |
-| Same, from recorded responses | `python -m v2.lm2.cli snapshot --bundle FILE.json` |
-| Run the next scheduled slot (waits for its cutoff) | `python -m v2.lm2.cli run-due --window 60` |
-| Validate every published snapshot | `python -m v2.lm2.cli validate` |
-| Publish and confirm receipts | `python -m v2.lm2.cli publish` |
+| Build a snapshot now, no forecasts | `python -m v2.lm2.cli snapshot --collect` |
+| Validate and check for licensed values | `python -m v2.lm2.cli validate` |
 | Rebuild one snapshot and compare every number | `python -m v2.lm2.cli replay SNAPSHOT_ID` |
-| Collect 09:30 ET futures anchors | `python -m v2.lm2.cli anchors --range 1mo` |
-| Grade matured forecasts | `python -m v2.lm2.cli grade` |
+| Pilot report | `python -m v2.lm2.cli report` |
 | Export the flat feature table | `python -m v2.lm2.cli export --out features.csv` |
-| 60-session report | `python -m v2.lm2.cli report` |
-| Read as of a time | `python v2/lm2/reader.py --feed ../lm2-data/feed --as-of 2026-12-28T14:30:00Z` |
+| Compare vintage bases, diagnostic only | `python -m v2.lm2.cli history --basis current_vintage` |
+| Check the private store | `python -m v2.lm2.cli vault verify` |
 | Run the tests | `python -m pytest v2/tests -q` |
-
-## Start the schedule
-
-1. Copy `v2/deploy/lm2.yml` to `.github/workflows/lm2.yml` on `main`, using the GitHub website or a token with the **Workflows** permission.
-2. Optional but recommended: add a repository secret `LM2_ARCHIVE_KEY` (a long random password). Without it, licensed inputs such as VIX and credit spreads are not kept between runs, so those snapshots cannot be replayed.
-3. In Actions, run **LM2 shadow feed** once by hand. Check that it is green and that `feed/ledgers/receipts.jsonl` gained a line.
-4. The pilot starts with the first `pre_us_open` snapshot published before 09:30 ET.
-
-## Roll back
-
-| Action | Effect |
-|---|---|
-| Set repository variable `LM2_ENABLED` to `0` | Stops scheduled runs |
-| Set `"enabled": false` in `v2/config/flags.json` | Every command does nothing |
-| Delete `.github/workflows/lm2.yml` | Removes the schedule |
-| Delete `v2/`, `docs/v2/` and the `v2-data` branch | Removes LM2 completely |
-
-v1 reads none of these files, so each option leaves it as it was.
+| Simulate 138 sessions | `python -m v2.tests.sim_pilot` |
 
 ## When something fails
 
-- **A source is down:** its series becomes `delayed`, then `stale`. A stale required input makes that pillar null. No value is invented.
-- **A run fails:** the last snapshot stays in place and `feed/ledgers/run_health.jsonl` records the failure.
-- **A run is late:** the slot is recorded as missed. It is never backdated.
-- **A value is corrected:** a new record is added that names the old one. Published snapshots never change.
+- **A source is down:** its series becomes `delayed`, then `stale`. A stale required input makes that pillar null.
+- **Treasury evidence is missing or old:** coverage falls to `unknown` or `unavailable`. It never rises.
+- **The private store fails:** no snapshot or forecast is published. The error code is.
+- **A run starts late:** the slot is recorded as missed. It is never backdated.
+- **A value is corrected:** a new record names the old one. Earlier cutoffs keep using the old one.

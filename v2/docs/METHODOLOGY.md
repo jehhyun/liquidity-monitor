@@ -1,4 +1,4 @@
-# LM2 calculation methodology (calculation version 2.0.0-pilot.1)
+# LM2 calculation methodology (calculation version 2.0.0-pilot.2)
 
 All rules are in `v2/config/`. They are **provisional** and frozen for the pilot. A change needs a new version.
 
@@ -38,7 +38,8 @@ All rules are in `v2/config/`. They are **provisional** and frozen for the pilot
 
 ## Other fields
 
-- **Momentum:** today's score minus the score recomputed for the same New York clock time 1, 5 and 20 sessions earlier. Recomputing means one missed run does not break the measure.
+- **Momentum has two separate measures.** `recalculated` compares with past scores recomputed for the same New York clock time from the data vintages known then. `issued` compares with the snapshot actually issued in the same slot, under the same rules, and is null if there was none.
+- **Revisions:** an earlier cutoff always uses the vintage known at that time. A diagnostic command can recompute history with today's vintage. That output is marked as not valid for live evaluation.
 - **Percentile:** mid-rank of today's score among the previous 252 sessions, minimum 126.
 - **Freshness:** counts missed scheduled releases, not hours. A weekly series is current all week.
 - **Surprise:** actual minus the last expectation recorded strictly before release. Standardized only after 8 comparable surprises. No consensus source is connected, so every surprise is null with a reason.
@@ -48,19 +49,30 @@ All rules are in `v2/config/`. They are **provisional** and frozen for the pilot
 
 Checked in this order: STRESS (volatility < 25 and credit < 35), RESTRICTIVE (average < 42), SUPPORTIVE (average ≥ 58 and no pillar below 40), otherwise MIXED. A new state must hold for 3 sessions, or 2 for STRESS.
 
-## Treasury cash flows
+## Announced Treasury settlements
 
 - **New issues** use the official offering amount, which excludes Federal Reserve add-ons.
 - **Maturities** use the official privately held amount. Several announcements repeat it, so it is counted once per date and security class.
-- **Known net** = private maturities - new issues. Negative means cash leaves the private sector.
-- Later maturities without an announced refinancing are listed as unresolved. They are not netted.
-- Treasury's quarter-end cash assumption is shown for reconciliation only, because it already contains the settlements.
-- Nothing here claims a one-for-one effect on bank reserves.
+- **Announced net settlement** = private maturities - new issues, at par.
+- **It leaves out** spending, taxes, coupon interest, the difference between par and cash price, Fed operations, how buyers pay, and any effect on bank reserves.
 
-## Futures
+| Coverage | Meaning |
+|---|---|
+| `complete` | All sources are current, and every known maturity in the window has an announced refinancing |
+| `partial` | Sources are current, but some maturities have no announced refinancing yet |
+| `unknown` | A source is missing or old. The total covers only what is known |
+| `unavailable` | The announcements are missing or empty. No total is shown |
+
+`current_session` lists settlements dated today. LM2 does not claim they have settled. The next 1, 5 and 20 sessions start tomorrow.
+
+## Futures and the live experiment
 
 - **Roll dates come from the calendar.** ES and NQ roll on the Monday before the third Friday. ZN and GC roll five sessions before the delivery month. CL rolls five sessions before expiry.
-- **Realized volatility** is the square root of the sum of five squared log returns between 09:30 ET anchors, not annualized. Each return uses one contract at both ends. A missing anchor makes the outcome unscorable.
+- **Target:** square root of the sum of five squared log returns between 09:30 ET anchors, not annualized.
+- **Each return uses one contract at both ends:** the active one, or the next one if the active one lacks a price. If neither works, the outcome is unscorable. The window is never extended.
+- **Trailing volatility and `drawdown_40s_v1`** link returns across rolls in the same way. At most one session in ten may be missing.
+- **Each model trains on its own complete rows.** A row counts only if it was recorded before its own 09:30 anchor. An outcome counts only if its last anchor had been received by the forecast cutoff.
+- **Models M1 to M5 need 126 matured outcomes.** From a cold start without gaps, the first fitted forecast is session 132.
 
 ## Release times
 

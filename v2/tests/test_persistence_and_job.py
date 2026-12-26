@@ -126,6 +126,14 @@ def test_rewriting_saved_rows_is_refused(world, tmp_path):
         vault.save(d, "x")
 
 
+def test_plausible_tampering_is_detected(world, tmp_path):
+    """Still valid JSON, but not what was saved."""
+    assert world.go(PRE, initialize=True)[0] == 0; c = tmp_path / "c"; subprocess.run(["git", "clone", "-q", str(world.vlt), str(c)], check=True, capture_output=True); r = read_jsonl(c / "anchors.jsonl"); r[0]["price"] += 1
+    (c / "anchors.jsonl").write_text("".join(json.dumps(x, sort_keys=True, separators=(",", ":")) + "\n" for x in r)); g(c, "commit", "-qam", "edit"); g(c, "push", "-q", "origin", "main")
+    with pytest.raises(vault.VaultInvalid):
+        vault.restore(str(world.vlt), tmp_path / "r")
+
+
 def test_public_or_unverifiable_repository_is_refused(monkeypatch):
     import io, urllib.error, urllib.request
     monkeypatch.setattr(urllib.request, "urlopen", lambda *a, **k: io.BytesIO(b"{}"))
