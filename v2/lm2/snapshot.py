@@ -15,18 +15,35 @@ def usable_until(cutoff):
     return local_to_utc(a, hm, "America/New_York") + g, local_to_utc(b, hm, "America/New_York") + g
 
 
-def build(store, cutoff, session, aux=None, run_id=None, mode="live", computed_at=None, forecasts=None):
+def issued_index(folder, session, cutoff, calc, config_h):
+    """Earlier live snapshots from the same slot with identical rules. Used only for issued momentum."""
+    from pathlib import Path
+    from zoneinfo import ZoneInfo
+    c = parse_utc(cutoff); best = {}
+    for p in sorted(Path(folder).glob("*.json")) if folder and Path(folder).exists() else []:
+        s = load_json(p)
+        if s["session"] == session and s["mode"] == "live" and s["calculation_version"] == calc and s["config_hash"] == config_h and parse_utc(s["computed_at"]) <= c and parse_utc(s["information_cutoff"]) < c:
+            d = parse_utc(s["information_cutoff"]).astimezone(ZoneInfo("America/New_York")).date().isoformat()
+            if d not in best or s["information_cutoff"] > best[d]["cutoff"]:
+                best[d] = {"ny_date": d, "cutoff": s["information_cutoff"], "snapshot_id": s["snapshot_id"], "scores": {k: v["condition"] for k, v in s["pillars"].items()}}
+    return [best[d] for d in sorted(best)]
+
+
+def build(store, cutoff, session, aux=None, run_id=None, mode="live", computed_at=None, issued_from=None, run_mode="collection_only"):
     """aux holds collected non-series inputs: treasury (records), mspd, futures_quotes, each with received_at."""
     c = parse_utc(cutoff); aux = aux or {}
-    e = Engine(store, c); r = e.run(); d = c.date().isoformat()
+    from zoneinfo import ZoneInfo
+    ch = config_hash(); issued = issued_index(issued_from, session, c, CODE_VERSION, ch)
+    e = Engine(store, c, issued=issued); r = e.run(); d = c.astimezone(ZoneInfo("America/New_York")).date().isoformat()
     ok = lambda k: aux.get(k) and parse_utc(aux[k]["received_at"]) <= c
     tr = aux["treasury"]["records"] if ok("treasury") else None
     ev = flows.from_treasury(tr, aux["treasury"]["received_at"]) if tr is not None else []
     if tr is not None and ok("mspd"):
         cov = {(x["settlement_date"], "Bill" if "BILL" in x["event_id"] else "Coupon") for x in ev if x["kind"] == "maturity"}
         ev += flows.from_mspd(aux["mspd"]["rows"], aux["mspd"]["record_date"], aux["mspd"]["received_at"], cov)
+    proof = flows.evidence({k: aux[k] for k in aux if ok(k)}, c)
     end = cal.shift(d, 20); ev_all = ev  # the plan comparison also needs settlements between the last balance date and today
-    ev = sorted([x for x in ev if d < x["settlement_date"] <= end], key=lambda x: (x["settlement_date"], x["event_id"]))
+    ev = sorted([x for x in ev if d <= x["settlement_date"] <= end], key=lambda x: (x["settlement_date"], x["event_id"]))
     ind = {}
     for s in e.cfg["separate_indicators"]:
         rows = [x for x in e.data[s] if x["value"] is not None]
@@ -41,26 +58,25 @@ def build(store, cutoff, session, aux=None, run_id=None, mode="live", computed_a
                     "redistribution": store.reg[s]["redistribution"], **{"freshness": e.fresh[s]["status"], "missed_releases": e.fresh[s]["missed_releases"], "expected_period": e.fresh[s]["expected_period"]}})
     u1, u2 = usable_until(c)
     numeric = {"pillars": r["pillars"], "composites": r["composites"], "regime": r["regime"], "separate_indicators": ind, "net_liquidity": flows.net_liquidity_variants(e),
-               "flows": {"status": "ok" if tr is not None else "unavailable", "null_reason": None if tr is not None else "treasury_source_not_collected", "events": ev,
-                         "windows": {f"next_{h}": flows.aggregate(ev, None, d, h) for h in (1, 5, 20)} if tr is not None else {},
-                         "treasury_plan": flows.treasury_plan(config("treasury_plan.json"), e.data["TGA_DAILY"], ev_all, c) if tr is not None else {"status": "unavailable", "null_reason": "treasury_source_not_collected"},
+               "flows": {"status": proof["treasury_announced"]["status"], "evidence": proof, "events": ev, "current_session": flows.current_session(ev, d, c, proof),
+                         "windows": {f"next_{h}": flows.aggregate(ev, None, d, h, proof) for h in (1, 5, 20)},
+                         "treasury_plan": flows.treasury_plan(config("treasury_plan.json"), e.data["TGA_DAILY"], ev_all, c) if proof["treasury_announced"]["status"] == "current" else {"status": "unavailable", "null_reason": "treasury_announced_" + proof["treasury_announced"]["status"]},
                          "fed_operations": {"status": "unavailable", "null_reason": "no_verified_schedule_source"}},
                "events": {"scheduled": events.scheduled(c), "auctions": [a for a in events.auctions(tr or [], c) if cal.shift(d, -10) <= a["scheduled_at"][:10]]},
                "futures": futures.observe(aux.get("futures_quotes", {}).get("quotes", {}) if ok("futures_quotes") else {}, c), "observations": obs}
     # digest of every input that can move a number
     inputs = sha({"obs": [[o["obs_id"], o["freshness"]] for o in obs], "store": {s: sha([[x["obs_id"], x["value"]] for x in e.data[s]], 16) for s in sorted(e.data)},
-                  "aux": {k: sha(aux[k], 16) for k in sorted(aux) if ok(k)}})
-    ch = config_hash()
+                  "aux": {k: sha(aux[k], 16) for k in sorted(aux) if ok(k)}, "issued": issued})
     sid = f"{c.strftime('%Y%m%dT%H%M%SZ')}-{session}-{sha([ch, CODE_VERSION, inputs, mode], 10)}"
     snap = {"schema_version": SCHEMA_VERSION, "snapshot_id": sid, "mode": mode, "session": session, "information_cutoff": iso(c), "computed_at": iso(computed_at or now()), "run_id": run_id or f"manual-{iso(now())}",
-            "calculation_version": CODE_VERSION, "pillar_config_version": e.cfg["calc_version"], "config_hash": ch, "inputs_hash": inputs, "usable_until": iso(u1), "degraded_until": iso(u2), "status": "experimental_shadow",
+            "calculation_version": CODE_VERSION, "pillar_config_version": e.cfg["calc_version"], "config_hash": ch, "inputs_hash": inputs, "usable_until": iso(u1), "degraded_until": iso(u2), "status": "experimental_shadow", "run_mode": run_mode,
             "v1_remains_authoritative": True, **numeric, "commentary": None}
     snap["data_quality"] = quality(snap)
     snap["numeric_hash"] = numeric_hash(snap)
     return snap
 
 
-VOLATILE = ("computed_at", "run_id", "commentary", "numeric_hash", "public_numeric_hash", "view")
+VOLATILE = ("computed_at", "run_id", "commentary", "numeric_hash", "public_numeric_hash", "view", "run_mode")
 
 
 def numeric_hash(s):
@@ -68,11 +84,16 @@ def numeric_hash(s):
 
 
 def quality(s):
-    ps = s["pillars"]
-    null = [k for k, p in ps.items() if p["condition"] is None]
+    """Overall level is the worst section. Consumers that use one section should read that section."""
+    ps = s["pillars"]; null = [k for k, p in ps.items() if p["condition"] is None]
     st = {k: [o["series_id"] for o in s["observations"] if o["freshness"] == k] for k in ("delayed", "stale", "missing")}
-    level = "unusable" if len(null) == 4 else "degraded" if null or st["stale"] or st["missing"] else "ok"
-    return {"level": level, "pillars_available": 4 - len(null), "pillars_null": null, "delayed_series": st["delayed"], "stale_series": st["stale"], "missing_series": st["missing"]}
+    fl = s["flows"]["evidence"]; bad = [f"{k}_{v['status']}" for k, v in fl.items() if v["status"] != "current"]
+    q = [f["root"] for f in s["futures"] if f["null_reason"]]
+    sec = {"pillars": "unusable" if len(null) == 4 else "degraded" if null or st["stale"] or st["missing"] else "ok",
+           "flows": "unusable" if fl["treasury_announced"]["status"] in ("missing", "empty") else "degraded" if bad else "ok", "futures": "unusable" if len(q) == len(s["futures"]) else "degraded" if q else "ok"}
+    level = "unusable" if sec["pillars"] == "unusable" else "degraded" if any(v != "ok" for v in sec.values()) else "ok"
+    return {"level": level, "sections": sec, "reasons": [f"pillar_null:{k}" for k in null] + [f"series_{k}:{x}" for k in ("stale", "missing") for x in st[k]] + bad + [f"futures_missing:{x}" for x in q],
+            "pillars_available": 4 - len(null), "pillars_null": null, "delayed_series": st["delayed"], "stale_series": st["stale"], "missing_series": st["missing"]}
 
 
 def redact(s):

@@ -1,13 +1,13 @@
 {
-  "spec_version": "1.0.0",
+  "spec_version": "2.0.0",
   "frozen_on": "2026-12-26",
   "frozen_before_results": true,
   "P1_primary": {
-    "title": "Live five-session realized volatility, ES and NQ",
-    "status": "collecting",
+    "title": "Live five-session realized volatility, ES and NQ (P1 v2)",
+    "status": "not started",
     "issue_slot": "pre_us_open",
     "cutoff": "09:20 America/New_York",
-    "publish_deadline": "09:30 America/New_York",
+    "publish_deadline": "Receipt available before 09:30 America/New_York",
     "sessions": "XNYS",
     "anchor": "First trade price at or after 09:30 ET in the active contract, within 10 minutes. From a 5-minute bar this is the bar's open",
     "anchor_tolerance_minutes": 10,
@@ -20,7 +20,7 @@
     "models": {
       "M0_mean": "expanding mean of past log targets",
       "M1_vix": "log VIX",
-      "M2_baseline": "log VIX, log trailing 5- and 20-session realized volatility, drawdown from 252-session high",
+      "M2_baseline": "log VIX, log trailing 5- and 20-session realized volatility, drawdown_40s_v1",
       "M3_average": "M2 + four_pillar_average",
       "M4_pillars": "M2 + four pillars",
       "M5_raw": "M2 + raw pillar features"
@@ -41,11 +41,18 @@
       "min_training": {
         "M0_mean": 20,
         "others": 126
-      }
+      },
+      "eligible_rows": "Counted separately for each model from that model's own inputs"
     },
-    "training_labels": "Only outcomes whose last anchor is before the refit cutoff. Reconstructed outcomes may be used for training, never for the live grade",
-    "uncertainty": "moving-block bootstrap of paired loss differences, block 10, 5000 draws, seed 20261226",
-    "evaluation": "operations and preliminary calibration only for the first 60 sessions"
+    "training_labels": "Live outcomes only, last anchor received before the forecast cutoff, feature row recorded before its own 09:30 anchor. Reconstructed anchors may feed trailing features, never labels or grades",
+    "uncertainty": "paired moving-block bootstrap, block 10, 5000 draws, seed 20261226. Absolute loss difference and relative loss change are bootstrapped separately",
+    "evaluation": "First 60 sessions: operations only. Model evaluation starts separately on the first date with matured M2 and M3 forecasts",
+    "experiment_id": "P1_v2",
+    "features": {
+      "trailing_windows": "Roll-linked returns inside one contract, ending at the session before the forecast. At most one missing session in ten, bridged inside the same contract",
+      "drawdown_40s_v1": "Last roll-linked level divided by its highest level over 41 consecutive session anchors, minus 1"
+    },
+    "earliest_first_fitted_forecast": "Session 132 of an unbroken cold start: 126 outcomes, each needing five more sessions"
   },
   "R1_reconstructed": {
     "title": "Reconstructed daily study on index closes",
@@ -70,6 +77,21 @@
   "secondary": {
     "intervals": "5- and 20-session terminal return intervals at 80%: VIX-scaled normal and expanding empirical quantiles. Report coverage, width, interval score",
     "downside": "At least one 5-minute low 3% or more below the anchor within 5 sessions. Brier score against the expanding event frequency and VIX-only logistic. Null until 20 events have been observed",
-    "real_yield": "Exploratory: 60-session change in DFII5, always compared with DGS5"
+    "real_yield": "Exploratory: 60-session change in DFII5, always compared with DGS5",
+    "status": "not implemented"
+  },
+  "revision": {
+    "supersedes": "1.0.0",
+    "before_first_eligible_session": true,
+    "reason": "Independent review of commit ddab336",
+    "changes": [
+      "Each model trains and predicts on its own inputs; comparisons match dates",
+      "252-session drawdown replaced by drawdown_40s_v1, because the vendor keeps about 50 sessions of 5-minute bars",
+      "Trailing windows are linked across rolls inside single contracts and allow at most one missing session in ten",
+      "Eligibility uses the time the receipt was available, not the time data was pushed",
+      "Training uses only feature rows recorded before their own anchor and anchors received by the cutoff",
+      "Paired results report absolute and relative loss changes as separate quantities"
+    ],
+    "R1_reconstructed": "unchanged; reproduced by frozen_r1.py"
   }
 }

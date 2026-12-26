@@ -36,10 +36,26 @@ def update_latest(feed, snap, rel):
     return True
 
 
-def receipt(feed, snap, published_at, evidence):
-    """published_at is when the public copy was confirmed, not when the job was scheduled or computed."""
-    return append_jsonl(Path(feed) / "ledgers/receipts.jsonl", [{"snapshot_id": snap["snapshot_id"], "session": snap["session"], "information_cutoff": snap["information_cutoff"], "computed_at": snap["computed_at"], "published_at": iso(published_at),
-                                                                "path": snap_path(snap["snapshot_id"]), "latency_seconds": int((parse_utc(published_at) - parse_utc(snap["information_cutoff"])).total_seconds()), "evidence": evidence}], "snapshot_id")
+def feed_marker(feed):
+    """Identifies a valid feed, so an empty new feed can be told apart from a wrong address."""
+    from . import INTERFACE_VERSION
+    p = Path(feed) / "feed.json"
+    if not p.exists():
+        atomic_write(p, json.dumps({"format": "lm2-feed", "interface_version": INTERFACE_VERSION}) + "\n")
+
+
+def receipt(feed, snap, data_confirmed_at, evidence):
+    """Written after the snapshot itself is confirmed on the remote. Consumers cannot see this line until a second push lands."""
+    return append_jsonl(Path(feed) / "ledgers/receipts.jsonl", [{"snapshot_id": snap["snapshot_id"], "session": snap["session"], "information_cutoff": snap["information_cutoff"], "computed_at": snap["computed_at"], "data_confirmed_at": iso(data_confirmed_at),
+                                                                "path": snap_path(snap["snapshot_id"]), "evidence": evidence}], "snapshot_id")
+
+
+def availability(feed, ids, receipt_available_at, method):
+    """When the receipt itself was confirmed on the remote: the earliest time a consumer could have used the snapshot.
+
+    This line is published later still. It exists for replay and grading, not for live reads."""
+    rec = {r["snapshot_id"]: r for r in read_jsonl(Path(feed) / "ledgers/receipts.jsonl")}
+    return append_jsonl(Path(feed) / "ledgers/availability.jsonl", [{"snapshot_id": i, "receipt_available_at": iso(receipt_available_at), "delay_seconds": int((parse_utc(receipt_available_at) - parse_utc(rec[i]["information_cutoff"])).total_seconds()), "method": method} for i in ids if i in rec], "snapshot_id")
 
 
 def health(feed, run_id, slot, scheduled_at, status, detail=None, snapshot_id=None):

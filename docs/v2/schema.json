@@ -7,7 +7,7 @@
  "properties": {
   "schema_version": {
    "type": "string",
-   "pattern": "^1\\."
+   "pattern": "^2\\."
   },
   "snapshot_id": {
    "type": "string",
@@ -168,7 +168,10 @@
      "type": "array"
     },
     "basis": {
-     "type": "string"
+     "enum": [
+      "as_known",
+      "current_vintage"
+     ]
     },
     "status": {
      "type": "string"
@@ -204,6 +207,9 @@
       "move_above_80"
      ],
      "additionalProperties": false
+    },
+    "basis_note": {
+     "type": "string"
     }
    },
    "required": [
@@ -218,7 +224,8 @@
     "basis",
     "status",
     "truncated_history",
-    "watch_flags"
+    "watch_flags",
+    "basis_note"
    ],
    "additionalProperties": false
   },
@@ -304,14 +311,10 @@
    "properties": {
     "status": {
      "enum": [
-      "ok",
-      "unavailable"
-     ]
-    },
-    "null_reason": {
-     "type": [
-      "string",
-      "null"
+      "current",
+      "stale",
+      "empty",
+      "missing"
      ]
     },
     "events": {
@@ -359,12 +362,6 @@
          "null"
         ]
        },
-       "private_liquidity_effect_b": {
-        "type": [
-         "number",
-         "null"
-        ]
-       },
        "status": {
         "enum": [
          "announced",
@@ -380,6 +377,13 @@
        },
        "description": {
         "type": "string"
+       },
+       "signed_par_b": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "USD billions at par. Maturities to private holders positive, new issues negative. Null for context rows"
        }
       },
       "required": [
@@ -389,7 +393,7 @@
        "settlement_date",
        "announced_at",
        "amount_b",
-       "private_liquidity_effect_b",
+       "signed_par_b",
        "status",
        "confidence_basis",
        "source",
@@ -424,18 +428,6 @@
         ],
         "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
        },
-       "gross_issuance_b": {
-        "type": [
-         "number",
-         "null"
-        ]
-       },
-       "gross_private_maturities_b": {
-        "type": [
-         "number",
-         "null"
-        ]
-       },
        "tga_projection_used_b": {
         "type": [
          "number",
@@ -445,13 +437,6 @@
        "contained_in_tga_projection": {
         "type": "array"
        },
-       "known_net_private_liquidity_b": {
-        "type": [
-         "number",
-         "null"
-        ],
-        "description": "USD billions. Negative = cash leaves the private sector"
-       },
        "null_reason": {
         "type": [
          "string",
@@ -460,7 +445,7 @@
        },
        "complete": {
         "type": "boolean",
-        "description": "false when a maturity in the window has no announced refinancing yet"
+        "description": "true only when coverage.status is complete"
        },
        "unresolved": {
         "type": "array"
@@ -471,28 +456,93 @@
          "type": "string"
         }
        },
-       "dates_with_announced_issuance": {
-        "type": "array"
+       "offering_amounts_b": {
+        "type": [
+         "number",
+         "null"
+        ]
        },
-       "interpretation": {
+       "private_maturities_b": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "announced_net_settlement_b": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "Announced privately held maturities minus announced offering amounts, at par. Not cash proceeds and not a change in reserves"
+       },
+       "definition": {
         "type": "string"
+       },
+       "excludes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "coverage": {
+        "type": "object",
+        "properties": {
+         "status": {
+          "enum": [
+           "complete",
+           "partial",
+           "unknown",
+           "unavailable"
+          ]
+         },
+         "reasons": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "evidence": {
+          "type": "object"
+         },
+         "evidence_as_of": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "announcements_reach": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "status",
+         "reasons",
+         "evidence",
+         "evidence_as_of",
+         "announcements_reach"
+        ],
+        "additionalProperties": false
        }
       },
       "required": [
        "horizon_sessions",
        "first_date",
        "last_date",
-       "gross_issuance_b",
-       "gross_private_maturities_b",
        "tga_projection_used_b",
        "contained_in_tga_projection",
-       "known_net_private_liquidity_b",
        "null_reason",
        "complete",
        "unresolved",
        "event_ids",
-       "dates_with_announced_issuance",
-       "interpretation"
+       "offering_amounts_b",
+       "private_maturities_b",
+       "announced_net_settlement_b",
+       "definition",
+       "excludes",
+       "coverage"
       ],
       "additionalProperties": false
      }
@@ -502,15 +552,106 @@
     },
     "fed_operations": {
      "type": "object"
+    },
+    "evidence": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "status": {
+        "enum": [
+         "current",
+         "stale",
+         "empty",
+         "missing"
+        ]
+       }
+      },
+      "required": [
+       "status",
+       "received_at",
+       "age_hours",
+       "rows"
+      ]
+     }
+    },
+    "current_session": {
+     "type": "object",
+     "properties": {
+      "date": {
+       "type": "string"
+      },
+      "is_session": {
+       "type": "boolean"
+      },
+      "phase": {
+       "enum": [
+        "before_open",
+        "during_session",
+        "after_close",
+        null
+       ]
+      },
+      "settlement_state": {
+       "enum": [
+        "not_verified",
+        null
+       ]
+      },
+      "offering_amounts_b": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "private_maturities_b": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "announced_net_settlement_b": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "event_ids": {
+       "type": "array"
+      },
+      "null_reason": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "date",
+      "is_session",
+      "phase",
+      "settlement_state",
+      "offering_amounts_b",
+      "private_maturities_b",
+      "announced_net_settlement_b",
+      "event_ids",
+      "null_reason",
+      "note"
+     ],
+     "additionalProperties": false
     }
    },
    "required": [
     "status",
-    "null_reason",
     "events",
     "windows",
     "treasury_plan",
-    "fed_operations"
+    "fed_operations",
+    "evidence",
+    "current_session"
    ],
    "additionalProperties": false
   },
@@ -836,6 +977,44 @@
     },
     "missing_series": {
      "type": "array"
+    },
+    "sections": {
+     "type": "object",
+     "properties": {
+      "pillars": {
+       "enum": [
+        "ok",
+        "degraded",
+        "unusable"
+       ]
+      },
+      "flows": {
+       "enum": [
+        "ok",
+        "degraded",
+        "unusable"
+       ]
+      },
+      "futures": {
+       "enum": [
+        "ok",
+        "degraded",
+        "unusable"
+       ]
+      }
+     },
+     "required": [
+      "pillars",
+      "flows",
+      "futures"
+     ],
+     "additionalProperties": false
+    },
+    "reasons": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
     }
    },
    "required": [
@@ -844,7 +1023,9 @@
     "pillars_null",
     "delayed_series",
     "stale_series",
-    "missing_series"
+    "missing_series",
+    "sections",
+    "reasons"
    ],
    "additionalProperties": false
   },
@@ -859,6 +1040,12 @@
   },
   "public_numeric_hash": {
    "type": "string"
+  },
+  "run_mode": {
+   "enum": [
+    "collection_only",
+    "forecast"
+   ]
   }
  },
  "required": [
@@ -888,7 +1075,8 @@
   "observations",
   "commentary",
   "data_quality",
-  "numeric_hash"
+  "numeric_hash",
+  "run_mode"
  ],
  "additionalProperties": false,
  "$defs": {
@@ -919,66 +1107,162 @@
       "d1": {
        "type": "object",
        "properties": {
-        "value": {
-         "type": [
-          "number",
-          "null"
-         ]
+        "recalculated": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "value",
+          "reason"
+         ],
+         "additionalProperties": false
         },
-        "reason": {
-         "type": [
-          "string",
-          "null"
-         ]
+        "issued": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "value",
+          "reason"
+         ],
+         "additionalProperties": false
         }
        },
        "required": [
-        "value",
-        "reason"
+        "recalculated",
+        "issued"
        ],
        "additionalProperties": false
       },
       "d5": {
        "type": "object",
        "properties": {
-        "value": {
-         "type": [
-          "number",
-          "null"
-         ]
+        "recalculated": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "value",
+          "reason"
+         ],
+         "additionalProperties": false
         },
-        "reason": {
-         "type": [
-          "string",
-          "null"
-         ]
+        "issued": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "value",
+          "reason"
+         ],
+         "additionalProperties": false
         }
        },
        "required": [
-        "value",
-        "reason"
+        "recalculated",
+        "issued"
        ],
        "additionalProperties": false
       },
       "d20": {
        "type": "object",
        "properties": {
-        "value": {
-         "type": [
-          "number",
-          "null"
-         ]
+        "recalculated": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "value",
+          "reason"
+         ],
+         "additionalProperties": false
         },
-        "reason": {
-         "type": [
-          "string",
-          "null"
-         ]
+        "issued": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "value",
+          "reason"
+         ],
+         "additionalProperties": false
         }
        },
        "required": [
-        "value",
-        "reason"
+        "recalculated",
+        "issued"
        ],
        "additionalProperties": false
       }
@@ -989,10 +1273,23 @@
       "d20"
      ],
      "additionalProperties": false,
-     "description": "Change in condition in score points over 1, 5 and 20 NYSE sessions"
+     "description": "Change in score points over n NYSE sessions. recalculated: past scores recomputed from vintages known then. issued: against the snapshot actually issued in the same slot"
     },
     "momentum_basis": {
-     "type": "string"
+     "type": "object",
+     "properties": {
+      "recalculated": {
+       "type": "string"
+      },
+      "issued": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "recalculated",
+      "issued"
+     ],
+     "additionalProperties": false
     },
     "percentile": {
      "type": "object",
@@ -1022,6 +1319,12 @@
         "string",
         "null"
        ]
+      },
+      "basis": {
+       "enum": [
+        "as_known",
+        "current_vintage"
+       ]
       }
      },
      "required": [
@@ -1030,7 +1333,8 @@
       "count",
       "ties",
       "min_sessions",
-      "null_reason"
+      "null_reason",
+      "basis"
      ],
      "additionalProperties": false
     },

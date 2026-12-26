@@ -44,4 +44,6 @@ def make_store(tmp_path):
 @pytest.fixture
 def aux():
     p = json.loads((Path(__file__).parent / "fixtures/treasury_sample.json").read_text())
-    return {"treasury": {"records": p, "received_at": "2026-12-24T13:00:00Z"}, "futures_quotes": {"received_at": "2026-12-24T13:00:00Z", "quotes": {"ESH27.CME": {"price": 7400.0, "traded_at": "2026-12-24T12:50:00Z", "received_at": "2026-12-24T13:00:00Z"}}}}
+    at = "2026-12-24T13:00:00Z"; q = {"price": 7400.0, "traded_at": "2026-12-24T12:50:00Z", "received_at": at}
+    return {"treasury": {"records": p, "received_at": at}, "futures_quotes": {"received_at": at, "quotes": {k: dict(q) for k in ("ESH27.CME", "NQH27.CME", "ZNH27.CBT", "GCG27.CMX", "CLG27.NYM")}},
+            "mspd": {"received_at": at, "record_date": "2026-11-30", "rows": [{"maturity_date": "2027-01-05", "security_class1_desc": "Bills Maturity Value", "security_class2_desc": "912797WN3", "outstanding_amt": "194235.5"}]}}

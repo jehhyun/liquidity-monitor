@@ -4,8 +4,8 @@ from datetime import timedelta
 from pathlib import Path
 import numpy as np
 import pytest
-from v2.lm2 import cal, cli, events, experiment as X, export, flows, futures, pilot, publish, reader, snapshot, sources
-from v2.lm2.pillars import Engine, FeatureSeries, midrank_pct, raw_regime, regime_path
+from v2.lm2 import cal, cli, events, experiment as X, export, flows, frozen_r1, futures, pilot, publish, reader, snapshot, sources
+from v2.lm2.pillars import Engine, midrank_pct, raw_regime, regime_path
 from v2.lm2.store import Store
 from v2.lm2.util import config, iso, local_to_utc, parse_utc, read_jsonl
 
@@ -48,11 +48,12 @@ def _fc(feed, sid="S1", d="2026-12-16"):
 
 
 def _rc(feed, sid, at, cut="2026-12-16T14:20:00Z", path="x"):
-    publish.append_jsonl(feed / "ledgers/receipts.jsonl", [{"snapshot_id": sid, "session": "pre_us_open", "information_cutoff": cut, "published_at": at, "path": path}], "snapshot_id")
+    publish.append_jsonl(feed / "ledgers/receipts.jsonl", [{"snapshot_id": sid, "session": "pre_us_open", "information_cutoff": cut, "data_confirmed_at": at, "path": path}], "snapshot_id")
+    publish.availability(feed, [sid], at, "test")
 
 
 def _anchors(priv, start="2026-12-16", n=6, k="ESH27", drop=()):
-    pilot.append_jsonl(priv / "anchors.jsonl", [{"key": f"{k}:{cal.shift(start, i) if i else start}", "contract": k, "date": cal.shift(start, i) if i else start, "price": 7000 + 10 * i, "origin": "live"} for i in range(n) if i not in drop], "key")
+    pilot.append_jsonl(priv / "anchors.jsonl", [{"key": f"{k}:{cal.shift(start, i) if i else start}", "contract": k, "date": cal.shift(start, i) if i else start, "price": 7000 + 10 * i, "origin": "live", "received_at": "2026-12-28T00:00:00Z"} for i in range(n) if i not in drop], "key")
 
 
 @pytest.mark.parametrize("at,status", [("2026-12-16T14:31:00Z", "missed_run"), ("2026-12-16T14:30:00Z", "missed_run"), ("2026-12-16T14:24:00Z", "graded"), (None, "missed_run")])
@@ -136,7 +137,7 @@ def test_outage_never_becomes_a_value(tmp_path):
     st = Store(tmp_path); rep, aux = sources.collect(st, Down())
     assert all(r["status"] == "unavailable" for r in rep.values()) and aux == {} and not list(tmp_path.glob("*.jsonl"))
     s = snapshot.build(st, CUT, "manual", {}, computed_at=CUT)
-    assert all(p["condition"] is None and p["null_reason"] for p in s["pillars"].values()) and s["data_quality"]["level"] == "unusable" and s["flows"]["windows"] == {}
+    assert all(p["condition"] is None and p["null_reason"] for p in s["pillars"].values()) and s["data_quality"]["level"] == "unusable" and all(w["coverage"]["status"] == "unavailable" and w["announced_net_settlement_b"] is None for w in s["flows"]["windows"].values())
     snapshot.validate(snapshot.redact(s))
 
 
@@ -149,11 +150,11 @@ def test_missing_consensus_is_null_not_zero():
 
 
 def test_settlement_inside_tga_projection_counts_once():
-    e = [{"event_id": "A", "route": "treasury_debt_settlement", "kind": "issuance_settlement", "settlement_date": "2026-12-28", "amount_b": 50.0, "private_liquidity_effect_b": -50.0, "description": "x"}]
+    e = [{"event_id": "A", "route": "treasury_debt_settlement", "kind": "issuance_settlement", "settlement_date": "2026-12-28", "amount_b": 50.0, "signed_par_b": -50.0, "description": "x"}]
     tga = {"change_b": 50.0, "contains": ["A"]}
     r = flows.aggregate(e, tga, "2026-12-24", 5)
-    assert r["known_net_private_liquidity_b"] == -50.0 and r["contained_in_tga_projection"] == ["A"] and r["gross_issuance_b"] == 50.0
-    assert flows.aggregate(e, None, "2026-12-24", 5)["known_net_private_liquidity_b"] == -50.0
+    assert r["announced_net_settlement_b"] == -50.0 and r["contained_in_tga_projection"] == ["A"] and r["offering_amounts_b"] == 50.0
+    assert flows.aggregate(e, None, "2026-12-24", 5)["announced_net_settlement_b"] == -50.0
 
 
 def test_repeated_maturity_amount_counts_once(aux):
@@ -192,15 +193,15 @@ def test_publish_to_a_git_remote(tmp_path, pub):
         subprocess.run(["git", "clone", "-q", str(rem), str(d)], check=True, capture_output=True); g(d, "config", "user.name", "t"); g(d, "config", "user.email", "t@t"); g(d, "checkout", "-q", "-B", "v2-data")
     feed = wk / "feed"; s = pub(); rel, _ = publish.write_snapshot(feed, s); publish.update_latest(feed, s, rel)
     run = lambda: cli.main(["--feed", str(feed), "--private", str(tmp_path / "p"), "publish", "--retry-wait", "0"])
-    run(); r = read_jsonl(feed / "ledgers/receipts.jsonl"); assert len(r) == 1 and r[0]["snapshot_id"] == s["snapshot_id"] and parse_utc(r[0]["published_at"]) > parse_utc(s["information_cutoff"])
+    run(); r = read_jsonl(feed / "ledgers/receipts.jsonl"); assert len(r) == 1 and r[0]["snapshot_id"] == s["snapshot_id"] and parse_utc(r[0]["data_confirmed_at"]) > parse_utc(s["information_cutoff"])
     run(); assert len(read_jsonl(feed / "ledgers/receipts.jsonl")) == 1
     g(other, "pull", "-q", "origin", "v2-data"); (other / "x.txt").write_text("1"); g(other, "add", "x.txt"); g(other, "commit", "-qm", "x"); g(other, "push", "-q", "origin", "HEAD:v2-data")
     s2 = pub("2026-12-24T15:00:00Z"); rel, _ = publish.write_snapshot(feed, s2); publish.update_latest(feed, s2, rel); run()  # the remote moved first
     assert len(read_jsonl(feed / "ledgers/receipts.jsonl")) == 2 and (wk / "x.txt").exists()
-    g(wk, "remote", "set-url", "origin", str(tmp_path / "gone")); s3 = pub("2026-12-24T16:00:00Z"); publish.write_snapshot(feed, s3)
+    g(wk, "remote", "set-url", "origin", str(tmp_path / "gone")); s3 = pub("2026-12-24T16:00:00Z"); publish.write_snapshot(feed, s3); before = len(read_jsonl(feed / "ledgers/availability.jsonl"))
     with pytest.raises(SystemExit):
         run()
-    assert len(read_jsonl(feed / "ledgers/receipts.jsonl")) == 2 and read_jsonl(feed / "ledgers/run_health.jsonl")[-1]["status"] == "publish_failed"
+    assert len(read_jsonl(feed / "ledgers/availability.jsonl")) == before and read_jsonl(feed / "ledgers/run_health.jsonl")[-1]["status"] == "publish_failed"
 
 
 @pytest.mark.parametrize("mut", [lambda s: s["pillars"]["credit"].update(condition=140), lambda s: s["pillars"]["credit"].update(condition=float("nan")), lambda s: s["pillars"]["credit"].update(condition=1.0), lambda s: s.pop("regime"), lambda s: s.update(surprise_field=1)])
@@ -221,10 +222,10 @@ def test_restricted_values_never_reach_public_files(make_store, aux, tmp_path):
 
 
 def test_reader_eligibility_and_staleness(tmp_path, pub):
-    s = pub(); rel, _ = publish.write_snapshot(tmp_path, s); publish.receipt(tmp_path, s, "2026-12-24T14:24:00Z", {})
+    s = pub(); rel, _ = publish.write_snapshot(tmp_path, s); publish.feed_marker(tmp_path); publish.receipt(tmp_path, s, "2026-12-24T14:23:50Z", {}); publish.availability(tmp_path, [s["snapshot_id"]], "2026-12-24T14:24:00Z", "test")
     f = lambda t: reader.read_as_of(tmp_path, t)
     assert f("2026-12-24T14:23:59Z")["usability"] == "none"
-    r = f("2026-12-24T14:24:00Z"); assert r["usability"] == "usable" and r["age_seconds"] == 240
+    r = f("2026-12-24T14:24:00Z"); assert r["snapshot"]["snapshot_id"] == s["snapshot_id"] and r["age_seconds"] == 240 and r["availability_basis"] == "publisher_receipt_check"
     assert [f(t)["usability"] for t in ("2026-12-28T15:19:00Z", "2026-12-28T15:21:00Z", "2026-12-29T15:21:00Z")] == ["usable", "degraded", "unusable"]
     with pytest.raises(ValueError):
         f("2026-12-24T14:24:00")
@@ -234,7 +235,7 @@ def test_reader_eligibility_and_staleness(tmp_path, pub):
 def _rows(n=260, seed=0):
     g = np.random.default_rng(seed); raw = ["raw_a", "raw_b"]; out = []
     for i in range(n):
-        r = {c: float(g.normal()) for c in X.BASE + ["avg", "liquidity", "credit", "inflation", "volatility"] + raw}
+        r = {c: float(g.normal()) for c in X.BASE + ["drawdown", "avg", "liquidity", "credit", "inflation", "volatility"] + raw}
         out.append(dict(r, idx=i, date=str(i), y=float(0.5 * r["log_vix"] + g.normal() * .1), matured=i + 5))
     return out, raw
 
@@ -256,7 +257,8 @@ def test_unmatured_labels_never_train_and_future_changes_nothing():
 
 def test_all_models_graded_on_matched_dates():
     rows, raw = _rows(); rows[150]["raw_a"] = None; rows[151]["y"] = None
-    c = X.compare(X.walk_forward(rows, raw, SPEC)); assert c["common_dates"] == 260 - 131 - 2 and set(c["mse"]) == set(X.MODELS)
+    c = frozen_r1.compare(frozen_r1.walk_forward(rows, raw, SPEC)); assert c["common_dates"] == 260 - 131 - 2 and set(c["mse"]) == set(frozen_r1.MODELS)  # R1: one common date set
+    p = X.walk_forward(rows, raw, SPEC); a = X.compare(p); b = X.compare(p, "M5_raw", "M2_baseline"); assert a["n"] == 260 - 131 - 1 and b["n"] == a["n"] - 1  # live: each pair matched
 
 
 def test_features_do_not_change_when_future_rows_are_added(make_store):
@@ -266,13 +268,13 @@ def test_features_do_not_change_when_future_rows_are_added(make_store):
 
 
 def test_export_has_no_outcomes(tmp_path, pub):
-    s = pub(); publish.write_snapshot(tmp_path, s); publish.receipt(tmp_path, s, "2026-12-24T14:24:00Z", {}); _fc(tmp_path, s["snapshot_id"])
+    s = pub(); publish.write_snapshot(tmp_path, s); publish.feed_marker(tmp_path); publish.receipt(tmp_path, s, "2026-12-24T14:23:50Z", {}); publish.availability(tmp_path, [s["snapshot_id"]], "2026-12-24T14:24:00Z", "test"); _fc(tmp_path, s["snapshot_id"])
     r = export.rows(tmp_path); assert len(r) == 1 and not [k for k in r[0] if any(w in k for w in ("outcome", "target", "forecast", "error", "realized"))]
 
 
 def test_forecasts_are_never_rewritten(tmp_path, pub):
-    s = pub(); n = pilot.issue(tmp_path, tmp_path, s); a = (tmp_path / "ledgers/forecasts.jsonl").read_text()
-    assert n == 12 and pilot.issue(tmp_path, tmp_path, s) == 0 and (tmp_path / "ledgers/forecasts.jsonl").read_text() == a
+    s = pub(); T = "2026-12-24T14:21:00Z"; n = pilot.issue(tmp_path, tmp_path, s, T); a = (tmp_path / "ledgers/forecasts.jsonl").read_text()
+    assert n == 12 and pilot.issue(tmp_path, tmp_path, s, T) == 0 and pilot.issue(tmp_path / "late", tmp_path / "late", s, "2026-12-24T14:30:00Z") == 0 and (tmp_path / "ledgers/forecasts.jsonl").read_text() == a
     assert all(json.loads(l)["prediction"] is None and json.loads(l)["null_reason"] for l in a.splitlines())
 
 
@@ -287,14 +289,14 @@ def test_live_models_start_after_enough_matured_history(tmp_path, pub):
         px *= math.exp(g.normal() * .01)
         for root in ("ES", "NQ"):
             for k in {cal.active_contract(root, spec[root], d)["contract"], cal.active_contract(root, spec[root], cal.shift(d, -1))["contract"]}:
-                A.append({"key": f"{k}:{d}", "contract": k, "date": d, "price": px, "origin": "live"})
+                A.append({"key": f"{k}:{d}", "contract": k, "date": d, "price": px, "origin": "live", "received_at": d + "T20:00:00Z"})
     pilot.append_jsonl(tmp_path / "anchors.jsonl", A, "key")
     # price path within one contract is needed for trailing features, so add the current contract for the lookback
-    pilot.append_jsonl(tmp_path / "anchors.jsonl", [{"key": f"{k}:{r['date']}", "contract": k, "date": r["date"], "price": r["price"], "origin": "live"} for r in A[-260:] for k in ("ESH27", "NQH27")], "key")
-    F = [dict({"key": f"{r}:{d}", "root": r, "date": d, "log_vix": 2.8 + g.normal() * .1, "log_rv5": -4 + g.normal() * .1, "log_rv20": -4 + g.normal() * .1, "drawdown": -.02, "avg": 50 + g.normal(), **{p: 50 + g.normal() for p in snap["pillars"]}}, **{n: float(g.normal()) for n in names}) for d in days[-140:-1] for r in ("ES", "NQ")]
+    pilot.append_jsonl(tmp_path / "anchors.jsonl", [{"key": f"{k}:{r['date']}", "contract": k, "date": r["date"], "price": r["price"], "origin": "live", "received_at": r["received_at"]} for r in A[-260:] for k in ("ESH27", "NQH27")], "key")
+    F = [dict({"key": f"{r}:{d}", "experiment": pilot.EXPERIMENT, "recorded_at": d + "T13:21:00Z", "root": r, "date": d, "log_vix": 2.8 + g.normal() * .1, "log_rv5": -4 + g.normal() * .1, "log_rv20": -4 + g.normal() * .1, X.DRAWDOWN: -.02, "avg": 50 + g.normal(), **{p: 50 + g.normal() for p in snap["pillars"]}}, **{n: float(g.normal()) for n in names}) for d in days[-140:-1] for r in ("ES", "NQ")]
     pilot.append_jsonl(tmp_path / "features.jsonl", F, "key")
-    assert pilot.issue(tmp_path, tmp_path, snap) == 12
-    fc = read_jsonl(tmp_path / "ledgers/forecasts.jsonl"); assert all(f["prediction"] is not None for f in fc) and all(f["training_count"] >= 126 for f in fc)
+    assert pilot.issue(tmp_path, tmp_path, snap, "2026-12-24T14:21:00Z") == 12
+    fc = read_jsonl(tmp_path / "ledgers/forecasts.jsonl"); assert all(f["prediction"] is not None for f in fc) and all(f["eligible_training_rows"] >= f["training_rows_needed"] for f in fc)
 
 
 def test_fresh_runner_keeps_history_and_does_not_duplicate(tmp_path):

@@ -75,6 +75,21 @@ class Store:
                 append_jsonl(pub, [public_view(r, s) for r in out if (r["period"], r["vintage"]) not in have], "obs_id")
         return len(out)
 
+    def vintages(self, sid, cutoff):
+        """Every record received by the cutoff, all vintages, oldest first."""
+        c = parse_utc(cutoff)
+        return [r for r in self.rows(sid) if parse_utc(r["received_at"]) <= c and parse_utc(r["release_ts"]) <= c and r["period"] <= c.date().isoformat()]
+
+    def sync_public(self):
+        """Write the public view of any private record the public feed does not have yet."""
+        n = 0
+        for sid, s in self.reg.items():
+            if self.public_root and self.rows(sid):
+                pub = self.public_root / f"{sid}.jsonl"
+                have = {(r["period"], r["vintage"]) for r in read_jsonl(pub)}
+                n += append_jsonl(pub, [public_view(r, s) for r in self.rows(sid) if (r["period"], r["vintage"]) not in have], "obs_id")
+        return n
+
     def as_of(self, sid, cutoff):
         """Latest eligible vintage per period at the cutoff. Eligible means released AND received by then.
 
@@ -115,3 +130,8 @@ def public_view(r, s):
     if s["redistribution"] == "public":
         return dict(r, withheld=False)
     return dict(r, value=None, withheld=True, withheld_reason="restricted_redistribution")
+
+
+def known_at(r):
+    """When LM2 could first have used this record. Backfilled history uses its modelled release time and is always labelled as such."""
+    return parse_utc(r["release_ts"]) if r["origin"] in ("backfill", "reconstructed") and r["vintage"] == 1 else max(parse_utc(r["release_ts"]), parse_utc(r["received_at"]))

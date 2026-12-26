@@ -2,7 +2,7 @@
 
     python -m v2.lm2.study --private DIR --prices index_closes.json --cutoff 2026-12-26T09:57:45Z --out result.json"""
 import argparse, json, math
-from . import cal, experiment as X
+from . import cal, frozen_r1 as X
 from .pillars import Engine
 from .store import Store
 from .util import config, local_to_utc
@@ -14,9 +14,9 @@ def dataset(store, closes, cutoff):
     for i, d in enumerate(days):
         c = local_to_utc(d, "09:20", "America/New_York"); s = {k: v["score"] for k, v in e.scores_at(c).items()}
         r = {"idx": i, "date": d, **s, "avg": sum(s.values()) / 4 if all(v is not None for v in s.values()) else None}
-        j = vix.at(c); r["log_vix"] = math.log(vix.v[j]) if j >= 0 else None
+        x = vix.latest(c)[1]; r["log_vix"] = math.log(x) if x is not None else None
         for f in feats:
-            k = e.series[f].at(c); r["raw_" + f] = e.series[f].v[k] if k >= 0 else None
+            r["raw_" + f] = e.series[f].latest(c)[1]
         rv = lambda n: math.log(max(math.sqrt(sum(x * x for x in ret[i - n:i]) * 5 / n), 1e-5)) if i > n else None  # closes through t-1
         r["log_rv5"], r["log_rv20"] = rv(5), rv(20); r["drawdown"] = px[i - 1] / max(px[max(0, i - 252):i]) - 1 if i else None
         r["y"] = math.log(max(math.sqrt(sum(x * x for x in ret[i + 1:i + 6])), 1e-5)) if i + 5 < len(px) else None; r["matured"] = i + 5

@@ -1,5 +1,5 @@
 """Time, canonical JSON, hashing and file helpers."""
-import hashlib, json, os, tempfile
+import hashlib, json, os, tempfile, time
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -26,8 +26,16 @@ def local_to_utc(date_iso, hhmm, tz):
     return datetime.fromisoformat(f"{date_iso}T{hhmm}").replace(tzinfo=ZoneInfo(tz)).astimezone(UTC)
 
 
+CLOCK = None  # tests may replace this with an object that has now() and sleep()
+
+
 def now():
-    return datetime.now(UTC).replace(microsecond=0)
+    return CLOCK.now() if CLOCK else datetime.now(UTC).replace(microsecond=0)
+
+
+def sleep(seconds):
+    if seconds > 0:
+        CLOCK.sleep(seconds) if CLOCK else time.sleep(seconds)
 
 
 def canonical(o):
