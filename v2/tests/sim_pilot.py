@@ -19,7 +19,7 @@ def main(drop=(), outage=()):
         cut = pilot.local_to_utc(d, "09:20", "America/New_York"); c.t = cut; at = lambda s: (cut + pilot.timedelta(seconds=s))
         P = {k: {"condition": 50 + g.gauss(0, 10), "components": []} for k in ("liquidity", "credit", "inflation", "volatility")}
         P["liquidity"]["components"] = [{"feature": f, "raw_value": FULL["VIX"][cal.shift(d, -1)] if f == "vix_level" else g.gauss(0, 1)} for f in feats]
-        s = {"snapshot_id": f"SIM-{d}", "session": "pre_us_open", "mode": "live", "information_cutoff": util.iso(cut), "computed_at": util.iso(cut), "pillars": P, "composites": {"four_pillar_average": sum(p["condition"] for p in P.values()) / 4}}
+        s = {"snapshot_id": f"SIM-{d}", "session": "pre_us_open", "mode": "live", "information_cutoff": util.iso(cut), "computed_at": util.iso(cut), "config_hash": "sim", "pillar_config_version": "sim", "pillars": P, "composites": {"four_pillar_average": sum(p["condition"] for p in P.values()) / 4}}
         pilot.issue(feed, priv, s, at(5)); publish.receipt(feed, s, at(20), {}); publish.availability(feed, [s["snapshot_id"]], at(25), "simulated")
         for f in read_jsonl(feed / "ledgers/forecasts.jsonl")[-12:]:
             if f["prediction"] is not None:

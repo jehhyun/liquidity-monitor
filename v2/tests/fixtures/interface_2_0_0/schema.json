@@ -1,0 +1,1526 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://jehhyun.github.io/liquidity-monitor/v2/schema.json",
+ "title": "Liquidity Monitor v2 snapshot",
+ "description": "Experimental shadow feed. Minor schema versions only add optional fields. A changed meaning, unit or removed field raises the major version. Times are UTC. Scores are 0-100. Probabilities, if ever added, are 0-1.",
+ "type": "object",
+ "properties": {
+  "schema_version": {
+   "type": "string",
+   "pattern": "^2\\."
+  },
+  "snapshot_id": {
+   "type": "string",
+   "pattern": "^\\d{8}T\\d{6}Z-[a-z_]+-[0-9a-f]{10}$"
+  },
+  "mode": {
+   "enum": [
+    "live",
+    "reconstructed"
+   ]
+  },
+  "session": {
+   "enum": [
+    "asia_open",
+    "europe_open",
+    "pre_us_data",
+    "pre_us_open",
+    "post_us_close",
+    "event",
+    "manual"
+   ]
+  },
+  "information_cutoff": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+  },
+  "computed_at": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+  },
+  "run_id": {
+   "type": "string"
+  },
+  "calculation_version": {
+   "type": "string"
+  },
+  "pillar_config_version": {
+   "type": "string"
+  },
+  "config_hash": {
+   "type": "string"
+  },
+  "inputs_hash": {
+   "type": "string"
+  },
+  "usable_until": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+  },
+  "degraded_until": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+  },
+  "status": {
+   "const": "experimental_shadow"
+  },
+  "v1_remains_authoritative": {
+   "const": true
+  },
+  "pillars": {
+   "type": "object",
+   "properties": {
+    "liquidity": {
+     "$ref": "#/$defs/pillar"
+    },
+    "credit": {
+     "$ref": "#/$defs/pillar"
+    },
+    "inflation": {
+     "$ref": "#/$defs/pillar"
+    },
+    "volatility": {
+     "$ref": "#/$defs/pillar"
+    }
+   },
+   "required": [
+    "liquidity",
+    "credit",
+    "inflation",
+    "volatility"
+   ],
+   "additionalProperties": false
+  },
+  "composites": {
+   "type": "object",
+   "properties": {
+    "four_pillar_average": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 100
+    },
+    "null_reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "four_pillar_average",
+    "null_reason"
+   ],
+   "additionalProperties": false
+  },
+  "regime": {
+   "type": "object",
+   "properties": {
+    "state": {
+     "enum": [
+      "STRESS",
+      "RESTRICTIVE",
+      "SUPPORTIVE",
+      "MIXED",
+      null
+     ]
+    },
+    "since": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+    },
+    "sessions_in_state": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "raw_state": {
+     "enum": [
+      "STRESS",
+      "RESTRICTIVE",
+      "SUPPORTIVE",
+      "MIXED",
+      "UNCLASSIFIED"
+     ]
+    },
+    "candidate": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "candidate_sessions": {
+     "type": "integer"
+    },
+    "scores_at_entry": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "recent_changes": {
+     "type": "array"
+    },
+    "basis": {
+     "enum": [
+      "as_known",
+      "current_vintage"
+     ]
+    },
+    "status": {
+     "type": "string"
+    },
+    "truncated_history": {
+     "type": "boolean"
+    },
+    "watch_flags": {
+     "type": "object",
+     "properties": {
+      "sofr_iorb_above_10bp": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      },
+      "hy_oas_above_3_5": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      },
+      "move_above_80": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "sofr_iorb_above_10bp",
+      "hy_oas_above_3_5",
+      "move_above_80"
+     ],
+     "additionalProperties": false
+    },
+    "basis_note": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "state",
+    "since",
+    "sessions_in_state",
+    "raw_state",
+    "candidate",
+    "candidate_sessions",
+    "scores_at_entry",
+    "recent_changes",
+    "basis",
+    "status",
+    "truncated_history",
+    "watch_flags",
+    "basis_note"
+   ],
+   "additionalProperties": false
+  },
+  "separate_indicators": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "period": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+     },
+     "units": {
+      "type": "string"
+     },
+     "freshness": {
+      "enum": [
+       "current",
+       "delayed",
+       "stale",
+       "missing"
+      ],
+      "description": "Judged against each series' release schedule, not wall-clock age"
+     },
+     "null_reason": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "value",
+     "period",
+     "units",
+     "freshness",
+     "null_reason"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "net_liquidity": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "value_b": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "definition": {
+      "type": "string"
+     },
+     "period": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+     }
+    },
+    "required": [
+     "value_b",
+     "definition",
+     "period"
+    ],
+    "additionalProperties": true
+   }
+  },
+  "flows": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "enum": [
+      "current",
+      "stale",
+      "empty",
+      "missing"
+     ]
+    },
+    "events": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "event_id": {
+        "type": "string"
+       },
+       "route": {
+        "enum": [
+         "treasury_debt_settlement",
+         "context_only"
+        ]
+       },
+       "kind": {
+        "enum": [
+         "issuance_settlement",
+         "maturity",
+         "maturity_gross_outstanding"
+        ]
+       },
+       "settlement_date": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+       },
+       "announced_at": {
+        "anyOf": [
+         {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "amount_b": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "status": {
+        "enum": [
+         "announced",
+         "estimated",
+         "realized"
+        ]
+       },
+       "confidence_basis": {
+        "type": "string"
+       },
+       "source": {
+        "type": "string"
+       },
+       "description": {
+        "type": "string"
+       },
+       "signed_par_b": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "USD billions at par. Maturities to private holders positive, new issues negative. Null for context rows"
+       }
+      },
+      "required": [
+       "event_id",
+       "route",
+       "kind",
+       "settlement_date",
+       "announced_at",
+       "amount_b",
+       "signed_par_b",
+       "status",
+       "confidence_basis",
+       "source",
+       "description"
+      ],
+      "additionalProperties": true
+     }
+    },
+    "windows": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "horizon_sessions": {
+        "enum": [
+         1,
+         5,
+         20
+        ]
+       },
+       "first_date": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+       },
+       "last_date": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+       },
+       "tga_projection_used_b": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "contained_in_tga_projection": {
+        "type": "array"
+       },
+       "null_reason": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "complete": {
+        "type": "boolean",
+        "description": "true only when coverage.status is complete"
+       },
+       "unresolved": {
+        "type": "array"
+       },
+       "event_ids": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "offering_amounts_b": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "private_maturities_b": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "announced_net_settlement_b": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "Announced privately held maturities minus announced offering amounts, at par. Not cash proceeds and not a change in reserves"
+       },
+       "definition": {
+        "type": "string"
+       },
+       "excludes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "coverage": {
+        "type": "object",
+        "properties": {
+         "status": {
+          "enum": [
+           "complete",
+           "partial",
+           "unknown",
+           "unavailable"
+          ]
+         },
+         "reasons": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "evidence": {
+          "type": "object"
+         },
+         "evidence_as_of": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "announcements_reach": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "status",
+         "reasons",
+         "evidence",
+         "evidence_as_of",
+         "announcements_reach"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "horizon_sessions",
+       "first_date",
+       "last_date",
+       "tga_projection_used_b",
+       "contained_in_tga_projection",
+       "null_reason",
+       "complete",
+       "unresolved",
+       "event_ids",
+       "offering_amounts_b",
+       "private_maturities_b",
+       "announced_net_settlement_b",
+       "definition",
+       "excludes",
+       "coverage"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "treasury_plan": {
+     "type": "object"
+    },
+    "fed_operations": {
+     "type": "object"
+    },
+    "evidence": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "status": {
+        "enum": [
+         "current",
+         "stale",
+         "empty",
+         "missing"
+        ]
+       }
+      },
+      "required": [
+       "status",
+       "received_at",
+       "age_hours",
+       "rows"
+      ]
+     }
+    },
+    "current_session": {
+     "type": "object",
+     "properties": {
+      "date": {
+       "type": "string"
+      },
+      "is_session": {
+       "type": "boolean"
+      },
+      "phase": {
+       "enum": [
+        "before_open",
+        "during_session",
+        "after_close",
+        null
+       ]
+      },
+      "settlement_state": {
+       "enum": [
+        "not_verified",
+        null
+       ]
+      },
+      "offering_amounts_b": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "private_maturities_b": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "announced_net_settlement_b": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "event_ids": {
+       "type": "array"
+      },
+      "null_reason": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "date",
+      "is_session",
+      "phase",
+      "settlement_state",
+      "offering_amounts_b",
+      "private_maturities_b",
+      "announced_net_settlement_b",
+      "event_ids",
+      "null_reason",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "status",
+    "events",
+    "windows",
+    "treasury_plan",
+    "fed_operations",
+    "evidence",
+    "current_session"
+   ],
+   "additionalProperties": false
+  },
+  "events": {
+   "type": "object",
+   "properties": {
+    "scheduled": {
+     "type": "array"
+    },
+    "auctions": {
+     "type": "array"
+    }
+   },
+   "required": [
+    "scheduled",
+    "auctions"
+   ],
+   "additionalProperties": false
+  },
+  "futures": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "root": {
+      "enum": [
+       "ES",
+       "NQ",
+       "ZN",
+       "GC",
+       "CL"
+      ]
+     },
+     "contract": {
+      "type": "string"
+     },
+     "vendor_symbol": {
+      "type": "string"
+     },
+     "exchange": {
+      "type": "string"
+     },
+     "contract_month": {
+      "type": "string"
+     },
+     "expiry": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+     },
+     "roll_date": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+     },
+     "roll_rule": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string"
+     },
+     "session_calendar": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "delay_status": {
+      "type": "string"
+     },
+     "redistribution": {
+      "type": "string"
+     },
+     "price": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "price_type": {
+      "enum": [
+       "last_trade",
+       "settlement",
+       "close",
+       "intraday",
+       null
+      ]
+     },
+     "traded_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "received_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "quote_age_seconds": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "null_reason": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "withheld": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "root",
+     "contract",
+     "vendor_symbol",
+     "exchange",
+     "contract_month",
+     "expiry",
+     "roll_date",
+     "roll_rule",
+     "role",
+     "session_calendar",
+     "source",
+     "delay_status",
+     "redistribution",
+     "price",
+     "price_type",
+     "traded_at",
+     "received_at",
+     "quote_age_seconds",
+     "null_reason"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "observations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "series_id": {
+      "type": "string"
+     },
+     "obs_id": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "period": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+     },
+     "value": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "units": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "release_ts": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "release_ts_basis": {
+      "enum": [
+       "source_timestamp",
+       "modelled",
+       "received_before_modelled_time",
+       "revision_first_seen",
+       "unknown_used_receipt",
+       null
+      ]
+     },
+     "received_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "vintage": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "origin": {
+      "enum": [
+       "live",
+       "backfill",
+       "reconstructed",
+       null
+      ]
+     },
+     "transport": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "redistribution": {
+      "enum": [
+       "public",
+       "restricted"
+      ]
+     },
+     "freshness": {
+      "enum": [
+       "current",
+       "delayed",
+       "stale",
+       "missing"
+      ],
+      "description": "Judged against each series' release schedule, not wall-clock age"
+     },
+     "missed_releases": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "expected_period": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+     },
+     "withheld": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "series_id",
+     "obs_id",
+     "period",
+     "value",
+     "units",
+     "source",
+     "release_ts",
+     "release_ts_basis",
+     "received_at",
+     "vintage",
+     "origin",
+     "transport",
+     "redistribution",
+     "freshness",
+     "missed_releases",
+     "expected_period"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "commentary": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Optional prose. Never an input to any number"
+  },
+  "data_quality": {
+   "type": "object",
+   "properties": {
+    "level": {
+     "enum": [
+      "ok",
+      "degraded",
+      "unusable"
+     ]
+    },
+    "pillars_available": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 4
+    },
+    "pillars_null": {
+     "type": "array"
+    },
+    "delayed_series": {
+     "type": "array"
+    },
+    "stale_series": {
+     "type": "array"
+    },
+    "missing_series": {
+     "type": "array"
+    },
+    "sections": {
+     "type": "object",
+     "properties": {
+      "pillars": {
+       "enum": [
+        "ok",
+        "degraded",
+        "unusable"
+       ]
+      },
+      "flows": {
+       "enum": [
+        "ok",
+        "degraded",
+        "unusable"
+       ]
+      },
+      "futures": {
+       "enum": [
+        "ok",
+        "degraded",
+        "unusable"
+       ]
+      }
+     },
+     "required": [
+      "pillars",
+      "flows",
+      "futures"
+     ],
+     "additionalProperties": false
+    },
+    "reasons": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "level",
+    "pillars_available",
+    "pillars_null",
+    "delayed_series",
+    "stale_series",
+    "missing_series",
+    "sections",
+    "reasons"
+   ],
+   "additionalProperties": false
+  },
+  "numeric_hash": {
+   "type": "string"
+  },
+  "view": {
+   "enum": [
+    "public",
+    "private"
+   ]
+  },
+  "public_numeric_hash": {
+   "type": "string"
+  },
+  "run_mode": {
+   "enum": [
+    "collection_only",
+    "forecast"
+   ]
+  }
+ },
+ "required": [
+  "schema_version",
+  "snapshot_id",
+  "mode",
+  "session",
+  "information_cutoff",
+  "computed_at",
+  "run_id",
+  "calculation_version",
+  "pillar_config_version",
+  "config_hash",
+  "inputs_hash",
+  "usable_until",
+  "degraded_until",
+  "status",
+  "v1_remains_authoritative",
+  "pillars",
+  "composites",
+  "regime",
+  "separate_indicators",
+  "net_liquidity",
+  "flows",
+  "events",
+  "futures",
+  "observations",
+  "commentary",
+  "data_quality",
+  "numeric_hash",
+  "run_mode"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "pillar": {
+   "type": "object",
+   "properties": {
+    "definition": {
+     "type": "string"
+    },
+    "condition": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 100,
+     "description": "0-100. Higher = more favourable under the pillar definition. Not a return forecast"
+    },
+    "null_reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "momentum": {
+     "type": "object",
+     "properties": {
+      "d1": {
+       "type": "object",
+       "properties": {
+        "recalculated": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "value",
+          "reason"
+         ],
+         "additionalProperties": false
+        },
+        "issued": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "value",
+          "reason"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "required": [
+        "recalculated",
+        "issued"
+       ],
+       "additionalProperties": false
+      },
+      "d5": {
+       "type": "object",
+       "properties": {
+        "recalculated": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "value",
+          "reason"
+         ],
+         "additionalProperties": false
+        },
+        "issued": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "value",
+          "reason"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "required": [
+        "recalculated",
+        "issued"
+       ],
+       "additionalProperties": false
+      },
+      "d20": {
+       "type": "object",
+       "properties": {
+        "recalculated": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "value",
+          "reason"
+         ],
+         "additionalProperties": false
+        },
+        "issued": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "value",
+          "reason"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "required": [
+        "recalculated",
+        "issued"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "d1",
+      "d5",
+      "d20"
+     ],
+     "additionalProperties": false,
+     "description": "Change in score points over n NYSE sessions. recalculated: past scores recomputed from vintages known then. issued: against the snapshot actually issued in the same slot"
+    },
+    "momentum_basis": {
+     "type": "object",
+     "properties": {
+      "recalculated": {
+       "type": "string"
+      },
+      "issued": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "recalculated",
+      "issued"
+     ],
+     "additionalProperties": false
+    },
+    "percentile": {
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 100
+      },
+      "window_sessions": {
+       "type": "integer"
+      },
+      "count": {
+       "type": "integer"
+      },
+      "ties": {
+       "type": "string"
+      },
+      "min_sessions": {
+       "type": "integer"
+      },
+      "null_reason": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "basis": {
+       "enum": [
+        "as_known",
+        "current_vintage"
+       ]
+      }
+     },
+     "required": [
+      "value",
+      "window_sessions",
+      "count",
+      "ties",
+      "min_sessions",
+      "null_reason",
+      "basis"
+     ],
+     "additionalProperties": false
+    },
+    "data_quality": {
+     "type": "object",
+     "properties": {
+      "coverage": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "min_coverage": {
+       "type": "number"
+      },
+      "weights_redistributed": {
+       "type": "boolean"
+      },
+      "not_current": {
+       "type": "array"
+      },
+      "missing_required": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "unavailable": {
+       "type": "array"
+      }
+     },
+     "required": [
+      "coverage",
+      "min_coverage",
+      "weights_redistributed",
+      "not_current",
+      "missing_required",
+      "unavailable"
+     ],
+     "additionalProperties": false
+    },
+    "components": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "feature": {
+        "type": "string"
+       },
+       "group": {
+        "type": "string"
+       },
+       "series": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "transform": {
+        "type": "string"
+       },
+       "periods": {
+        "type": "integer"
+       },
+       "sign": {
+        "enum": [
+         -1,
+         1
+        ],
+        "description": "+1: a higher value raises the score"
+       },
+       "unit": {
+        "type": "string"
+       },
+       "required": {
+        "type": "boolean"
+       },
+       "weight_configured": {
+        "type": "number"
+       },
+       "weight_effective": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "period": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+       },
+       "raw_value": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "Withheld (null) in the public view for restricted series"
+       },
+       "trailing_mean": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "trailing_sd": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "history_count": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "z": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "minimum": -3,
+        "maximum": 3
+       },
+       "subscore": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "minimum": 0,
+        "maximum": 100
+       },
+       "contribution_points": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "Points added to 50. Contributions sum to condition - 50"
+       },
+       "null_reason": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "withheld": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "feature",
+       "group",
+       "series",
+       "transform",
+       "periods",
+       "sign",
+       "unit",
+       "required",
+       "weight_configured",
+       "weight_effective",
+       "period",
+       "raw_value",
+       "trailing_mean",
+       "trailing_sd",
+       "history_count",
+       "z",
+       "subscore",
+       "contribution_points",
+       "null_reason"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "definition",
+    "condition",
+    "null_reason",
+    "momentum",
+    "momentum_basis",
+    "percentile",
+    "data_quality",
+    "components"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

@@ -19,12 +19,26 @@ def fed_holidays(y):
     return {nth(1, 0, 3), nth(2, 0, 3), may - timedelta(may.weekday()), nth(9, 0, 1), nth(10, 0, 2), nth(11, 3, 4)} | {d + timedelta(1) if d.weekday() == 6 else d for d in fixed}
 
 
+def good_friday(y):
+    a, b, c = y % 19, y // 100, y % 100; h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30; k = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7; m = (a + 11 * h + 22 * k) // 451; n = h + k - 7 * m + 114
+    return date(y, n // 31, n % 31 + 1) - timedelta(2)
+
+
+GOOD_FRIDAY_OPEN = {2010, 2012, 2015, 2021, 2023, 2026}  # the jobs report fell on Good Friday and the bond market opened for a short day
+
+
+def bond_holidays(y):
+    """US bond-market full holidays (SIFMA convention): the Fed's, Good Friday in most years, and the Friday before a Saturday holiday except New Year."""
+    sat = {d - timedelta(1) for d in (date(y, 7, 4), date(y, 11, 11), date(y, 12, 25), *([date(y, 6, 19)] if y >= 2022 else [])) if d.weekday() == 5}
+    return fed_holidays(y) | sat | (set() if y in GOOD_FRIDAY_OPEN else {good_friday(y)})
+
+
 @lru_cache(None)
 def sessions(name="XNYS"):
-    """ISO dates of every session. Exchange codes come from exchange_calendars. FED is the Federal Reserve business-day calendar."""
-    if name == "FED":
-        end = date.fromisoformat(sessions("XNYS")[-1]); d, out = date(2003, 1, 2), []
-        hol = {h for y in range(2003, end.year + 1) for h in fed_holidays(y)}
+    """ISO dates of every session. FED = Federal Reserve business days, BOND = US bond-market days, anything else is an exchange_calendars code."""
+    if name in ("FED", "BOND"):
+        end = date.fromisoformat(sessions("XNYS")[-1]); d, out = date(2003, 1, 2), []; f = fed_holidays if name == "FED" else bond_holidays
+        hol = {h for y in range(2003, end.year + 1) for h in f(y)}
         while d <= end:
             if d.weekday() < 5 and d not in hol:
                 out.append(d.isoformat())

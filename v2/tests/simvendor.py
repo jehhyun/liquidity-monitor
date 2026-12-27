@@ -85,7 +85,7 @@ class Vendor:
             return json.dumps({"data": [{"record_date": me, "maturity_date": (t + timedelta(days=20)).date().isoformat(), "security_class1_desc": "Bills Maturity Value", "security_class2_desc": "X", "outstanding_amt": "70000"}]}), at
         if key.startswith("FUT_"):
             if key.split("_")[1].split(".")[0][:2] in ("ES", "NQ"):
-                ts, op = self.bars(key[4:]); p, x = op[-1], ts[-1]
+                ts, op = self.bars(key[4:]); p, x = op[-1], int((t - timedelta(minutes=10)).timestamp())
             else:
                 p, x = 100.0, int((t - timedelta(minutes=10)).timestamp())
             return json.dumps({"chart": {"result": [{"meta": {"regularMarketPrice": p, "regularMarketTime": x}}]}}), at
