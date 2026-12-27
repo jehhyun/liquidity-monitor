@@ -2,7 +2,7 @@
 
 Git supplies history, integrity and conflict detection. This module adds the rules:
 first use must be requested explicitly, every failure is typed, files only grow, and a push never overwrites."""
-import json, os, subprocess, urllib.error, urllib.request
+import json, os, subprocess, tempfile, urllib.error, urllib.request
 from pathlib import Path
 from .util import atomic_write, iso, load_json, now, sha
 
@@ -41,25 +41,42 @@ class VaultNotPrivate(VaultError):
     code = "vault_repository_is_not_private"
 
 
+NO_INHERITED_LOGIN = ["-c", "http.extraheader=", "-c", "http.https://github.com/.extraheader="]
+
+
 def _git(*a, cwd=None, err=VaultError, raw=False):
-    r = subprocess.run(["git", *(["-C", str(cwd)] if cwd else []), *a], capture_output=True, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    """Never runs in the caller's folder. On GitHub that folder is a checkout holding the workflow's own login, which Git would
+    send instead of the vault token. Paths passed in must therefore be absolute."""
+    r = subprocess.run(["git", *NO_INHERITED_LOGIN, "-C", str(cwd or tempfile.gettempdir()), *a], capture_output=True, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
     if r.returncode:
         import re
         raise err(re.sub(r"//[^/@\s]+@", "//***@", r.stderr.decode("utf-8", "replace")).strip()[-300:])
     return r.stdout if raw else r.stdout.decode("utf-8").strip()
 
 
-def assert_private(repo):
-    """An anonymous request must NOT be able to see the repository. Any doubt is a refusal."""
+def _anonymous_status(url):
     try:
-        urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/{repo}", headers={"User-Agent": "lm2"}), timeout=30)
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "lm2"}), timeout=30):
+            return 200
     except urllib.error.HTTPError as e:
-        if e.code == 404:
-            return
-        raise VaultNotPrivate(f"could not verify privacy: HTTP {e.code}") from e
+        return e.code
+
+
+def assert_private(repo):
+    """An anonymous request must NOT be able to see the repository. Any doubt is a refusal.
+
+    GitHub's API allows few anonymous requests per address, and its servers share addresses. If the API does not answer the
+    question, ask the Git endpoint, which has no such limit: 200 means public, 401 or 404 means not visible."""
+    try:
+        code = _anonymous_status(f"https://api.github.com/repos/{repo}")
+        if code not in (200, 404):
+            code = {200: 200, 401: 404, 404: 404}.get(_anonymous_status(f"https://github.com/{repo}.git/info/refs?service=git-upload-pack"), code)
     except OSError as e:
         raise VaultNotPrivate(f"could not verify privacy: {e}") from e
-    raise VaultNotPrivate(f"{repo} is visible to the public")
+    if code == 200:
+        raise VaultNotPrivate(f"{repo} is visible to the public")
+    if code != 404:
+        raise VaultNotPrivate(f"could not verify privacy: HTTP {code}")
 
 
 def _files(d):
@@ -96,15 +113,20 @@ def verify(d):
     return {"version": man["version"], "lineage": m["lineage"], "files": len(cur)}
 
 
+def _absolute(remote):
+    return str(Path(remote).resolve()) if "://" not in str(remote) and Path(remote).exists() else str(remote)
+
+
 def _exists(remote, branch):
     return bool(_git("ls-remote", remote, f"refs/heads/{branch}", err=VaultUnreachable))
 
 
 def initialize(remote, dest, branch="main", seed=None):
     """Create the store. Refuses if the branch already exists, so it can never replace a good archive."""
+    remote = _absolute(remote)
     if _exists(remote, branch):
         raise VaultAlreadyInitialized(f"{branch} already exists; use restore")
-    dest = Path(dest); dest.mkdir(parents=True, exist_ok=True)
+    dest = Path(dest).resolve(); dest.mkdir(parents=True, exist_ok=True)
     if any(dest.iterdir()):
         raise VaultError("destination folder is not empty")
     _git("init", "-q", "-b", branch, str(dest)); _git("remote", "add", "origin", remote, cwd=dest)
@@ -117,9 +139,10 @@ def initialize(remote, dest, branch="main", seed=None):
 
 
 def restore(remote, dest, branch="main"):
+    remote = _absolute(remote)
     if not _exists(remote, branch):
         raise VaultUninitialized(f"no {branch} branch in the private repository")
-    dest = Path(dest)
+    dest = Path(dest).resolve()
     if dest.exists() and any(dest.iterdir()):
         raise VaultError("destination folder is not empty")
     _git("clone", "-q", "--branch", branch, "--single-branch", remote, str(dest), err=VaultUnreachable)

@@ -1,5 +1,13 @@
 # LM2 change log
 
+## Storage login fix (27 December 2026). No version change; no number changes
+
+The first live run in forecast mode stopped with `vault_unreachable_or_bad_credentials`. It ran Git from inside GitHub's checkout, which holds the workflow's own login, and Git sent that instead of the vault token. The owner's token was correct.
+
+- Private-store commands now run outside any checkout and ignore inherited logins.
+- The privacy check no longer depends only on GitHub's anonymous API, which is rate limited. If neither check can answer, the run still stops.
+- New tests use a real Git server with logins. Earlier rehearsals used local folders, which have none.
+
 ## 2.0.0-pilot.3, schema 2.0.0, interface 2.1.0, pillar calculation 1.1.0 (27 December 2026)
 
 Futures Project integration. No forecast had been issued, so no published forecast changes. The 26 December test snapshot on `lm2-test` stays as published.
