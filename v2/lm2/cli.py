@@ -1,7 +1,7 @@
 """Local tools for LM2. Scheduled runs use job.py. Run from the repository root:  python -m v2.lm2.cli <command> --help"""
 import argparse, json, os, sys
 from pathlib import Path
-from . import export, job, pilot, publish, snapshot, sources, vault
+from . import check, export, job, pilot, provider_audit, providers, publish, snapshot, sources, vault
 from .store import Store
 from .util import config, iso, load_json, now, parse_utc
 
@@ -90,6 +90,16 @@ def cmd_report(a):
     print(pilot.report(a.feed, a.private if Path(a.private).exists() else None))
 
 
+def cmd_check(a):
+    """Check a published feed from the outside: PASS or FAIL per item. Exit code 1 if anything fails."""
+    r = check.check(a.feed, a.forecasts, a.snapshot_id); print(check.text(r)); sys.exit(0 if all(x[1] for x in r) else 1)
+
+
+def cmd_provider_audit(a):
+    """Measure the futures vendor: coverage, opening bars, delay and retention. Prints no prices."""
+    print(json.dumps(provider_audit.audit(providers.active(), transport(a), now().date().isoformat()), indent=1))
+
+
 def cmd_vault(a):
     """Create, restore, check or save the private store."""
     try:
@@ -113,6 +123,7 @@ def main(argv=None):
     add("replay", cmd_replay, ("snapshot_id", {})); add("validate", cmd_validate)
     add("history", cmd_history, ("--basis", {"default": "as_known", "choices": ["as_known", "current_vintage"]}), ("--sessions", {"type": int, "default": 60}), ("--cutoff", {}))
     add("grade", cmd_grade); add("export", cmd_export, ("--out", {"default": "-"}), ("--log", {"help": "your first-seen log"}), ("--as-of", {})); add("report", cmd_report)
+    add("check-feed", cmd_check, ("--forecasts", {"action": "store_true", "help": "the run was in forecast mode"}), ("--snapshot-id", {})); add("provider-audit", cmd_provider_audit, B)
     add("vault", cmd_vault, ("action", {"choices": ["init", "restore", "verify", "save"]}), ("--remote", {}), ("--seed", {}))
     a = p.parse_args(argv)
     if not enabled():

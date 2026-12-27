@@ -1,0 +1,1122 @@
+{
+ "format": "lm2-model-spec",
+ "spec_format_version": "1.0.0",
+ "interface_version": "2.1.0",
+ "code_version": "2.0.0-pilot.3",
+ "experiment": "P1_v2",
+ "experiment_spec_version": "2.1.0",
+ "pillar_calculation_version": "1.1.0",
+ "conventions": {
+  "times": "UTC unless a zone is named. New York means America/New_York with daylight saving",
+  "session": "NYSE trading day",
+  "log": "natural logarithm",
+  "sample_sd": "divide by n-1",
+  "arithmetic": "IEEE double. Published values are rounded as stated under rounding; intermediate values are not rounded unless stated",
+  "cutoff_date": "the UTC calendar date of the cutoff",
+  "null": "A missing value stays missing. Nothing is interpolated, carried forward or replaced by a default"
+ },
+ "calendars": {
+  "meaning": {
+   "XNYS": "NYSE sessions",
+   "BOND": "US bond-market days: no Federal Reserve holidays, no Good Friday unless the jobs report falls on it, no Friday before a Saturday 4 July, 19 June, 11 November or 25 December",
+   "FED": "Federal Reserve business days: Sunday holidays move to Monday, Saturday holidays are not observed",
+   "CMES": "CME equity futures trading days, used for roll dates",
+   "null": "every published date counts"
+  },
+  "closed_weekdays": {
+   "from": "2023-12-01",
+   "to_exclusive": "2027-12-20",
+   "XNYS": [
+    "2023-12-25",
+    "2024-01-01",
+    "2024-01-15",
+    "2024-02-19",
+    "2024-03-29",
+    "2024-05-27",
+    "2024-06-19",
+    "2024-07-04",
+    "2024-09-02",
+    "2024-11-28",
+    "2024-12-25",
+    "2025-01-01",
+    "2025-01-09",
+    "2025-01-20",
+    "2025-02-17",
+    "2025-04-18",
+    "2025-05-26",
+    "2025-06-19",
+    "2025-07-04",
+    "2025-09-01",
+    "2025-11-27",
+    "2025-12-25",
+    "2026-01-01",
+    "2026-01-19",
+    "2026-02-16",
+    "2026-04-03",
+    "2026-05-25",
+    "2026-06-19",
+    "2026-07-03",
+    "2026-09-07",
+    "2026-11-26",
+    "2026-12-25",
+    "2027-01-01",
+    "2027-01-18",
+    "2027-02-15",
+    "2027-03-26",
+    "2027-05-31",
+    "2027-06-18",
+    "2027-07-05",
+    "2027-09-06",
+    "2027-11-25"
+   ],
+   "BOND": [
+    "2023-12-25",
+    "2024-01-01",
+    "2024-01-15",
+    "2024-02-19",
+    "2024-03-29",
+    "2024-05-27",
+    "2024-06-19",
+    "2024-07-04",
+    "2024-09-02",
+    "2024-10-14",
+    "2024-11-11",
+    "2024-11-28",
+    "2024-12-25",
+    "2025-01-01",
+    "2025-01-20",
+    "2025-02-17",
+    "2025-04-18",
+    "2025-05-26",
+    "2025-06-19",
+    "2025-07-04",
+    "2025-09-01",
+    "2025-10-13",
+    "2025-11-11",
+    "2025-11-27",
+    "2025-12-25",
+    "2026-01-01",
+    "2026-01-19",
+    "2026-02-16",
+    "2026-05-25",
+    "2026-06-19",
+    "2026-07-03",
+    "2026-09-07",
+    "2026-10-12",
+    "2026-11-11",
+    "2026-11-26",
+    "2026-12-25",
+    "2027-01-01",
+    "2027-01-18",
+    "2027-02-15",
+    "2027-03-26",
+    "2027-05-31",
+    "2027-06-18",
+    "2027-07-05",
+    "2027-09-06",
+    "2027-10-11",
+    "2027-11-11",
+    "2027-11-25"
+   ],
+   "FED": [
+    "2023-12-25",
+    "2024-01-01",
+    "2024-01-15",
+    "2024-02-19",
+    "2024-05-27",
+    "2024-06-19",
+    "2024-07-04",
+    "2024-09-02",
+    "2024-10-14",
+    "2024-11-11",
+    "2024-11-28",
+    "2024-12-25",
+    "2025-01-01",
+    "2025-01-20",
+    "2025-02-17",
+    "2025-05-26",
+    "2025-06-19",
+    "2025-07-04",
+    "2025-09-01",
+    "2025-10-13",
+    "2025-11-11",
+    "2025-11-27",
+    "2025-12-25",
+    "2026-01-01",
+    "2026-01-19",
+    "2026-02-16",
+    "2026-05-25",
+    "2026-06-19",
+    "2026-09-07",
+    "2026-10-12",
+    "2026-11-11",
+    "2026-11-26",
+    "2026-12-25",
+    "2027-01-01",
+    "2027-01-18",
+    "2027-02-15",
+    "2027-05-31",
+    "2027-07-05",
+    "2027-09-06",
+    "2027-10-11",
+    "2027-11-11",
+    "2027-11-25"
+   ],
+   "CMES": [
+    "2023-12-25",
+    "2024-01-01",
+    "2024-03-29",
+    "2024-12-25",
+    "2025-01-01",
+    "2025-01-09",
+    "2025-04-18",
+    "2025-12-25",
+    "2026-01-01",
+    "2026-04-03",
+    "2026-12-25",
+    "2027-01-01",
+    "2027-03-26"
+   ]
+  },
+  "weekends": "closed in every named calendar"
+ },
+ "series": [
+  {
+   "id": "WALCL",
+   "name": "Fed total assets, Wednesday level",
+   "source": "fred",
+   "source_id": "WALCL",
+   "fallback": null,
+   "units": "USD millions",
+   "frequency": "weekly",
+   "sample_calendar": null,
+   "input_group": "macro",
+   "redistribution": "public",
+   "publication_lag": {
+    "rule": "day_lag",
+    "lag": 1,
+    "time": "16:30",
+    "tz": "America/New_York",
+    "overrides": {
+     "2026-12-23": "2026-12-28T16:30:00"
+    },
+    "calendar": "FED"
+   }
+  },
+  {
+   "id": "WTREGEN",
+   "name": "Treasury General Account, H.4.1",
+   "source": "fred",
+   "source_id": "WTREGEN",
+   "fallback": null,
+   "units": "USD millions",
+   "frequency": "weekly",
+   "sample_calendar": null,
+   "input_group": "macro",
+   "redistribution": "public",
+   "publication_lag": {
+    "rule": "day_lag",
+    "lag": 1,
+    "time": "16:30",
+    "tz": "America/New_York",
+    "overrides": {
+     "2026-12-23": "2026-12-28T16:30:00"
+    },
+    "calendar": "FED"
+   }
+  },
+  {
+   "id": "WRESBAL",
+   "name": "Reserve balances, H.4.1",
+   "source": "fred",
+   "source_id": "WRESBAL",
+   "fallback": null,
+   "units": "USD millions",
+   "frequency": "weekly",
+   "sample_calendar": null,
+   "input_group": "macro",
+   "redistribution": "public",
+   "publication_lag": {
+    "rule": "day_lag",
+    "lag": 1,
+    "time": "16:30",
+    "tz": "America/New_York",
+    "overrides": {
+     "2026-12-23": "2026-12-28T16:30:00"
+    },
+    "calendar": "FED"
+   }
+  },
+  {
+   "id": "RRPONTSYD",
+   "name": "Overnight reverse repo",
+   "source": "fred",
+   "source_id": "RRPONTSYD",
+   "fallback": null,
+   "units": "USD billions",
+   "frequency": "daily",
+   "sample_calendar": "FED",
+   "input_group": "macro",
+   "redistribution": "public",
+   "publication_lag": {
+    "rule": "session_lag",
+    "lag": 0,
+    "time": "18:00",
+    "tz": "America/New_York",
+    "calendar": "FED"
+   }
+  },
+  {
+   "id": "SOFR",
+   "name": "Secured Overnight Financing Rate",
+   "source": "fred",
+   "source_id": "SOFR",
+   "fallback": null,
+   "units": "percent",
+   "frequency": "daily",
+   "sample_calendar": "BOND",
+   "input_group": "macro",
+   "redistribution": "public",
+   "publication_lag": {
+    "rule": "session_lag",
+    "lag": 1,
+    "time": "08:00",
+    "tz": "America/New_York",
+    "calendar": "BOND"
+   }
+  },
+  {
+   "id": "IORB",
+   "name": "Interest on reserve balances",
+   "source": "fred",
+   "source_id": "IORB",
+   "fallback": null,
+   "units": "percent",
+   "frequency": "daily",
+   "sample_calendar": null,
+   "input_group": "macro",
+   "redistribution": "public",
+   "publication_lag": {
+    "rule": "session_lag",
+    "lag": 0,
+    "time": "00:00",
+    "tz": "America/New_York",
+    "calendar": "FED"
+   }
+  },
+  {
+   "id": "T5YIE",
+   "name": "5-year breakeven inflation",
+   "source": "fred",
+   "source_id": "T5YIE",
+   "fallback": null,
+   "units": "percent",
+   "frequency": "daily",
+   "sample_calendar": "BOND",
+   "input_group": "macro",
+   "redistribution": "public",
+   "publication_lag": {
+    "rule": "session_lag",
+    "lag": 0,
+    "time": "18:00",
+    "tz": "America/New_York",
+    "calendar": "BOND"
+   }
+  },
+  {
+   "id": "T10YIE",
+   "name": "10-year breakeven inflation",
+   "source": "fred",
+   "source_id": "T10YIE",
+   "fallback": null,
+   "units": "percent",
+   "frequency": "daily",
+   "sample_calendar": "BOND",
+   "input_group": "macro",
+   "redistribution": "public",
+   "publication_lag": {
+    "rule": "session_lag",
+    "lag": 0,
+    "time": "18:00",
+    "tz": "America/New_York",
+    "calendar": "BOND"
+   }
+  },
+  {
+   "id": "DFII5",
+   "name": "5-year TIPS real yield",
+   "source": "fred",
+   "source_id": "DFII5",
+   "fallback": null,
+   "units": "percent",
+   "frequency": "daily",
+   "sample_calendar": "BOND",
+   "input_group": "macro",
+   "redistribution": "public",
+   "publication_lag": {
+    "rule": "session_lag",
+    "lag": 1,
+    "time": "16:30",
+    "tz": "America/New_York",
+    "calendar": "BOND"
+   }
+  },
+  {
+   "id": "DGS5",
+   "name": "5-year Treasury nominal yield",
+   "source": "fred",
+   "source_id": "DGS5",
+   "fallback": null,
+   "units": "percent",
+   "frequency": "daily",
+   "sample_calendar": "BOND",
+   "input_group": "macro",
+   "redistribution": "public",
+   "publication_lag": {
+    "rule": "session_lag",
+    "lag": 1,
+    "time": "16:30",
+    "tz": "America/New_York",
+    "calendar": "BOND"
+   }
+  },
+  {
+   "id": "DCOILWTICO",
+   "name": "WTI spot, Cushing (EIA)",
+   "source": "fred",
+   "source_id": "DCOILWTICO",
+   "fallback": null,
+   "units": "USD per barrel",
+   "frequency": "daily",
+   "sample_calendar": "XNYS",
+   "input_group": "macro",
+   "redistribution": "public",
+   "publication_lag": {
+    "rule": "session_lag",
+    "lag": 2,
+    "time": "18:00",
+    "tz": "America/New_York",
+    "calendar": "XNYS"
+   }
+  },
+  {
+   "id": "NFCICREDIT",
+   "name": "Chicago Fed NFCI credit subindex",
+   "source": "fred",
+   "source_id": "NFCICREDIT",
+   "fallback": null,
+   "units": "index",
+   "frequency": "weekly",
+   "sample_calendar": null,
+   "input_group": "macro",
+   "redistribution": "public",
+   "publication_lag": {
+    "rule": "day_lag",
+    "lag": 5,
+    "time": "08:30",
+    "tz": "America/New_York",
+    "calendar": "FED"
+   }
+  },
+  {
+   "id": "HY_OAS",
+   "name": "ICE BofA US High Yield OAS",
+   "source": "fred",
+   "source_id": "BAMLH0A0HYM2",
+   "fallback": null,
+   "units": "percent",
+   "frequency": "daily",
+   "sample_calendar": "BOND",
+   "input_group": "credit_spreads",
+   "redistribution": "restricted",
+   "publication_lag": {
+    "rule": "session_lag",
+    "lag": 1,
+    "time": "10:00",
+    "tz": "America/New_York",
+    "calendar": "BOND"
+   }
+  },
+  {
+   "id": "IG_OAS",
+   "name": "ICE BofA US Corporate OAS",
+   "source": "fred",
+   "source_id": "BAMLC0A0CM",
+   "fallback": null,
+   "units": "percent",
+   "frequency": "daily",
+   "sample_calendar": "BOND",
+   "input_group": "credit_spreads",
+   "redistribution": "restricted",
+   "publication_lag": {
+    "rule": "session_lag",
+    "lag": 1,
+    "time": "10:00",
+    "tz": "America/New_York",
+    "calendar": "BOND"
+   }
+  },
+  {
+   "id": "VIX",
+   "name": "Cboe VIX close",
+   "source": "yahoo",
+   "source_id": "^VIX",
+   "fallback": {
+    "source": "fred",
+    "source_id": "VIXCLS"
+   },
+   "units": "index points",
+   "frequency": "daily",
+   "sample_calendar": "XNYS",
+   "input_group": "vix",
+   "redistribution": "restricted",
+   "publication_lag": {
+    "rule": "session_lag",
+    "lag": 0,
+    "time": "17:00",
+    "tz": "America/New_York",
+    "calendar": "XNYS"
+   }
+  },
+  {
+   "id": "MOVE",
+   "name": "ICE BofA MOVE close",
+   "source": "yahoo",
+   "source_id": "^MOVE",
+   "fallback": null,
+   "units": "index points",
+   "frequency": "daily",
+   "sample_calendar": "BOND",
+   "input_group": "move",
+   "redistribution": "restricted",
+   "publication_lag": {
+    "rule": "session_lag",
+    "lag": 0,
+    "time": "19:00",
+    "tz": "America/New_York",
+    "calendar": "BOND"
+   }
+  },
+  {
+   "id": "TGA_DAILY",
+   "name": "Treasury General Account closing balance, Daily Treasury Statement",
+   "source": "fiscaldata_dts",
+   "source_id": "operating_cash_balance: TGA Closing Balance",
+   "fallback": null,
+   "units": "USD millions",
+   "frequency": "daily",
+   "sample_calendar": "FED",
+   "input_group": "macro",
+   "redistribution": "public",
+   "publication_lag": {
+    "rule": "session_lag",
+    "lag": 1,
+    "time": "16:00",
+    "tz": "America/New_York",
+    "calendar": "FED"
+   }
+  },
+  {
+   "id": "SRF_USAGE",
+   "name": "Standing Repo Facility accepted amount, all operations that day",
+   "source": "nyfed_rp",
+   "source_id": "rp/all/all/results: totalAmtAccepted",
+   "fallback": null,
+   "units": "USD",
+   "frequency": "daily",
+   "sample_calendar": "FED",
+   "input_group": "macro",
+   "redistribution": "public",
+   "publication_lag": {
+    "rule": "session_lag",
+    "lag": 0,
+    "time": "14:00",
+    "tz": "America/New_York",
+    "calendar": "FED"
+   }
+  }
+ ],
+ "publication_lag_rules": {
+  "session_lag": "Released `lag` days of `calendar` after the period date, at `time` in `tz`. lag 0 is the period date itself",
+  "day_lag": "Period date plus `lag` calendar days, moved forward to the next day of `calendar` if needed, at `time` in `tz`",
+  "overrides": "Explicit release time for a named period, in the same tz",
+  "note": "These are modelled times. A value collected live becomes usable at the later of its release time and the time LM2 received it. History collected in the first run uses the modelled time and is marked backfill"
+ },
+ "sampling": {
+  "rule": "series_calendar",
+  "steps": [
+   "Keep only observations known at the cutoff: release time and receipt time both at or before it, and period date not after the cutoff date",
+   "Per period keep the newest vintage known at the cutoff",
+   "For a daily series drop every period whose date is not in sample_calendar. The dropped rows are kept in storage and in the public observation files",
+   "For a feature with several series use only dates present in all of them, except net liquidity (see transforms)",
+   "One remaining date is one step. Lookback periods and window lengths count steps, not calendar days"
+  ],
+  "reason": "FRED repeats the previous value of the ICE spread indices on holidays and adds genuine month-end values on weekends; the vendor shows VIX values on some NYSE holidays. Counting them shortens every change and adds copies to every window"
+ },
+ "transforms": {
+  "level": "x[t]",
+  "change": "x[t] - x[t-n]",
+  "pct_change": "100 * (x[t] / x[t-n] - 1); undefined if x[t-n] <= 0",
+  "spread_bp": "100 * (a[t] - b[t]) with the two series in listed order",
+  "spread_bp_change": "s[t] - s[t-n], s = spread_bp",
+  "net_liquidity_change": "L[t] - L[t-n]; L = (WALCL - WTREGEN) / 1000 - RRP, in USD billions, on dates where WALCL and WTREGEN both exist. RRP is the latest RRPONTSYD value on or before that date and at most 7 calendar days old; without one the date is dropped",
+  "n": "the feature's periods field, counted in steps"
+ },
+ "features": [
+  {
+   "id": "net_liquidity_chg_4w",
+   "series": [
+    "WALCL",
+    "WTREGEN",
+    "RRPONTSYD"
+   ],
+   "transform": "net_liquidity_change",
+   "periods": 4,
+   "unit": "USD billions",
+   "sign": 1,
+   "weight": 0.3,
+   "required": true,
+   "group": "balance_sheet",
+   "pillar": "liquidity",
+   "frequency": "weekly",
+   "model_column": "raw_net_liquidity_chg_4w"
+  },
+  {
+   "id": "reserves_chg_4w",
+   "series": [
+    "WRESBAL"
+   ],
+   "transform": "change",
+   "periods": 4,
+   "unit": "USD millions",
+   "sign": 1,
+   "weight": 0.2,
+   "required": true,
+   "group": "balance_sheet",
+   "pillar": "liquidity",
+   "frequency": "weekly",
+   "model_column": "raw_reserves_chg_4w"
+  },
+  {
+   "id": "sofr_iorb_bp",
+   "series": [
+    "SOFR",
+    "IORB"
+   ],
+   "transform": "spread_bp",
+   "periods": 0,
+   "unit": "basis points",
+   "sign": -1,
+   "weight": 0.3,
+   "required": true,
+   "group": "funding",
+   "pillar": "liquidity",
+   "frequency": "daily",
+   "model_column": "raw_sofr_iorb_bp"
+  },
+  {
+   "id": "sofr_iorb_chg_5",
+   "series": [
+    "SOFR",
+    "IORB"
+   ],
+   "transform": "spread_bp_change",
+   "periods": 5,
+   "unit": "basis points",
+   "sign": -1,
+   "weight": 0.2,
+   "required": true,
+   "group": "funding",
+   "pillar": "liquidity",
+   "frequency": "daily",
+   "model_column": "raw_sofr_iorb_chg_5"
+  },
+  {
+   "id": "hy_oas_level",
+   "series": [
+    "HY_OAS"
+   ],
+   "transform": "level",
+   "periods": 0,
+   "unit": "percent",
+   "sign": -1,
+   "weight": 0.3,
+   "required": true,
+   "group": "corporate_spreads",
+   "pillar": "credit",
+   "frequency": "daily",
+   "model_column": "raw_hy_oas_level"
+  },
+  {
+   "id": "hy_oas_chg_20",
+   "series": [
+    "HY_OAS"
+   ],
+   "transform": "change",
+   "periods": 20,
+   "unit": "percentage points",
+   "sign": -1,
+   "weight": 0.3,
+   "required": true,
+   "group": "corporate_spreads",
+   "pillar": "credit",
+   "frequency": "daily",
+   "model_column": "raw_hy_oas_chg_20"
+  },
+  {
+   "id": "ig_oas_chg_20",
+   "series": [
+    "IG_OAS"
+   ],
+   "transform": "change",
+   "periods": 20,
+   "unit": "percentage points",
+   "sign": -1,
+   "weight": 0.15,
+   "required": false,
+   "group": "corporate_spreads",
+   "pillar": "credit",
+   "frequency": "daily",
+   "model_column": "raw_ig_oas_chg_20"
+  },
+  {
+   "id": "nfci_credit_level",
+   "series": [
+    "NFCICREDIT"
+   ],
+   "transform": "level",
+   "periods": 0,
+   "unit": "index",
+   "sign": -1,
+   "weight": 0.25,
+   "required": false,
+   "group": "broad_credit",
+   "pillar": "credit",
+   "frequency": "weekly",
+   "model_column": "raw_nfci_credit_level"
+  },
+  {
+   "id": "t5yie_level",
+   "series": [
+    "T5YIE"
+   ],
+   "transform": "level",
+   "periods": 0,
+   "unit": "percent",
+   "sign": -1,
+   "weight": 0.25,
+   "required": true,
+   "group": "breakevens",
+   "pillar": "inflation",
+   "frequency": "daily",
+   "model_column": "raw_t5yie_level"
+  },
+  {
+   "id": "t5yie_chg_20",
+   "series": [
+    "T5YIE"
+   ],
+   "transform": "change",
+   "periods": 20,
+   "unit": "percentage points",
+   "sign": -1,
+   "weight": 0.3,
+   "required": true,
+   "group": "breakevens",
+   "pillar": "inflation",
+   "frequency": "daily",
+   "model_column": "raw_t5yie_chg_20"
+  },
+  {
+   "id": "t10yie_chg_20",
+   "series": [
+    "T10YIE"
+   ],
+   "transform": "change",
+   "periods": 20,
+   "unit": "percentage points",
+   "sign": -1,
+   "weight": 0.15,
+   "required": false,
+   "group": "breakevens",
+   "pillar": "inflation",
+   "frequency": "daily",
+   "model_column": "raw_t10yie_chg_20"
+  },
+  {
+   "id": "wti_chg_20",
+   "series": [
+    "DCOILWTICO"
+   ],
+   "transform": "pct_change",
+   "periods": 20,
+   "unit": "percent",
+   "sign": -1,
+   "weight": 0.3,
+   "required": false,
+   "group": "energy",
+   "pillar": "inflation",
+   "frequency": "daily",
+   "model_column": "raw_wti_chg_20"
+  },
+  {
+   "id": "vix_level",
+   "series": [
+    "VIX"
+   ],
+   "transform": "level",
+   "periods": 0,
+   "unit": "index points",
+   "sign": -1,
+   "weight": 0.35,
+   "required": true,
+   "group": "equity_vol",
+   "pillar": "volatility",
+   "frequency": "daily",
+   "model_column": "raw_vix_level"
+  },
+  {
+   "id": "vix_chg_5",
+   "series": [
+    "VIX"
+   ],
+   "transform": "change",
+   "periods": 5,
+   "unit": "index points",
+   "sign": -1,
+   "weight": 0.2,
+   "required": true,
+   "group": "equity_vol",
+   "pillar": "volatility",
+   "frequency": "daily",
+   "model_column": "raw_vix_chg_5"
+  },
+  {
+   "id": "move_level",
+   "series": [
+    "MOVE"
+   ],
+   "transform": "level",
+   "periods": 0,
+   "unit": "index points",
+   "sign": -1,
+   "weight": 0.3,
+   "required": false,
+   "group": "rates_vol",
+   "pillar": "volatility",
+   "frequency": "daily",
+   "model_column": "raw_move_level"
+  },
+  {
+   "id": "move_chg_5",
+   "series": [
+    "MOVE"
+   ],
+   "transform": "change",
+   "periods": 5,
+   "unit": "index points",
+   "sign": -1,
+   "weight": 0.15,
+   "required": false,
+   "group": "rates_vol",
+   "pillar": "volatility",
+   "frequency": "daily",
+   "model_column": "raw_move_chg_5"
+  }
+ ],
+ "pillar_scoring": {
+  "window": {
+   "daily": 504,
+   "weekly": 104
+  },
+  "minimum_history": {
+   "daily": 252,
+   "weekly": 52
+  },
+  "steps": [
+   "v = newest feature value; h = up to `window` feature values immediately before v (v excluded). Fewer than minimum_history: the feature is unavailable",
+   "z = (v - mean(h)) / sample_sd(h), then clipped to [-3, 3]. sample_sd below 1e-12: unavailable. The next step uses this z before any rounding",
+   "subscore = 100 * Phi(sign * z), Phi = standard normal CDF",
+   "A feature is also unavailable if any of its series is stale or missing at the cutoff (see freshness)",
+   "coverage = sum of weights of available features / sum of all weights",
+   "The pillar is null if a required feature is unavailable or coverage < minimum_coverage",
+   "contribution_points = (weight / available weight) * (subscore - 50), unrounded",
+   "score = 50 + sum of contribution_points, rounded to 4 decimals"
+  ],
+  "minimum_coverage": {
+   "liquidity": 0.7,
+   "credit": 0.7,
+   "inflation": 0.7,
+   "volatility": 0.5
+  },
+  "outliers": "Only the z clip at 3. Raw values are never trimmed or winsorized",
+  "four_pillar_average": "Arithmetic mean of the four scores after each is rounded to 4 decimals; the mean is rounded to 4 decimals. Null if any pillar is null"
+ },
+ "freshness": {
+  "rule": "Count the scheduled releases missed since the latest period, one step at a time, using publication_lag. A step is 7 days for a weekly series; otherwise one day of sample_calendar, or of the publication calendar if sample_calendar is null. Status is delayed when missed >= delayed_after_missed and stale when missed >= stale_after_missed",
+  "limits": {
+   "WALCL": {
+    "delayed_after_missed": 1,
+    "stale_after_missed": 2
+   },
+   "WTREGEN": {
+    "delayed_after_missed": 1,
+    "stale_after_missed": 2
+   },
+   "WRESBAL": {
+    "delayed_after_missed": 1,
+    "stale_after_missed": 2
+   },
+   "RRPONTSYD": {
+    "delayed_after_missed": 1,
+    "stale_after_missed": 3
+   },
+   "SOFR": {
+    "delayed_after_missed": 1,
+    "stale_after_missed": 3
+   },
+   "IORB": {
+    "delayed_after_missed": 1,
+    "stale_after_missed": 3
+   },
+   "T5YIE": {
+    "delayed_after_missed": 1,
+    "stale_after_missed": 3
+   },
+   "T10YIE": {
+    "delayed_after_missed": 1,
+    "stale_after_missed": 3
+   },
+   "DFII5": {
+    "delayed_after_missed": 1,
+    "stale_after_missed": 3
+   },
+   "DGS5": {
+    "delayed_after_missed": 1,
+    "stale_after_missed": 3
+   },
+   "DCOILWTICO": {
+    "delayed_after_missed": 2,
+    "stale_after_missed": 6
+   },
+   "NFCICREDIT": {
+    "delayed_after_missed": 1,
+    "stale_after_missed": 2
+   },
+   "HY_OAS": {
+    "delayed_after_missed": 1,
+    "stale_after_missed": 3
+   },
+   "IG_OAS": {
+    "delayed_after_missed": 1,
+    "stale_after_missed": 3
+   },
+   "VIX": {
+    "delayed_after_missed": 1,
+    "stale_after_missed": 3
+   },
+   "MOVE": {
+    "delayed_after_missed": 1,
+    "stale_after_missed": 3
+   },
+   "TGA_DAILY": {
+    "delayed_after_missed": 1,
+    "stale_after_missed": 3
+   },
+   "SRF_USAGE": {
+    "delayed_after_missed": 1,
+    "stale_after_missed": 3
+   }
+  },
+  "stale_or_missing": "makes every feature that needs the series unavailable"
+ },
+ "futures": {
+  "roots": {
+   "ES": {
+    "exchange": "CME",
+    "months": [
+     3,
+     6,
+     9,
+     12
+    ],
+    "roll": "monday_before_third_friday"
+   },
+   "NQ": {
+    "exchange": "CME",
+    "months": [
+     3,
+     6,
+     9,
+     12
+    ],
+    "roll": "monday_before_third_friday"
+   }
+  },
+  "roll_rule": "monday_before_third_friday: a contract stops being active on the Monday before the third Friday of its delivery month (next CMES day if closed). The active contract on day d is the nearest listed month with d < roll date",
+  "contract_code": "root + month letter + two-digit year, for example ESH27",
+  "month_letters": {
+   "3": "H",
+   "6": "M",
+   "9": "U",
+   "12": "Z"
+  },
+  "roll_dates": {
+   "2026-03": "2026-03-16",
+   "2026-06": "2026-06-15",
+   "2026-09": "2026-09-14",
+   "2026-12": "2026-12-14",
+   "2027-03": "2027-03-15",
+   "2027-06": "2027-06-14",
+   "2027-09": "2027-09-13",
+   "2027-12": "2027-12-13"
+  },
+  "anchor": {
+   "intended_time": "09:30 New York",
+   "lm2_rule": "Open of the first 5-minute bar whose start is in [09:30, 09:40], both ends included. The bar's start time is stored as the observed time and offset_seconds is that time minus 09:30",
+   "provider": "yahoo",
+   "none": "No such bar: no anchor. Never filled"
+  },
+  "missing_price_fallback": "For a return, use the active contract at the start of the segment if it has both end prices, otherwise the next listed contract if it has both. Never mix contracts inside one return"
+ },
+ "target": {
+  "name": "log_realized_vol_5_sessions",
+  "definition": "y = log(max(RV, 1e-5)); RV = sqrt(sum of squared log returns r1..r5); r_i = log(P[d_i] / P[d_(i-1)]) between the anchors of consecutive NYSE sessions, d_0 = the forecast session",
+  "annualized": false,
+  "missing": "Any return without a usable contract makes the outcome null. The window is never extended",
+  "matures": "at the anchor of the fifth session after the forecast session"
+ },
+ "model_columns": {
+  "log_vix": "log of the newest VIX close known at the cutoff (raw_vix_level), not rounded",
+  "log_rv5": "log(max(sqrt(S * 5 / 5), 1e-5)), S = sum of squared linked returns over the 5 sessions ending at the session before the forecast session (6 anchors)",
+  "log_rv20": "log(max(sqrt(S * 5 / 20), 1e-5)), S over the 20 sessions ending at the session before the forecast session (21 anchors)",
+  "drawdown_40s_v1": "exp(level_last - max(level)) - 1, level = cumulative linked log return over 40 sessions starting at 0 (41 anchors, the starting 0 included in the maximum)",
+  "linked_returns": "Walk forward from the first anchor of the window. For each step use the active contract at the step's start if it has both prices; otherwise the contract that is active 45 NYSE sessions after the step's start, if it has both (this stand-in differs from the target's next-listed-contract rule and only matters near a roll). If neither reaches the next session, extend the step to the following session in the same way. Each skipped session counts as missing; a step over several sessions is one squared return, and the 5/n factor is not adjusted. Null if the first anchor is absent in both contracts, if the walk cannot reach the end, or if missing > floor(n / 10)",
+  "rounding": "log_rv5, log_rv20 and drawdown_40s_v1 are rounded to 8 decimals before use",
+  "avg": "four_pillar_average",
+  "liquidity, credit, inflation, volatility": "pillar scores, rounded to 4 decimals (avg is the mean of these, rounded to 4)",
+  "raw_<feature id>": "newest untransformed-by-scaling feature value (the transform applied, no z), rounded to 6 decimals"
+ },
+ "models": {
+  "M0_mean": {
+   "definition": "expanding mean of past log targets",
+   "columns": []
+  },
+  "M1_vix": {
+   "definition": "log VIX",
+   "columns": [
+    "log_vix"
+   ]
+  },
+  "M2_baseline": {
+   "definition": "log VIX, log trailing 5- and 20-session realized volatility, drawdown_40s_v1",
+   "columns": [
+    "log_vix",
+    "log_rv5",
+    "log_rv20",
+    "drawdown_40s_v1"
+   ]
+  },
+  "M3_average": {
+   "definition": "M2 + four_pillar_average",
+   "columns": [
+    "log_vix",
+    "log_rv5",
+    "log_rv20",
+    "drawdown_40s_v1",
+    "avg"
+   ]
+  },
+  "M4_pillars": {
+   "definition": "M2 + four pillars",
+   "columns": [
+    "log_vix",
+    "log_rv5",
+    "log_rv20",
+    "drawdown_40s_v1",
+    "liquidity",
+    "credit",
+    "inflation",
+    "volatility"
+   ]
+  },
+  "M5_raw": {
+   "definition": "M2 + raw pillar features",
+   "columns": [
+    "log_vix",
+    "log_rv5",
+    "log_rv20",
+    "drawdown_40s_v1",
+    "raw_hy_oas_chg_20",
+    "raw_hy_oas_level",
+    "raw_ig_oas_chg_20",
+    "raw_move_chg_5",
+    "raw_move_level",
+    "raw_net_liquidity_chg_4w",
+    "raw_nfci_credit_level",
+    "raw_reserves_chg_4w",
+    "raw_sofr_iorb_bp",
+    "raw_sofr_iorb_chg_5",
+    "raw_t10yie_chg_20",
+    "raw_t5yie_chg_20",
+    "raw_t5yie_level",
+    "raw_vix_chg_5",
+    "raw_vix_level",
+    "raw_wti_chg_20"
+   ]
+  }
+ },
+ "estimation": {
+  "method": "Ridge regression on standardized columns with an unpenalized intercept",
+  "formula": "m, s = column means and sample SDs of the training rows (s < 1e-12 is replaced by 1); Z = (X - m) / s; w = solve(Z'Z + alpha * I, Z'(y - mean(y))); prediction = mean(y) + ((x - m) / s) . w",
+  "alpha": 10.0,
+  "M0_mean": "prediction = mean(y) of the training rows",
+  "tuning": "none for any model",
+  "outliers": "none removed",
+  "training_window": "Expanding: every eligible row since the first forecast session",
+  "eligible_row": "Every column of that model is present, y is present, the row was recorded before its own 09:30 New York anchor, and its outcome matured at least one session before the refit session",
+  "minimum_training_rows": {
+   "M0_mean": 20,
+   "others": 126
+  },
+  "refit_every_sessions": 21,
+  "refit_clock": "Per model. Walk through all rows in date order. If the model has never been fitted, or at least refit_every_sessions sessions have passed since its last fit, count the eligible rows; if there are enough, refit and restart that model's clock; if not, count again at the next row. A refit may fall on a row that cannot itself be predicted. Between refits the last fit is used",
+  "note": "The walk is repeated each day from rows and outcomes received by that day's cutoff",
+  "coefficients": "ledgers/model_fits.jsonl holds every fit used: standardized coefficients, intercept, training dates and row count. Training means and SDs of licensed inputs are withheld there"
+ },
+ "timing": {
+  "slot": "pre_us_open",
+  "information_cutoff": "09:20 America/New_York",
+  "deadline": "Receipt available before 09:30 America/New_York",
+  "training_labels": "Live outcomes only, last anchor received before the forecast cutoff, feature row recorded before its own 09:30 anchor. Reconstructed anchors may feed trailing features, never labels or grades"
+ },
+ "evaluation": {
+  "loss": "mean squared error on log realized volatility",
+  "primary": [
+   "M3_average",
+   "M2_baseline"
+  ],
+  "secondary": [
+   "M3_average",
+   "M5_raw"
+  ],
+  "matching": "Only dates on which both compared models have a prediction and an outcome",
+  "uncertainty": "paired moving-block bootstrap, block 10, 5000 draws, seed 20261226. Absolute loss difference and relative loss change are bootstrapped separately",
+  "bootstrap_parameters": {
+   "block": 10,
+   "draws": 5000,
+   "seed": 20261226,
+   "minimum_dates": 20
+  },
+  "bootstrap": "numpy default_rng(seed), restarted from the same seed for each comparison so both statistics use the same draws; k = ceil(n / 10); starts = integers(0, n - 9, size (5000, k)); each draw is the concatenated blocks cut to n. 2.5 and 97.5 percentiles with linear interpolation. In `primary` and `secondary` the first model is a and the second is b",
+  "relative_loss_change_pct": "100 * (mean loss a / mean loss b - 1)",
+  "absolute_loss_difference": "mean loss a - mean loss b"
+ },
+ "rounding": {
+  "pillar score": 4,
+  "z": 6,
+  "raw feature value": 6,
+  "prediction": 8
+ },
+ "reproducing_with_other_prices": "Replace the anchors with your own 09:30 prices and follow the same steps. Expect small differences because the prices, VIX source and missing sessions differ. Results from another price source are a separate experiment and must not be mixed with P1_v2 records"
+}

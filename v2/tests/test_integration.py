@@ -1,5 +1,5 @@
 """Work order of 27 December 2026: calendars, providers, point-in-time publication and backward compatibility."""
-import importlib.util, json, math, shutil, subprocess
+import importlib.util, json, math, shutil, subprocess, sys
 from datetime import date
 from pathlib import Path
 import jsonschema, pytest
@@ -247,3 +247,38 @@ def test_model_fits_publish_no_licensed_moments(tmp_path):
     (tmp_path / "ledgers/model_fits.jsonl").write_text(json.dumps({**pub[0], "x": [{"price": 1}]}) + "\n")
     with pytest.raises(job.Unsafe):
         job.scan_public(tmp_path)
+
+
+# ---- a green run is not evidence ------------------------------------------
+def test_feed_check_separates_a_green_run_from_good_data(world):
+    from v2.lm2 import check
+    assert world.go(PRE, initialize=True)[0] == 0; r = check.check(world.public(), True); assert all(x[1] for x in r), check.text(r)
+    assert world.go(NEXT, vendor=lambda c: Broken(c, "down", ("ES", "NQ", "ZN", "GC", "CL"), ("MOVE",)))[0] == 0  # the job still succeeds
+    bad = {x[0] for x in check.check(world.public(), True) if not x[1]}; assert {"input group futures_prices is available", "every source answered in this run", "09:30 prices collected after publication"} <= bad and "all four pillars have a score" not in bad
+
+
+def test_provider_audit_reports_no_prices(world):
+    from v2.lm2 import provider_audit
+    from .simvendor import Clock
+    c = Clock("2027-01-04T20:45:00Z"); util.CLOCK, old = c, util.CLOCK
+    try:
+        r = provider_audit.audit(providers.Yahoo(), Vendor(c, drop=(("ESH27", "2026-12-30"),)), "2027-01-04")
+    finally:
+        util.CLOCK = old
+    assert r["contracts"]["ESH27"]["opening_bar_offset_seconds"].get("none") == 1 and r["contracts"]["ESZ26"]["error"] and not job._private_key(r)
+
+
+def test_step_summary_shows_failures(world, tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "s.md")); assert world.go(PRE, initialize=True, vendor=lambda c: Broken(c))[0] == 0
+    t = (tmp_path / "s.md").read_text(); assert "| futures_prices | missing |" in t and "| futures_price_collection | failed |" in t and "::warning::futures_prices is missing" in capsys.readouterr().out
+
+
+# ---- reproducibility ------------------------------------------------------
+def test_specification_matches_the_code():
+    r = subprocess.run([sys.executable, "-m", "v2.spec.build", "--check"], cwd=job.ROOT.parent, capture_output=True, text=True); assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_independent_implementation_gives_the_same_numbers(tmp_path):
+    S = job.ROOT / "spec"; text = (S / "independent_check.py").read_text(); assert "lm2" not in "".join(x for x in text.splitlines() if x.startswith(("import", "from")))
+    r = subprocess.run([sys.executable, str(S / "independent_check.py"), str(S / "model_spec.json"), str(S / "test_vectors.json"), str(tmp_path / "r.json")], capture_output=True, text=True); assert r.returncode == 0, r.stderr
+    c = subprocess.run([sys.executable, str(S / "compare.py"), str(tmp_path / "r.json")], capture_output=True, text=True); assert c.returncode == 0, c.stdout
