@@ -257,6 +257,13 @@ def test_feed_check_separates_a_green_run_from_good_data(world):
     bad = {x[0] for x in check.check(world.public(), True) if not x[1]}; assert {"input group futures_prices is available", "every source answered in this run", "09:30 prices collected after publication"} <= bad and "all four pillars have a score" not in bad
 
 
+def test_expired_contract_is_not_a_fault_but_a_missing_opening_price_is(tmp_path, monkeypatch):
+    from .simvendor import Clock
+    c = Clock("2026-12-23T20:45:00Z"); monkeypatch.setattr(util, "CLOCK", c)
+    r = job.collect_anchors(tmp_path / "a", Vendor(c)); assert r["ESZ26.CME"]["status"] == "expired" and r["ESH27.CME"]["status"] == "ok"
+    r = job.collect_anchors(tmp_path / "b", Vendor(c, drop=(("ESH27", "2026-12-23"),))); assert r["ESH27.CME"]["status"] == "latest_opening_missing" and r["NQH27.CME"]["status"] == "ok"
+
+
 def test_provider_audit_reports_no_prices(world):
     from v2.lm2 import provider_audit
     from .simvendor import Clock

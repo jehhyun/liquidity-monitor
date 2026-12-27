@@ -208,6 +208,7 @@ def collect_anchors(private, transport, deadline=None):
     """Provider bars -> 09:30 anchors for ES and NQ. Anchors count as live only from the first recorded forecast session."""
     P = Path(private); d = now().date().isoformat(); start = min((r["date"] for r in read_jsonl(P / "features.jsonl")), default=None); rep = {}
     prov, why = providers.attempt(providers.active)
+    due = cal.on_or_before(d); due = due if now() >= pilot.futures.anchor_time(due) + timedelta(minutes=30) else cal.shift(due, -1)  # newest session whose opening price the vendor should have by now
     for root in pilot.ROOTS:
         have = {(r["contract"], r["date"]) for r in read_jsonl(P / "anchors.jsonl")}
         for k in pilot.wanted_contracts(root, cal.on_or_before(d), have):
@@ -216,9 +217,9 @@ def collect_anchors(private, transport, deadline=None):
                 rep[sym] = {"status": "unavailable", "error": why or "skipped_deadline"}; continue
             r, e = providers.attempt(prov.bars, transport, k)
             if e:
-                rep[sym] = {"status": "unavailable", "error": e}; continue
+                rep[sym] = {"status": "expired" if k["expiry"] and d > k["expiry"] else "unavailable", "error": e}; continue  # the vendor drops expired contracts; that is not a fault
             n = pilot.add_anchors(P, k["contract"], *r, start, prov.id); last = max((a for a in read_jsonl(P / "anchors.jsonl") if a["contract"] == k["contract"]), key=lambda a: a["date"], default={})
-            rep[sym] = {"status": "ok", "new": n, "latest_session": last.get("date"), "observed_at": last.get("at"), "offset_seconds": last.get("offset_seconds")}
+            rep[sym] = {"status": "ok" if k["contract"] != cal.active_contract(root, config("futures.json")["roots"][root], due)["contract"] or (last.get("date") or "") >= due else "latest_opening_missing", "new": n, "latest_session": last.get("date"), "observed_at": last.get("at"), "offset_seconds": last.get("offset_seconds")}
     return rep
 
 
@@ -306,7 +307,7 @@ def run(feed, work, mode, branch="v2-data", vault_remote=None, vault_repo=None, 
                     failed[name] = type(e).__name__
                 if name == "anchors":
                     save("anchors")
-            ok = not failed and all(v["status"] == "ok" for v in after.get("anchors", {}).values())
+            ok = not failed and all(v["status"] in ("ok", "expired") for v in after.get("anchors", {}).values())
             publish.health(feed, f"{rid}-after", "after_publication", None, "after_publication_ok" if ok else "after_publication_degraded", {**after, "failed": failed}, made[0]["snapshot_id"] if made else None)
         after["missed"] = mark_missed(feed); push(feed, branch, "feed: anchors, grades and health", wait); say(status="done", **after, failed=failed); return 0
     except vault.VaultError as e:

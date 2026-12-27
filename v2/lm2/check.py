@@ -33,11 +33,11 @@ def check(feed, expect_forecasts=False, snapshot_id=None):
     add("Treasury ledger is current", s["data_quality"]["sections"]["flows"] == "ok", s["data_quality"]["sections"]["flows"]); q = row("input_quality")
     if q:
         for g, v in q["groups"].items():
-            add(f"input group {g} is available", v["status"] == "available", v["status"])
+            add(f"input group {g} is available", v["status"] in ("available", "delayed"), v["status"] + (": " + ", ".join(k for k, x in v.get("series", {}).items() if x["status"] == "delayed") + " one release behind, still used" if v["status"] == "delayed" else ""))
         bad = [k for g in q["groups"].values() for k, v in g.get("series", {}).items() if v["collected_this_run"] is False]; add("every source answered in this run", not bad and not any(v["error"] for v in q["groups"]["futures_prices"]["roots"].values()), ", ".join(bad))
     else:
         add("input quality recorded", False, "published before interface 2.1.0")
-    if expect_forecasts:
+    if expect_forecasts and s["session"] == "pre_us_open":  # manual runs never issue forecasts
         f = [r for r in L["forecasts"] if r["snapshot_id"] == sid]; add("12 forecast rows recorded", len(f) == 12, len(f)); add("every null forecast has a reason", all(r["prediction"] is not None or r["null_reason"] for r in f))
         add("nulls are only due to short history", all(r["prediction"] is not None or r["null_reason"].startswith("insufficient_training_history") for r in f), sorted({r["null_reason"] for r in f if r["null_reason"]})[:3])
         add("trailing price inputs were available", all(not r.get("unavailable_inputs") for r in f if r["model"] == "M2_baseline"), {r["instrument"]: r.get("unavailable_inputs") for r in f if r["model"] == "M2_baseline"})
