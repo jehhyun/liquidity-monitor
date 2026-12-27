@@ -1,6 +1,32 @@
-# LM2 calculation methodology (calculation version 2.0.0-pilot.2)
+# LM2 calculation methodology (code 2.0.0-pilot.3, pillar calculation 1.1.0)
 
 All rules are in `v2/config/`. They are **provisional** and frozen for the pilot. A change needs a new version.
+
+The exact, machine-readable version of everything here is [`v2/spec/model_spec.json`](../spec/model_spec.json).
+
+## Which dates count
+
+A daily series counts only the dates in its own calendar. Other rows are kept and published, but they are not a step in any window or change.
+
+| Calendar | Series |
+|---|---|
+| NYSE sessions | VIX, WTI |
+| US bond-market days | SOFR, breakevens, real and nominal yields, HY and IG spreads, MOVE |
+| Federal Reserve business days | Reverse repo, daily Treasury cash, repo facility |
+| Every published date | Interest on reserves (seven days a week), all weekly series |
+
+**Why:** FRED repeats the previous day's spread on bond holidays and adds genuine month-end values on weekends. Yahoo shows VIX values on some NYSE holidays. Counting them shortened every 20-day change and added copies to every window. SOFR and Treasury yields do have real values on days the NYSE is closed, so one NYSE rule for everything would have deleted good data.
+
+**Effect on real data, 26 December 2026**
+
+| Pillar | Before | After | Average change over 252 sessions | Largest |
+|---|---|---|---|---|
+| Liquidity | 47.61 | 47.61 | 0 | 0 |
+| Credit | 36.32 | 34.23 | 1.42 | 11.31 |
+| Inflation | 49.95 | 49.95 | 0 | 0 |
+| Volatility | 73.80 | 73.68 | 0.49 | 12.24 |
+
+The confirmed regime is MIXED under both. The unconfirmed daily state differs on two past sessions: 15 April and 27 November 2026. "Before" uses the full FRED history, including weekend rows. Weights, transforms and windows are unchanged. R1 still uses 1.0.0, kept in `v2/frozen/`.
 
 ## Pillar scores
 
@@ -72,6 +98,8 @@ Checked in this order: STRESS (volatility < 25 and credit < 35), RESTRICTIVE (av
 - **Each return uses one contract at both ends:** the active one, or the next one if the active one lacks a price. If neither works, the outcome is unscorable. The window is never extended.
 - **Trailing volatility and `drawdown_40s_v1`** link returns across rolls in the same way. At most one session in ten may be missing.
 - **Each model trains on its own complete rows.** A row counts only if it was recorded before its own 09:30 anchor. An outcome counts only if its last anchor had been received by the forecast cutoff.
+- **Provider lock:** P1_v2 is registered with Yahoo prices. Under any other provider its forecasts are null.
+- **Second chance:** if the previous session's opening price is missing, the pre-open run asks once more before its cutoff.
 - **Models M1 to M5 need 126 matured outcomes.** From a cold start without gaps, the first fitted forecast is session 132.
 
 ## Release times

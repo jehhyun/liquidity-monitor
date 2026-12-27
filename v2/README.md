@@ -10,9 +10,11 @@ LM2 is a deterministic, point-in-time data feed that runs beside the v1 dashboar
 |---|---|
 | `v2/lm2/` | Code |
 | `v2/config/` | Series registry, formulas, thresholds, schedules, events, experiment spec |
-| `v2/tests/` | Acceptance tests |
-| `v2/deploy/` | Manual workflow and separate schedule, **neither installed** |
-| `v2/docs/` | Deployment, report, methodology, data dictionary, interface, change log |
+| `v2/spec/` | Machine-readable model specification, test vectors, independent implementation |
+| `v2/frozen/` | Original pillar rules, used only to reproduce R1 |
+| `v2/tests/` | Tests |
+| `v2/deploy/` | Manual workflow (installed) and separate schedule (**not installed**) |
+| `v2/docs/` | Deployment, architecture, report, methodology, data dictionary, interface, Yahoo limitations, change log |
 | `docs/v2/` | Research page and JSON Schema (GitHub Pages) |
 | `v2-data` branch, `feed/` | Published data |
 | `lm2-private` repository | Full values, forecasts' inputs and futures anchors. Must stay private |
@@ -36,6 +38,9 @@ Run from the repository root after `pip install -r v2/requirements.txt`. Set `LM
 | Build a snapshot now, no forecasts | `python -m v2.lm2.cli snapshot --collect` |
 | Validate and check for licensed values | `python -m v2.lm2.cli validate` |
 | Rebuild one snapshot and compare every number | `python -m v2.lm2.cli replay SNAPSHOT_ID` |
+| Check a published feed, PASS or FAIL per item | `python -m v2.lm2.cli check-feed --forecasts` |
+| Measure the futures vendor | `python -m v2.lm2.cli provider-audit` |
+| Check the specification still matches the code | `python -m v2.spec.build --check` |
 | Pilot report | `python -m v2.lm2.cli report` |
 | Export the flat feature table | `python -m v2.lm2.cli export --out features.csv` |
 | Compare vintage bases, diagnostic only | `python -m v2.lm2.cli history --basis current_vintage` |
@@ -46,6 +51,7 @@ Run from the repository root after `pip install -r v2/requirements.txt`. Set `LM
 ## When something fails
 
 - **A source is down:** its series becomes `delayed`, then `stale`. A stale required input makes that pillar null.
+- **Yahoo futures are down:** macro is published as normal. Futures and any affected forecasts are null with a reason.
 - **Treasury evidence is missing or old:** coverage falls to `unknown` or `unavailable`. It never rises.
 - **The private store fails:** no snapshot or forecast is published. The error code is.
 - **A run starts late:** the slot is recorded as missed. It is never backdated.

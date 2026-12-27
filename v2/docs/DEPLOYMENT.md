@@ -1,66 +1,57 @@
 # LM2 deployment
 
-Nothing runs until step 5. Run the commands in PowerShell. Steps 1 to 4 need no Python on your computer.
+Run commands in PowerShell. Nothing runs on a schedule until step 4.
 
-## 1. Push the code and two empty data branches
+| Already done | Checked |
+|---|---|
+| Git installed, code and branches pushed, manual workflow installed | 26 December |
+| `lm2-private` created, private, history uploaded | 26 December |
+| Test A with pilot.2 | 26 December, passed |
 
-```powershell
-cd "$HOME\OneDrive\Documents\Liquidity Monitor\v2_local"
-git clone https://github.com/jehhyun/liquidity-monitor.git repo
-cd repo
-git fetch ..\lm2.bundle lm2:lm2 v2-data:v2-data lm2-test:lm2-test
-git merge lm2 -m "Add LM2 beside v1"
-mkdir .github\workflows
-copy v2\deploy\lm2.yml .github\workflows\
-git add .github
-git commit -m "Add LM2 workflow, manual only"
-git push origin main v2-data lm2-test
-```
-
-This workflow has no schedule. Check that the v1 dashboard still loads.
-
-## 2. Create the private repository
-
-Forecast mode refuses to run without this.
-
-1. On GitHub, create a **private** repository named `lm2-private`. Leave it completely empty, with no README.
-2. Load the prepared history. It contains licensed data, so it must never go into a public repository.
+## 1. Install the pilot.3 update
 
 ```powershell
-cd "$HOME\OneDrive\Documents\Liquidity Monitor\v2_local"
-git clone lm2-private.bundle lm2-private
-cd lm2-private
-git remote set-url origin https://github.com/jehhyun/lm2-private.git
+cd "$HOME\OneDrive\Documents\Liquidity Monitor\v2_local\repo"
+git pull
+git fetch ..\lm2-pilot3.bundle lm2-pilot3:lm2-pilot3
+git merge lm2-pilot3 -m "LM2 pilot.3"
 git push origin main
 ```
 
-## 3. Give the workflow access
+The workflow file does not change. v1 is not touched.
 
-1. Create a fine-grained token limited to `lm2-private`, with **Contents: Read and write** and nothing else.
-2. In `liquidity-monitor`, go to Settings, then Secrets and variables, then Actions.
-3. Add a **secret** `LM2_VAULT_TOKEN` with the token.
-4. Add a **variable** `LM2_VAULT_REPO` with the value `jehhyun/lm2-private`.
-5. Do not add `LM2_MODE` yet. Without it, scheduled runs do nothing.
+## 2. Check the token
 
-Every run first checks, without logging in, that the private repository cannot be seen by the public. If it can, or the check fails, the run stops.
+In `liquidity-monitor`, under Settings, Secrets and variables, Actions, there must be:
 
-## 4. Test on the separate test branch
+- a **secret** `LM2_VAULT_TOKEN`: a fine-grained token for `lm2-private` only, with **Contents: Read and write**
+- a **variable** `LM2_VAULT_REPO` with the value `jehhyun/lm2-private`
 
-In Actions, open **LM2 run** and choose Run workflow. Keep `feed_branch` as `lm2-test` each time. Test runs use their own private branch, so they cannot affect production history.
+Do not add `LM2_MODE` yet.
 
-| Test | Session | Mode | Initialize | What must be true |
+## 3. Test on the separate test branch
+
+In Actions, open **LM2 run** and choose Run workflow. Keep `feed_branch` as `lm2-test`. Wait for each run to finish.
+
+| Test | Session | Mode | Initialize | Expected |
 |---|---|---|---|---|
-| A. Sources | manual | collection_only | no | Green. `source_problems` in `feed/ledgers/run_health.jsonl` is empty or short |
-| B. First private save | manual | forecast | **yes** | Green. The log says `vault_ready` and `initialized: true` |
-| C. Second clean machine | manual | forecast | no | Green. `initialized: false`, and the version is higher than after B |
-| D. Refusal | manual | forecast | **yes** | **Red**, with `vault_already_initialized`. Nothing new is published except the error record |
-| E. Real timing | next_slot | forecast | no | Start at 14:40 Berlin time on a weekday. `receipt_available_at` is before 15:30 Berlin time |
+| A. Sources, again with pilot.3 | manual | collection_only | no | Green. The run page shows a table with every input `available` or `delayed` |
+| B. First private save | manual | forecast | **yes** | Green. The log says `initialized: true` |
+| C. Second clean machine | manual | forecast | no | Green. `initialized: false` and a higher version than B |
+| D. Refusal | manual | forecast | **yes** | **Red**, with `vault_already_initialized` |
+| E. Real timing | next_slot | forecast | no | Start at 14:40 Berlin time on a US trading day. Finishes just after 15:20 |
 
-For about two weeks in March and one week around 1 November, start test E one hour earlier, because US and European clocks change on different dates.
+**Green is not proof.** After each test, check the published data:
 
-Do not go on if Yahoo is listed under `source_problems` in test A. Without it there are no futures anchors, and the pilot cannot be graded.
+```powershell
+python -m v2.lm2.cli --feed PATH_TO_LM2_TEST_CHECKOUT\feed check-feed --forecasts
+```
 
-## 5. Authorize the schedule
+This needs Python and the packages in `v2/requirements.txt`. Claude can run it instead.
+
+Between 14 March and 28 March 2027, and in the week around 1 November, start test E one hour earlier. US and European clocks change on different dates.
+
+## 4. Authorize the schedule
 
 Only after A to E pass:
 

@@ -1,4 +1,4 @@
-# LM2 data dictionary (schema 2.0.0)
+# LM2 data dictionary (schema 2.0.0, interface 2.1.0)
 
 The authority is [`docs/v2/schema.json`](../../docs/v2/schema.json). Times are UTC. Scores are 0–100. Money is in USD billions where the name ends in `_b`.
 
@@ -42,7 +42,7 @@ The authority is [`docs/v2/schema.json`](../../docs/v2/schema.json). Times are U
 - **Freshness:** `current`, `delayed`, `stale`, `missing`.
 - **Origin:** `live`, `backfill` (history collected at first run), `reconstructed`.
 - **Release basis:** `source_timestamp`, `modelled`, `received_before_modelled_time`, `revision_first_seen`, `unknown_used_receipt`.
-- **Null reasons include:** `missing_required:<feature>`, `coverage_below_minimum`, `insufficient_history`, `not_collected`, `received_after_cutoff`, `no_licensed_consensus_source`, `no_when_issued_yield_source`, `insufficient_training_history:<have>_of_<need>`, `input_unavailable:<columns>`.
+- **Null reasons include:** `missing_required:<feature>`, `coverage_below_minimum`, `insufficient_history`, `not_collected`, `received_after_cutoff`, `no_licensed_consensus_source`, `no_when_issued_yield_source`, `insufficient_training_history:<have>_of_<need>`, `input_unavailable:<columns>`, `forecast_generation_failed:<type>`, `futures_provider_not_registered_for_P1_v2:<provider>`, `invalid_quote`.
 - **Withheld:** `withheld: true` means the value exists but its licence does not allow republication. It is not missing.
 
 ## Series
@@ -67,7 +67,9 @@ The authority is [`docs/v2/schema.json`](../../docs/v2/schema.json). Times are U
 | `availability` | Receipt seen on the remote | `receipt_available_at`, `delay_seconds`, method |
 | `forecasts` | Instrument and model | `prediction` (log volatility) or `null_reason`, `eligible_training_rows`, `matures_session` |
 | `outcomes` | Matured forecast | `status`: graded, no_prediction, missed_run, unscorable |
-| `run_health` | Run or missed slot | `status`, `scheduled_at`, `completed_at` |
+| `input_quality` | Published snapshot | Status per input group, stage results, forecast summary |
+| `model_fits` | Fit in use | Columns, standardized coefficients, intercept, training dates and rows. Means and SDs of licensed inputs are withheld |
+| `run_health` | Run, missed slot, or the steps after publication | `status`, `scheduled_at`, `completed_at` |
 
 ## Compatibility
 

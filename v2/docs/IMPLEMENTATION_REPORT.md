@@ -1,25 +1,42 @@
 # LM2 implementation report
 
-26 December 2026. Calculation version `2.0.0-pilot.2`, schema and interface `2.0.0`. Updated after ChatGPT's independent review. See [CHANGELOG.md](CHANGELOG.md) for each finding and fix.
+27 December 2026. Code `2.0.0-pilot.3`, schema `2.0.0`, interface `2.1.0`, pillar calculation `1.1.0`. Covers the Futures Project integration. [CHANGELOG.md](CHANGELOG.md) lists each change, and [ARCHITECTURE.md](ARCHITECTURE.md) the design.
 
 ## 1. Status
 
-| Part | Tested with fixtures | Checked on real data | Live on GitHub |
+| Part | Automated tests | Real captured data | Live on GitHub |
 |---|---|---|---|
-| Point-in-time store, revisions, freshness | Yes | Yes | No |
-| Four pillars, momentum on two bases, percentile, regime | Yes | Yes; issued momentum has no history yet | No |
-| Treasury settlements, evidence and coverage | Yes | Yes | No |
-| Reader, export and eligibility | Yes | Yes | No |
-| Private storage and recovery | Yes, local Git | Yes, with the real archive | No |
-| Three-step publishing | Yes, local Git | Yes, to a stand-in for GitHub | No |
-| Futures anchors and trailing windows | Yes | Yes, 50 unbroken sessions for ES and NQ | No |
-| Futures roll | Yes, simulated | Not possible: the last expired contract is no longer served | No |
-| Forecasts, grading, cohort, matched evaluation | Yes, simulated 138 sessions | No forecast issued | No |
-| Direct source collection over HTTP | Failure path only | **No** | No |
-| Range calibration and 3% downside study | Not implemented | No | No |
-| Consensus surprises, when-issued yields, Fed operations | Null with a reason | No source | No |
+| Macro collection over HTTP | Yes | Yes | **Yes, once** (26 December, pilot.2) |
+| VIX, MOVE and futures quotes from Yahoo | Yes | Yes | **Yes, once** (pilot.2) |
+| Pillars, regime, Treasury flows | Yes | Yes | Yes, once (pilot.2) |
+| Three-step publishing | Yes | Yes, on a stand-in | Yes, once, 3 seconds (pilot.2) |
+| Pilot.3 code | Yes | Yes | **No** |
+| Private store | Yes | Yes, with the real archive | No |
+| 09:30 futures prices | Yes | Yes | No |
+| Pre-open forecast before 09:30 New York | Yes | Yes, on a stand-in | No |
+| Futures roll | Simulated | No | No. First on 15 March 2027 |
+| Fitted forecasts and grading | Simulated, 138 sessions | No | No. Session 132 at the earliest |
 
-"Real data" means responses fetched on 26 December through Jae's browser and replayed into the pipeline. It is not a live run. No LM2 run has happened on GitHub. **The pilot has not started.**
+**The pilot has not started, and no forecast has been issued.**
+
+### Ready and not ready
+
+- **Ready to deploy:** pilot.3, on the `lm2-test` branch.
+- **Ready as a macro data source for testing:** the snapshot, receipts and input-quality records.
+- **Not ready for the schedule:** tests B, C, D and E have not been run on GitHub.
+- **Not ready as a forecast source:** fitted forecasts need about six months of outcomes.
+- **Not shown:** any forecasting benefit from the pillars.
+
+### Changes the Futures Project should make
+
+Nothing is needed for it to keep working, as far as can be tested without its code. Recommended:
+
+1. Accept any interface `2.x`. The feed now says `2.1.0`.
+2. Read `ledgers/input_quality.jsonl` and use the scores when `sections.pillars` is `ok`, even if futures are missing.
+3. Allow two `run_health` rows per run. The second has `slot: after_publication`.
+4. Store `pillar_config_version`, and never compare scores from 1.0.0 with 1.1.0.
+5. When outcomes differ, compare contract, then `observed_anchor_times`, then price.
+6. Run its own model code against `v2/spec/test_vectors.json`.
 
 ## 2. Audit of v1
 
@@ -84,13 +101,28 @@ sources -> observation store -> features -> pillars -> regime
 
 | Check | Result |
 |---|---|
-| Original 43 tests on the original commit, full checkout, pinned calendar | 43 pass |
-| Current suite: those 43, updated for the new field names, plus 41 new | 84 pass |
-| Review defects reproduced as failing tests before any fix | 7 of 7 failed first, 7 pass now |
-| Deliberate faults | 9 introduced. 8 caught at first. The ninth exposed a missing tampering test, now added |
-| Deployment steps rehearsed on stand-ins for GitHub | Pass. The rehearsal found and fixed one broken step |
+| Full suite | 132 pass: the earlier 84, updated for new names, plus 48 new |
+| New failure tests on pilot.2 before any fix | 7 of 11 failed; all pass now |
+| Deliberate bugs planted in the code | 21 planted, 20 caught at first. The missed one was covered by a second safeguard; it now has its own test |
+| Clean install from `requirements.txt` | 132 pass |
+| Original 2.0.0 reader, schema and hash recipe on the new feed | Pass |
+| Independent implementation, written from the specification alone by a separate AI agent | 378 values compared, 0 differ |
+| R1 study and its supplement | Byte-identical |
+| Rehearsal of tests A to E and a production restore, using the real test feed, real private store and real captured data | Pass. It found two false alarms, both fixed |
 
-**Same numbers after the fixes.** The 26 December snapshot has identical scores, percentiles and recalculated changes. It replays to an identical hash.
+| Simulated failure | Result |
+|---|---|
+| All futures down, invalid, malformed or hanging | Macro published within one minute of the cutoff |
+| One contract down, invalid or malformed | Only that contract is null |
+| Yahoo down the day after a good run | Futures null. Yesterday's quote not shown |
+| VIX, MOVE or credit spreads missing | Named separately. Other pillars unaffected |
+| ES opening prices missing | ES trailing-price models null with the cause. NQ unaffected |
+| Evening run missed | Opening price recovered before the next cutoff |
+| Forecast or grading code fails | Snapshot still published |
+| Published file, ledger row or observation edited or deleted | Push refused |
+| Forecast added after confirmation | Refused |
+
+**Effect of the trading-day correction.** On 26 December data, Credit goes from 36.32 to 34.23 and Volatility from 73.80 to 73.68. Liquidity and Inflation do not change. See [METHODOLOGY.md](METHODOLOGY.md).
 
 **Simulated pilot.** 138 sessions across the March and June 2027 rolls, using the real collection and forecast code with a simulated vendor.
 
@@ -139,19 +171,19 @@ No pillar helped reliably. Liquidity alone made forecasts slightly worse on both
 
 This differs from the December study, where v1's scores seemed to add to VIX. That study used v1's judged scores over six months.
 
-## 6. Remaining gaps
+## 6. Remaining limits
 
-| Gap | What is needed |
+| Type | Limit |
 |---|---|
-| Nothing is on GitHub | Jae follows [DEPLOYMENT.md](DEPLOYMENT.md). This environment blocks uploads |
-| Live collection is unproven | Deployment test A. Yahoo may refuse GitHub's servers |
-| Real publishing delay is unknown | Deployment test E. Three pushes must finish in ten minutes |
-| GitHub may start jobs late | Jobs start about 45 minutes early. A later start is recorded as missed |
-| Real roll behaviour | First evidence on 15 March 2027 |
-| No consensus source or when-issued yields | Licensed sources. Those fields stay null |
-| No true historical vintages | A free FRED API key |
-| Range calibration and 3% downside study | Not implemented |
-| Licensed data | Withheld in LM2. **v1 already publishes VIX, MOVE and ICE spreads**, which Jae may want to review |
+| Operational | Yahoo is unofficial and can stop working. Macro continues; P1_v2 forecasts become null. See [YAHOO_LIMITATIONS.md](YAHOO_LIMITATIONS.md) |
+| Operational | GitHub may start jobs late. Jobs start about 45 minutes early. A later start is recorded as missed |
+| Operational | A private-store failure stops the whole run, by design |
+| Operational | The access token expires. Runs then stop with a named error |
+| Licensing | VIX, MOVE, ICE spreads and futures prices are withheld, so LM2's own fitted predictions cannot be recomputed exactly by others. **v1 already publishes VIX, MOVE and ICE spreads**, which Jae may want to review |
+| Method | R1 used index closes and calculation 1.0.0. It says nothing about calculation 1.1.0 or futures |
+| Method | Most release times are modelled. FRED gives no intraday release time |
+| Method | Five-session targets overlap. Sixty sessions hold about 12 independent outcomes |
+| Not built | Range calibration, 3% downside study, consensus surprises, when-issued yields, Fed operations |
 
 ## 7. Real values from the sample snapshot
 
@@ -161,8 +193,8 @@ Cutoff 26 December 2026, 10:00:49 UTC, rebuilt from the browser capture. Full fi
 {
   "schema_version": "2.0.0",
   "run_mode": "collection_only",
-  "pillars": {"liquidity": {"condition": 47.6056}, "credit": {"condition": 36.3087},
-              "inflation": {"condition": 49.9513}, "volatility": {"condition": 73.8013}},
+  "pillars": {"liquidity": {"condition": 47.6056}, "credit": {"condition": 34.2284},
+              "inflation": {"condition": 49.9513}, "volatility": {"condition": 73.675}},
   "regime": {"state": "MIXED", "since": "2026-12-01", "sessions_in_state": 19},
   "flows": {"windows": {
     "next_5":  {"offering_amounts_b": 775.0, "private_maturities_b": 705.183,
@@ -172,10 +204,11 @@ Cutoff 26 December 2026, 10:00:49 UTC, rebuilt from the browser capture. Full fi
 }
 ```
 
-This excerpt omits most fields. [`snapshot_degraded_fixture.json`](../samples/snapshot_degraded_fixture.json) shows a simulated failure of two sources.
+This excerpt omits most fields. [`snapshot_degraded_fixture.json`](../samples/snapshot_degraded_fixture.json) shows a simulated failure of two sources, and [`snapshot_futures_outage.json`](../samples/snapshot_futures_outage.json) a full futures outage with identical scores. Each has an `_input_quality.json` beside it. [`synthetic_ledgers/`](../samples/synthetic_ledgers) holds invented forecast, outcome and fit records that show the format.
 
 ## 8. Files changed
 
 - **New:** everything under `v2/` and `docs/v2/`.
 - **Edited:** `.gitignore`, two added lines.
+- **Installed on GitHub:** `.github/workflows/lm2.yml`, manual only.
 - **Unchanged:** `docs/index.html`, `docs/data/`, `docs/memos/`, `docs/METHODOLOGY.md`, the scheduled task and both trading skills.

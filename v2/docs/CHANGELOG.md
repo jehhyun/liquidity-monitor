@@ -1,5 +1,32 @@
 # LM2 change log
 
+## 2.0.0-pilot.3, schema 2.0.0, interface 2.1.0, pillar calculation 1.1.0 (27 December 2026)
+
+Futures Project integration. No forecast had been issued, so no published forecast changes. The 26 December test snapshot on `lm2-test` stays as published.
+
+**Defects confirmed by failing tests before any fix**
+
+| Defect in pilot.2 | Fix |
+|---|---|
+| One invalid Yahoo futures price stopped the whole macro snapshot | Invalid prices are refused inside the futures stage |
+| After a Yahoo outage, the previous run's futures quote was shown as current | Each run records its own result, even when empty. Old quotes are never carried forward |
+| One malformed contract response removed all five contracts | Each contract is handled separately |
+| A fault in the forecast models stopped the macro snapshot | Forecasts become null with a reason. The snapshot is published |
+| A grading fault after publication marked the run as failed | Steps after publication have their own status |
+| VIX values from the FRED fallback were labelled as Yahoo's | The true source is recorded. A fallback fills gaps and never revises history |
+| Holiday copies and weekend values counted as trading days | Each series has its own calendar. See METHODOLOGY |
+
+**Added**
+
+- Futures provider layer: `yahoo`, `none`, and a documented way to add others. P1_v2 is locked to Yahoo.
+- `input_quality` and `model_fits` ledgers, and extra descriptive fields in existing ledgers.
+- Append-only check before every push. A published snapshot, ledger row or observation cannot be edited, and a forecast cannot be added after its snapshot was confirmed.
+- Machine-readable model specification, synthetic test vectors, and a second implementation written from the specification alone.
+- `check-feed`, `provider-audit`, and a result table on each GitHub run page.
+- Futures requests stop 20 seconds before the cutoff, so a slow vendor cannot delay publication.
+
+**Unchanged:** pillar weights, transforms, windows, the six models, ridge penalty, training rules, target, roll rule, all IDs, the snapshot schema, the hash recipe, both workflow files, v1, and the R1 results (byte-identical).
+
 ## 2.0.0-pilot.2, schema 2.0.0, interface 2.0.0 (26 December 2026)
 
 Corrections after ChatGPT's independent review of commit `ddab336`. LM2 had not been deployed, so no published data changes meaning. Pillar formulas and weights are unchanged. For the 26 December sample, every score, percentile and recalculated change is identical.

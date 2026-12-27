@@ -61,7 +61,7 @@ def test_only_the_calendar_rule_changed():
 def test_r1_files_are_untouched():
     import hashlib
     h = lambda n: hashlib.sha256((job.ROOT / "samples" / n).read_bytes()).hexdigest()
-    assert h("study_R1_result.json").startswith("b02012dcc835df98") and h("study_R1_supplement.json") == hashlib.sha256(subprocess.run(["git", "-C", str(job.ROOT), "show", "9966397:v2/samples/study_R1_supplement.json"], capture_output=True).stdout).hexdigest()
+    assert h("study_R1_result.json").startswith("b02012dcc835df98") and h("study_R1_supplement.json") == "3aaa62ddc55c5e039a149a08b5043f089f730d58392ef9ffa3dbdc5def323d3b"
 
 
 # ---- futures providers ----------------------------------------------------
@@ -102,6 +102,12 @@ def test_stale_futures_quote_is_flagged_and_weekends_are_not_stale():
     q = lambda traded, cut: futures.quote_status({"null_reason": None, "traded_at": traded, "session_calendar": "CMES"}, cut)["status"]
     assert q("2026-12-24T17:59:00Z", "2026-12-26T14:59:19Z") == "available"  # Saturday, last trade before the early close
     assert q("2026-12-28T14:10:00Z", "2026-12-28T14:20:00Z") == "available" and q("2026-12-24T17:59:00Z", "2026-12-28T14:20:00Z") == "stale" and q("2026-12-28T13:40:00Z", "2026-12-28T14:20:00Z") == "stale"
+
+
+def test_quote_from_an_earlier_run_is_refused_even_if_it_is_offered():
+    q = lambda rec: {"ESH27.CME": {"price": 7000.0, "traded_at": "2026-12-28T13:00:00Z", "received_at": rec}}
+    es = lambda rec: next(r for r in futures.observe(q(rec), "2026-12-28T14:20:00Z") if r["root"] == "ES")
+    assert es("2026-12-28T13:19:00Z")["null_reason"] == "not_collected" and es("2026-12-28T14:16:00Z")["null_reason"] is None
 
 
 def test_stale_quote_reaches_the_quality_section(world):
