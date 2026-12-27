@@ -11,12 +11,19 @@ def registry():
     return {s["id"]: s for s in config("registry.json")["series"]}
 
 
+def counts(series, period):
+    """Does this date count as one step in the series' daily sample? Other rows are kept in the store but never enter a window."""
+    c = series.get("calendar")
+    return c is None or cal.is_session(period, c)
+
+
 class Store:
     def __init__(self, root, public_root=None):
         self.root = Path(root)
         self.public_root = Path(public_root) if public_root else None
         self.reg = registry()
         self._cache = {}
+        self.last_revised = 0
 
     def rows(self, sid):
         if sid not in self._cache:
@@ -33,7 +40,7 @@ class Store:
         self._cache.clear()
         return n
 
-    def add(self, sid, points, received_at, origin="live", transport="http", source=None, release_actual=None):
+    def add(self, sid, points, received_at, origin="live", transport="http", source=None, release_actual=None, source_id=None):
         """points: iterable of (period, value or None). Adds first prints and revisions only.
 
         origin: live | backfill | reconstructed. A backfill point is history that was already public
@@ -60,12 +67,13 @@ class Store:
             if prev:  # a changed value became known only when we received it
                 rel, basis = rec, "revision_first_seen"
             r = {"series_id": sid, "period": period, "value": value, "units": s["units"], "frequency": s["frequency"],
-                 "source": source or s["source"], "source_id": s["source_id"], "release_ts": iso(rel), "release_ts_basis": basis,
+                 "source": source or s["source"], "source_id": source_id or s["source_id"], "release_ts": iso(rel), "release_ts_basis": basis,
                  "received_at": iso(rec), "vintage": (prev["vintage"] + 1) if prev else 1, "supersedes": prev["obs_id"] if prev else None,
                  "origin": origin, "transport": transport, "status": "revised" if prev else ("ok" if value is not None else "missing")}
             r["obs_id"] = f"{sid}:{period}:{r['vintage']}:{sha([value, r['received_at']], 8)}"
             last[period] = r
             out.append(r)
+        self.last_revised = sum(r["status"] == "revised" for r in out)
         if out:
             append_jsonl(self.root / f"{sid}.jsonl", out, "obs_id")
             self._cache.pop(sid, None)
@@ -117,7 +125,7 @@ class Store:
                 from datetime import date, timedelta
                 p = (date.fromisoformat(p) + timedelta(days=7)).isoformat()
             else:
-                p = cal.shift(p, 1)
+                p = cal.shift(p, 1, s.get("calendar") or s["release"].get("calendar", "XNYS"))
             if cal.release_time(p, s["release"]) > c:
                 break
             missed, expected = missed + 1, p

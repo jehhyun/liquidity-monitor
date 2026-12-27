@@ -40,7 +40,7 @@ def feed_marker(feed):
     """Identifies a valid feed, so an empty new feed can be told apart from a wrong address."""
     from . import INTERFACE_VERSION
     p = Path(feed) / "feed.json"
-    if not p.exists():
+    if not p.exists() or load_json(p).get("interface_version") != INTERFACE_VERSION:
         atomic_write(p, json.dumps({"format": "lm2-feed", "interface_version": INTERFACE_VERSION}) + "\n")
 
 
@@ -55,7 +55,13 @@ def availability(feed, ids, receipt_available_at, method):
 
     This line is published later still. It exists for replay and grading, not for live reads."""
     rec = {r["snapshot_id"]: r for r in read_jsonl(Path(feed) / "ledgers/receipts.jsonl")}
-    return append_jsonl(Path(feed) / "ledgers/availability.jsonl", [{"snapshot_id": i, "receipt_available_at": iso(receipt_available_at), "delay_seconds": int((parse_utc(receipt_available_at) - parse_utc(rec[i]["information_cutoff"])).total_seconds()), "method": method} for i in ids if i in rec], "snapshot_id")
+    from .futures import anchor_time
+
+    def due(i):
+        """Only the pre-open slot has a deadline: 09:30 New York on the day of its cutoff."""
+        dl = anchor_time(rec[i]["information_cutoff"][:10]) if rec[i]["session"] == "pre_us_open" else None
+        return {"deadline": iso(dl), "on_time": None if dl is None else parse_utc(receipt_available_at) < dl}
+    return append_jsonl(Path(feed) / "ledgers/availability.jsonl", [{"snapshot_id": i, "receipt_available_at": iso(receipt_available_at), "delay_seconds": int((parse_utc(receipt_available_at) - parse_utc(rec[i]["information_cutoff"])).total_seconds()), "method": method, **due(i)} for i in ids if i in rec], "snapshot_id")
 
 
 def health(feed, run_id, slot, scheduled_at, status, detail=None, snapshot_id=None):

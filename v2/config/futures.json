@@ -1,5 +1,7 @@
 {
-  "futures_version": "1.0.0",
+  "futures_version": "1.1.0",
+  "provider": "yahoo",
+  "provider_note": "One of the ids under providers. P1_v2 is registered with yahoo and issues nulls under any other provider. NinjaTrader data belongs to the Futures Project and is never read here",
   "vendor": "Yahoo Finance chart API (unofficial, delayed)",
   "redistribution": "restricted",
   "roll_note": "Roll dates come from the calendar only, so they are knowable in advance",
@@ -78,5 +80,25 @@
       "session_calendar": "CMES",
       "role": "support"
     }
+  },
+  "providers": {
+    "yahoo": {
+      "label": "Yahoo Finance chart API (unofficial, delayed)",
+      "quote": "last trade, about 10 minutes delayed",
+      "bars": "5-minute bars, about the last 50 sessions per contract",
+      "status": "active"
+    },
+    "none": {
+      "label": "No futures provider",
+      "quote": null,
+      "bars": null,
+      "status": "available for testing or as a kill switch"
+    }
+  },
+  "quality": {
+    "stale_after_minutes": 30,
+    "stale_note": "Trade age is measured against the last minute the CME calendar was open before the cutoff, so weekends and holidays do not count",
+    "max_receipt_age_minutes": 60,
+    "receipt_note": "A quote received longer before the cutoff than this was not collected by this run and is not shown"
   }
 }

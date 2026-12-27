@@ -3,9 +3,10 @@
 It fits every model only on rows where all inputs of all models exist. Kept to reproduce R1; the live pilot uses experiment.py."""
 import math
 import numpy as np
-from .util import config
+from .util import ROOT, load_json
 
 FROZEN_SPEC = {"spec_version": "1.0.0", "pillar_calc_version": "1.0.0", "fit": {"alpha": 10.0, "refit_every_sessions": 21, "min_training": {"M0_mean": 20, "others": 126}}}
+PILLARS = load_json(ROOT / "frozen/pillars_1_0_0.json")  # the pillar rules R1 was run with
 MODELS = ["M0_mean", "M1_vix", "M2_baseline", "M3_average", "M4_pillars", "M5_raw"]
 BASE = ["log_vix", "log_rv5", "log_rv20", "drawdown"]
 

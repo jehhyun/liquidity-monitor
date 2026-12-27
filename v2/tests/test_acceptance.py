@@ -135,7 +135,7 @@ def test_outage_never_becomes_a_value(tmp_path):
         name = "down"
         def get(self, k, u): raise sources.Unavailable(k)
     st = Store(tmp_path); rep, aux = sources.collect(st, Down())
-    assert all(r["status"] == "unavailable" for r in rep.values()) and aux == {} and not list(tmp_path.glob("*.jsonl"))
+    assert all(r["status"] == "unavailable" for r in rep.values()) and set(aux) == {"futures_quotes"} and aux["futures_quotes"]["quotes"] == {} and len(aux["futures_quotes"]["errors"]) == 5 and not list(tmp_path.glob("*.jsonl"))
     s = snapshot.build(st, CUT, "manual", {}, computed_at=CUT)
     assert all(p["condition"] is None and p["null_reason"] for p in s["pillars"].values()) and s["data_quality"]["level"] == "unusable" and all(w["coverage"]["status"] == "unavailable" and w["announced_net_settlement_b"] is None for w in s["flows"]["windows"].values())
     snapshot.validate(snapshot.redact(s))

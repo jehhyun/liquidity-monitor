@@ -28,11 +28,11 @@ def cmd_collect(a):
 def cmd_snapshot(a):
     """Build and validate one snapshot locally. Never issues forecasts."""
     feed, private, store = paths(a); publish.feed_marker(feed)
-    bad = job.collect(private, store, transport(a)) if a.bundle or a.collect else []
+    rep = {}; bad = job.collect(private, store, transport(a), report=rep) if a.bundle or a.collect else []
     c = parse_utc(a.cutoff) if a.cutoff else now()
     if c > now():
         sys.exit("cutoff is in the future")
-    s, _ = job.make_snapshot(feed, private, store, c, a.session, a.run_id or f"local-{iso(now())}", "collection_only", bad)
+    s, _ = job.make_snapshot(feed, private, store, c, a.session, a.run_id or f"local-{iso(now())}", "collection_only", bad, report=rep)
     print(json.dumps({"snapshot_id": s["snapshot_id"], "problems": bad, "quality": s["data_quality"], "scores": {k: v["condition"] for k, v in s["pillars"].items()}, "regime": s["regime"]["state"]}, indent=1))
 
 

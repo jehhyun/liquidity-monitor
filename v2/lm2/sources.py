@@ -2,7 +2,7 @@
 
 Transports: http (urllib) and bundle (a JSON file of {key: {url, received_at, status, body}}), used when
 the runner cannot reach a site and a browser captured the responses instead."""
-import csv, io, json, urllib.parse, urllib.request
+import csv, io, json, math, urllib.parse, urllib.request
 from .util import iso, now, parse_utc
 
 UA = {"User-Agent": "Mozilla/5.0 (liquidity-monitor research; github.com/jehhyun/liquidity-monitor)"}
@@ -21,7 +21,7 @@ class Http:
 
     def get(self, key, url):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=45) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=12 if "yahoo.com" in url else 45) as r:
                 body = r.read().decode("utf-8", "replace")
         except Exception as e:
             raise Unavailable(f"{key}: {type(e).__name__}: {str(e)[:120]}") from e
@@ -94,50 +94,61 @@ def parse_nyfed_rp(body):
 
 
 # ---- collection ----------------------------------------------------------
-def collect(store, transport, origin="live", start="2023-12-20"):
-    """Fetch every source independently. One failure never blocks another and never writes a value."""
-    from . import cal
+def collect(store, transport, origin="live", start="2023-12-20", futures_deadline=None):
+    """Fetch every source independently. One failure never blocks another and never writes a value.
+
+    Order: official macro series, Treasury ledgers, market indicators, futures. Futures come last and stop at
+    futures_deadline, so a slow vendor cannot delay anything else. Returns (report, auxiliary payloads)."""
+    from . import cal, providers
     from .util import config
     rep, aux = {}, {}
     today = now().date().isoformat()
 
-    def do(key, fn):
+    def do(key, group, fn):
+        info = {"group": group}
         try:
-            rep[key] = {"status": "ok", "new": fn()}
+            info["new"] = fn(info); info["status"] = "ok"
         except Unavailable as e:
-            rep[key] = {"status": "unavailable", "error": str(e)}
+            info.update(status="unavailable", error=str(e))
         except Exception as e:
-            rep[key] = {"status": "parse_error", "error": f"{type(e).__name__}: {str(e)[:160]}"}
+            info.update(status="parse_error", error=f"{type(e).__name__}: {str(e)[:160]}")
+        rep[key] = info
 
     def yahoo(sym, rng="3y"):
         return f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range={rng}&interval=1d"
 
-    for sid, s in store.reg.items():
-        def one(sid=sid, s=s):
-            first = not store.rows(sid)
-            org = "backfill" if first and origin == "live" else origin
-            if s["source"] == "fred":
-                b, t = transport.get(sid, f"{s['url']}&cosd={start}"); pts = parse_fred_csv(b); src = "fred"
-            elif s["source"] == "yahoo":
-                try:
-                    b, t = transport.get(sid, yahoo(s["source_id"])); pts = parse_yahoo_daily(b); src = "yahoo"
-                    pts = [p for p in pts if parse_utc(t) >= cal.release_time(p[0], s["release"])]  # drop today's unfinished bar
-                except Unavailable:
-                    fb = s.get("fallback")
-                    if not fb:
-                        raise
-                    b, t = transport.get(sid + "_FALLBACK", f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={fb['source_id']}&cosd={start}"); pts = parse_fred_csv(b); src = "fred"
-            elif s["source"] == "fiscaldata_dts":
-                b, t = transport.get(sid, FD + "/v1/accounting/dts/operating_cash_balance?sort=-record_date&page[size]=400"); pts = parse_dts_tga(b); src = s["source"]
-            else:
-                b, t = transport.get(sid, "https://markets.newyorkfed.org/api/rp/all/all/results/last/60.json"); pts = parse_nyfed_rp(b); src = s["source"]
-            pts = [p for p in pts if p[1] is not None and p[0] >= start]
-            if not pts:
-                raise Unavailable(f"{sid}: empty response")
-            return store.add(sid, pts, t, org, transport.name, src)
-        do(sid, one)
+    def one(sid, s, info):
+        first = not store.rows(sid)
+        org = "backfill" if first and origin == "live" else origin; src, src_id = s["source"], None
+        if s["source"] == "fred":
+            b, t = transport.get(sid, f"{s['url']}&cosd={start}"); pts = parse_fred_csv(b)
+        elif s["source"] == "yahoo":
+            try:
+                b, t = transport.get(sid, yahoo(s["source_id"])); pts = parse_yahoo_daily(b)
+                pts = [p for p in pts if parse_utc(t) >= cal.release_time(p[0], s["release"])]  # drop today's unfinished bar
+            except Exception as e:
+                fb = s.get("fallback")
+                if not fb:
+                    raise
+                info["primary_error"] = f"{type(e).__name__}: {str(e)[:120]}"; src, src_id = fb["source"], fb["source_id"]
+                b, t = transport.get(sid + "_FALLBACK", f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={src_id}&cosd={start}")
+                have = {r["period"] for r in store.rows(sid) if r["value"] is not None}
+                pts = [p for p in parse_fred_csv(b) if p[0] not in have]  # fills gaps only; never revises the primary source
+                if not pts:
+                    info["fallback"] = src_id; return 0
+        elif s["source"] == "fiscaldata_dts":
+            b, t = transport.get(sid, FD + "/v1/accounting/dts/operating_cash_balance?sort=-record_date&page[size]=400"); pts = parse_dts_tga(b)
+        else:
+            b, t = transport.get(sid, "https://markets.newyorkfed.org/api/rp/all/all/results/last/60.json"); pts = parse_nyfed_rp(b)
+        pts = [p for p in pts if p[1] is not None and math.isfinite(p[1]) and p[0] >= start]
+        if not pts:
+            raise Unavailable(f"{sid}: empty response")
+        if src_id:
+            info["fallback"] = src_id
+        n = store.add(sid, pts, t, org, transport.name, src, source_id=src_id); info["revised"] = store.last_revised
+        return n
 
-    def treasury():
+    def treasury(info):
         recs, ts = [], []
         for k, u in (("TREASURY_ANNOUNCED", "announced?format=json"), ("TREASURY_AUCTIONED", "auctioned?format=json&days=21")):
             b, t = transport.get(k, "https://www.treasurydirect.gov/TA_WS/securities/" + u); recs += json.loads(b); ts.append(t)
@@ -147,26 +158,38 @@ def collect(store, transport, origin="live", start="2023-12-20"):
             k = (r["cusip"], r["issueDate"][:10]); merged[k] = {**merged.get(k, {}), **{a: v for a, v in r.items() if v not in ("", None)}}
         aux["treasury"] = {"records": list(merged.values()), "received_at": max(ts)}
         return len(merged)
-    do("TREASURY", treasury)
 
-    def mspd():
+    def mspd(info):
         b, t = transport.get("MSPD", FD + f"/v1/debt/mspd/mspd_table_3_market?sort=-record_date,maturity_date&page[size]=1000&filter=maturity_date:gte:{today},maturity_date:lte:{cal.shift(today, 21)}")
         rows = json.loads(b)["data"]; last = max(r["record_date"] for r in rows)
         aux["mspd"] = {"rows": [r for r in rows if r["record_date"] == last], "record_date": last, "received_at": t}
         return len(aux["mspd"]["rows"])
-    do("MSPD", mspd)
 
-    def futs():
-        q, ts, bad = {}, [], []
-        for root, spec in config("futures.json")["roots"].items():
-            v = cal.active_contract(root, spec, today)["vendor_symbol"]
-            try:
-                b, t = transport.get("FUT_" + v, f"https://query1.finance.yahoo.com/v8/finance/chart/{v}?range=1d&interval=5m"); q[v] = parse_yahoo_quote(b, t); ts.append(t)
-            except Unavailable as e:
-                bad.append(str(e))
-        if not q:
-            raise Unavailable("; ".join(bad)[:200])
-        aux["futures_quotes"] = {"quotes": q, "received_at": max(ts)}
-        return len(q)
-    do("FUTURES", futs)
+    market = lambda s: s["input_group"] in ("vix", "move")
+    for sid, s in store.reg.items():
+        if not market(s):
+            do(sid, s["input_group"], lambda i, sid=sid, s=s: one(sid, s, i))
+    do("TREASURY", "macro", treasury); do("MSPD", "macro", mspd)
+    for sid, s in store.reg.items():
+        if market(s):
+            do(sid, s["input_group"], lambda i, sid=sid, s=s: one(sid, s, i))
+
+    quotes, errors, prov, why = {}, {}, None, None
+    prov, why = providers.attempt(providers.active)
+    for root, spec in config("futures.json")["roots"].items():
+        k = cal.active_contract(root, spec, today); q = None
+        if prov is None:
+            e = why
+        elif futures_deadline and now() >= futures_deadline:
+            e = "skipped_deadline: no time left before the cutoff"
+        else:
+            q, e = providers.attempt(prov.quote, transport, k)
+        if q:
+            quotes[k["vendor_symbol"]] = q
+        else:
+            errors[root] = e
+            rep[f"FUTURES_{root}"] = {"group": "futures_prices", "status": "unavailable", "error": e}
+    # always recorded, even when empty, so an outage can never fall back to an earlier run's quotes
+    aux["futures_quotes"] = {"quotes": quotes, "errors": errors, "provider": prov.id if prov else None, "received_at": max([q["received_at"] for q in quotes.values()], default=iso(now()))}
+    rep["FUTURES"] = {"group": "futures_prices", "status": "ok" if quotes else "unavailable", "new": len(quotes), **({"error": "no contract returned a usable quote"} if not quotes else {})}
     return rep, aux

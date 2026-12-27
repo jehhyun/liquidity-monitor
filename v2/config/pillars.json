@@ -1,5 +1,5 @@
 {
-  "calc_version": "1.0.0",
+  "calc_version": "1.1.0",
   "status": "PROVISIONAL - frozen for the 60-session pilot",
   "scaling": {
     "method": "normal_cdf_of_signed_z",
@@ -278,5 +278,9 @@
     "TGA_DAILY",
     "DFII5",
     "DGS5"
-  ]
+  ],
+  "sampling": {
+    "rule": "series_calendar",
+    "note": "A daily row counts only if its date is in that series' own calendar (registry.json). Weights, transforms, windows and scaling are identical to 1.0.0, which is kept in v2/frozen"
+  }
 }

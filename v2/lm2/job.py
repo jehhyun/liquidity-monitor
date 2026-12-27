@@ -6,11 +6,11 @@ Modes:  off               nothing runs
 import argparse, json, os, re, shutil, subprocess, sys
 from datetime import timedelta
 from pathlib import Path
-from . import cal, pilot, publish, snapshot, sources, vault
+from . import cal, pilot, providers, publish, snapshot, sources, vault
 from .store import Store, registry
-from .util import ROOT, atomic_write, config, iso, load_json, now, parse_utc, read_jsonl, sleep
+from .util import ROOT, append_jsonl, atomic_write, config, iso, load_json, now, parse_utc, read_jsonl, sleep
 
-ALLOWED = re.compile(r"^(feed\.json|schema\.json|latest\.json|history/\d{4}/\d\d/\d\d/[\w-]+\.json|ledgers/(receipts|availability|forecasts|outcomes|run_health)\.jsonl|observations/[A-Z0-9_]+\.jsonl)$")
+ALLOWED = re.compile(r"^(feed\.json|schema\.json|latest\.json|history/\d{4}/\d\d/\d\d/[\w-]+\.json|ledgers/(receipts|availability|forecasts|outcomes|run_health|input_quality|model_fits)\.jsonl|observations/[A-Z0-9_]+\.jsonl)$")
 
 
 class Unsafe(Exception):
@@ -33,9 +33,44 @@ def scan_public(feed):
             if s.get("view") != "public" or any(o["value"] is not None for o in s["observations"] if o["series_id"] in lock) or any(q["price"] is not None for q in s["futures"]) or \
                any(c[f] is not None for v in s["pillars"].values() for c in v["components"] if lock & set(c["series"]) for f in ("raw_value", "trailing_mean", "trailing_sd")):
                 raise Unsafe(f"licensed values in {rel}")
-        elif rel.startswith("ledgers/") and any(k == "price" or k.startswith("raw_") or k == "log_vix" for r in read_jsonl(p) for k in r):
+        elif rel.startswith("ledgers/") and any(_private_key(r) for r in read_jsonl(p)):
             raise Unsafe(f"private field in {rel}")
+        if rel == "ledgers/model_fits.jsonl" and any(c.startswith(pilot.PRIVATE_FIT) and (r["training_means"][i] is not None or r["training_sds"][i] is not None) for r in read_jsonl(p) for i, c in enumerate(r["columns"])):
+            raise Unsafe(f"licensed statistics in {rel}")
     return n
+
+
+def _private_key(x):
+    """True if a price, a raw input or log VIX appears as a field at any depth."""
+    if isinstance(x, dict):
+        return any(k in ("price", "log_vix") or k.startswith("raw_") or _private_key(v) for k, v in x.items())
+    return isinstance(x, list) and any(_private_key(v) for v in x)
+
+
+class Rewritten(Exception):
+    code = "published_history_would_change"
+
+
+def check_append_only(feed):
+    """Compare with the last commit: snapshots are identical, ledgers and observations only grow, nothing disappears."""
+    feed = Path(feed).resolve(); repo = Path(git(feed, "rev-parse", "--show-toplevel")).resolve(); base = feed.relative_to(repo).as_posix()
+    if subprocess.run(["git", "-C", str(repo), "rev-parse", "-q", "--verify", "HEAD"], capture_output=True).returncode:
+        return
+    for line in git(repo, "diff", "--name-status", "--no-renames", "HEAD", "--", base).splitlines():
+        st, name = line.split("\t", 1); rel = name[len(base) + 1:]
+        if st == "A" or rel in ("latest.json", "schema.json", "feed.json") and st == "M":
+            continue
+        old = subprocess.run(["git", "-C", str(repo), "show", f"HEAD:{name}"], check=True, capture_output=True).stdout
+        if st != "M" or rel.startswith("history/") or not (repo / name).read_bytes().startswith(old):
+            raise Rewritten(rel)
+    done = {r["snapshot_id"] for r in map(json.loads, _head(repo, f"{base}/ledgers/receipts.jsonl"))}; had = len(_head(repo, f"{base}/ledgers/forecasts.jsonl"))
+    for r in read_jsonl(feed / "ledgers/forecasts.jsonl")[had:]:
+        if r["snapshot_id"] in done:
+            raise Rewritten(f"forecast {r['forecast_id']} added after its snapshot was confirmed")
+
+
+def _head(repo, name):
+    r = subprocess.run(["git", "-C", str(repo), "show", f"HEAD:{name}"], capture_output=True, text=True); return r.stdout.splitlines() if r.returncode == 0 else []
 
 
 # ---- public Git -----------------------------------------------------------
@@ -52,7 +87,7 @@ def push(feed, branch, msg, wait=1.0):
     repo = git(feed, "rev-parse", "--show-toplevel"); br = git(feed, "branch", "--show-current")
     if br != branch:
         raise PublishFailed(f"feed is on branch {br!r}, expected {branch!r}")
-    scan_public(feed); git(repo, "add", "-A", str(Path(feed).resolve()))
+    scan_public(feed); check_append_only(feed); git(repo, "add", "-A", str(Path(feed).resolve()))
     if git(repo, "status", "--porcelain"):
         git(repo, "commit", "-q", "-m", msg)
     err = ""
@@ -106,21 +141,44 @@ def load_aux(private, cutoff):
     return best
 
 
-def collect(private, store, transport):
-    rep, aux = sources.collect(store, transport); t = now().strftime("%Y%m%dT%H%M%SZ")
+def collect(private, store, transport, futures_deadline=None, report=None):
+    """Returns the list of problems. Pass a dict as report to receive the full per-source report."""
+    rep, aux = sources.collect(store, transport, futures_deadline=futures_deadline); t = now().strftime("%Y%m%dT%H%M%SZ")
     for k, v in aux.items():
         atomic_write(Path(private) / "aux" / f"{t}-{k}.json", json.dumps(v))
+    if report is not None:
+        report.update(rep)
     return sorted(f"{k}: {v['status']}" for k, v in rep.items() if v["status"] != "ok")
 
 
-def make_snapshot(feed, private, store, cutoff, session, run_id, run_mode, problems=(), scheduled=None):
+def stage_status(report):
+    """Collection outcome per stage: ok, partial or failed."""
+    out = {}
+    for name, groups in (("macro_collection", ("macro", "credit_spreads")), ("market_indicator_collection", ("vix", "move")), ("futures_price_collection", ("futures_prices",))):
+        r = {k: v for k, v in report.items() if v["group"] in groups and k != "FUTURES"}; bad = sorted(k for k, v in r.items() if v["status"] != "ok"); n = len(config("futures.json")["roots"]) if groups == ("futures_prices",) else len(r)
+        out[name] = {"status": "ok" if not bad else "failed" if len(bad) >= n else "partial", "failed": bad}
+    return out
+
+
+def make_snapshot(feed, private, store, cutoff, session, run_id, run_mode, problems=(), scheduled=None, report=None):
     snap = snapshot.build(store, cutoff, session, load_aux(private, cutoff), run_id, issued_from=Path(private) / "snapshots", run_mode=run_mode)
     pub = snapshot.redact(snap); snapshot.validate(pub); rel, new = publish.write_snapshot(feed, pub)
     if new:
         atomic_write(Path(private) / "snapshots" / f"{snap['snapshot_id']}.json", json.dumps(snap, indent=1))
-    n = pilot.issue(feed, private, snap) if run_mode == "forecast" and config("flags.json")["issue_forecasts"] else 0
+    st = stage_status(report or {}) if report else {}; null = pub["data_quality"]["pillars_null"]
+    st["pillar_calculation"] = {"status": "ok" if not null else "failed" if len(null) == 4 else "partial", "failed": null}
+    n = 0
+    if run_mode == "forecast" and config("flags.json")["issue_forecasts"]:
+        try:
+            n = pilot.issue(feed, private, snap); st["forecast_generation"] = {"status": "ok"}
+        except Exception as e:  # the snapshot does not depend on this stage
+            st["forecast_generation"] = {"status": "failed", "failed": [type(e).__name__]}
+    fc = pilot.forecast_summary(feed, snap["snapshot_id"]) if n else None
+    if fc and any(k.startswith(("forecast_generation_failed", "input_unavailable", "futures_provider")) for k in fc["null_reasons"]):
+        st["forecast_generation"]["status"] = "partial" if fc["with_prediction"] else "null_with_reasons"
+    append_jsonl(Path(feed) / "ledgers/input_quality.jsonl", [snapshot.input_quality(pub, store, report, st, fc)], "snapshot_id")
     moved = publish.update_latest(feed, pub, rel); atomic_write(Path(feed) / "schema.json", (ROOT.parent / "docs/v2/schema.json").read_text())
-    publish.health(feed, run_id, session, scheduled, "computed" if new else "duplicate_noop", {"run_mode": run_mode, "latest_moved": moved, "forecast_rows": n, "quality": pub["data_quality"]["level"], "source_problems": list(problems)}, snap["snapshot_id"])
+    publish.health(feed, run_id, session, scheduled, "computed" if new else "duplicate_noop", {"run_mode": run_mode, "latest_moved": moved, "forecast_rows": n, "quality": pub["data_quality"]["level"], "source_problems": list(problems), "stages": {k: v["status"] for k, v in st.items()}}, snap["snapshot_id"])
     return snap, n
 
 
@@ -146,19 +204,36 @@ def mark_missed(feed):
     return n
 
 
-def collect_anchors(private, transport):
-    """Vendor bars -> 09:30 anchors for ES and NQ. Anchors count as live only from the first recorded forecast session."""
+def collect_anchors(private, transport, deadline=None):
+    """Provider bars -> 09:30 anchors for ES and NQ. Anchors count as live only from the first recorded forecast session."""
     P = Path(private); d = now().date().isoformat(); start = min((r["date"] for r in read_jsonl(P / "features.jsonl")), default=None); rep = {}
+    prov, why = providers.attempt(providers.active)
     for root in pilot.ROOTS:
         have = {(r["contract"], r["date"]) for r in read_jsonl(P / "anchors.jsonl")}
         for k in pilot.wanted_contracts(root, cal.on_or_before(d), have):
             sym = k["vendor_symbol"]
-            try:
-                b, t = transport.get("BARS_" + sym, f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=60d&interval=5m")
-                rep[sym] = pilot.add_anchors(P, k["contract"], sources.parse_yahoo_bars(b), t, start)
-            except (sources.Unavailable, KeyError, TypeError, ValueError) as e:
-                rep[sym] = f"unavailable: {str(e)[:80]}"
+            if prov is None or deadline and now() >= deadline:
+                rep[sym] = {"status": "unavailable", "error": why or "skipped_deadline"}; continue
+            r, e = providers.attempt(prov.bars, transport, k)
+            if e:
+                rep[sym] = {"status": "unavailable", "error": e}; continue
+            n = pilot.add_anchors(P, k["contract"], *r, start, prov.id); last = max((a for a in read_jsonl(P / "anchors.jsonl") if a["contract"] == k["contract"]), key=lambda a: a["date"], default={})
+            rep[sym] = {"status": "ok", "new": n, "latest_session": last.get("date"), "observed_at": last.get("at"), "offset_seconds": last.get("offset_seconds")}
     return rep
+
+
+def step_summary(feed, sid):
+    """A plain result table on the GitHub run page. A green run is not proof that data arrived; this table is."""
+    p = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not p:
+        return
+    q = next(r for r in read_jsonl(Path(feed) / "ledgers/input_quality.jsonl") if r["snapshot_id"] == sid); g = q["groups"]; f = q["forecasts"]; L = [f"## LM2 snapshot `{sid}`", "", "| Input | Status |", "|---|---|"] + [f"| {k} | {v['status']} |" for k, v in g.items()]
+    L += ["", "| Stage | Result | Problems |", "|---|---|---|"] + [f"| {k} | {v['status']} | {', '.join(v.get('failed', [])) or '-'} |" for k, v in q["stages"].items()] + ["", f"Forecast rows: {f['rows']}, with a real prediction: {f['with_prediction']}." if f else "No forecasts in this run."]
+    with open(p, "a", encoding="utf-8") as h:
+        h.write("\n".join(L) + "\n")
+    for k, v in g.items():
+        if v["status"] != "available":
+            print(f"::warning::{k} is {v['status']}")
 
 
 def run(feed, work, mode, branch="v2-data", vault_remote=None, vault_repo=None, initialize=False, seed=None, session=None, window=60, transport=None, wait=1.0):
@@ -202,33 +277,46 @@ def run(feed, work, mode, branch="v2-data", vault_remote=None, vault_repo=None, 
     def save(tag):
         if mode == "forecast":
             vault.save(private, f"{rid}-{tag}", vb)
+    published = False
     try:
-        made = None
+        made = None; report = {}
         if session:
-            bad = collect(private, store, transport); made = make_snapshot(feed, private, store, now(), session, rid, mode, bad)
+            bad = collect(private, store, transport, now() + timedelta(seconds=60), report); made = make_snapshot(feed, private, store, now(), session, rid, mode, bad, report=report)
         else:
             q = next_slot(window); slot_id = q and f"{q[0]['id']}-{iso(q[1])}"
             if q and not any(r["run_id"] == slot_id for r in read_jsonl(feed / "ledgers/run_health.jsonl")):
-                s, c = q; sleep((c - timedelta(seconds=config("schedule.json")["collection_lead_seconds"]) - now()).total_seconds())
-                bad = collect(private, store, transport); sleep((c - now()).total_seconds() + 1)
-                made = make_snapshot(feed, private, store, c, s["id"], slot_id, mode, bad, c)
+                s, c = q; sleep((c - timedelta(seconds=config("schedule.json")["collection_lead_seconds"]) - now()).total_seconds()); stop_at = c - timedelta(seconds=20)
+                bad = collect(private, store, transport, stop_at, report)
+                if mode == "forecast" and s["id"] == pilot.spec()["issue_slot"] and pilot.anchors_missing_before(private, c.date().isoformat()):
+                    collect_anchors(private, transport, stop_at)  # second chance for yesterday's opening price; received before the cutoff or not used
+                sleep((c - now()).total_seconds() + 1)
+                made = make_snapshot(feed, private, store, c, s["id"], slot_id, mode, bad, c, report)
         if made:
             save("snapshot")  # private rows are safe before anything that depends on them becomes public
-            say(status="published", scores={k: v["condition"] for k, v in made[0]["pillars"].items()}, forecast_rows=made[1], **publish_feed(feed, branch, wait))
+            res = publish_feed(feed, branch, wait); published = True
+            say(status="published", scores={k: v["condition"] for k, v in made[0]["pillars"].items()}, forecast_rows=made[1], **res); step_summary(feed, made[0]["snapshot_id"])
         else:
             say(status="no_slot_due")
-        after = {}
-        if mode == "forecast":
-            after["anchors"] = collect_anchors(private, transport); save("anchors"); after["graded"] = pilot.grade(feed, private)
-        after["missed"] = mark_missed(feed); push(feed, branch, "feed: anchors, grades and health", wait); say(status="done", **after); return 0
+        after, failed = {}, {}
+        if mode == "forecast":  # nothing below can undo or relabel what has been published
+            for name, fn in (("anchors", lambda: collect_anchors(private, transport)), ("graded", lambda: pilot.grade(feed, private))):
+                try:
+                    after[name] = fn()
+                except Exception as e:
+                    failed[name] = type(e).__name__
+                if name == "anchors":
+                    save("anchors")
+            ok = not failed and all(v["status"] == "ok" for v in after.get("anchors", {}).values())
+            publish.health(feed, f"{rid}-after", "after_publication", None, "after_publication_ok" if ok else "after_publication_degraded", {**after, "failed": failed}, made[0]["snapshot_id"] if made else None)
+        after["missed"] = mark_missed(feed); push(feed, branch, "feed: anchors, grades and health", wait); say(status="done", **after, failed=failed); return 0
     except vault.VaultError as e:
         return stop(e.code, e, reset=True)
     except PublishFailed as e:
         say(status="error", code=e.code, detail=str(e)); return 4
-    except Unsafe as e:
+    except (Unsafe, Rewritten) as e:
         discard(); say(status="error", code=e.code, detail=str(e)); return 5
     except Exception as e:
-        return stop("run_failed", f"{type(e).__name__}: {e}", reset=True)
+        return stop("run_failed_after_publication" if published else "run_failed", f"{type(e).__name__}: {e}", reset=True)
 
 
 def main(argv=None):

@@ -1,11 +1,12 @@
-"""Live experiment P1 (spec 2.0.0): anchors, features, forecasts, grading and the cohort report.
+"""Live experiment P1_v2 (spec 2.1.0): anchors, features, forecasts, grading and the cohort report.
 
 Every input is filtered by its receipt time. Forecasts, features and outcomes are append-only."""
 import math
 from datetime import timedelta
 from pathlib import Path
 from . import CODE_VERSION, cal, experiment as X, futures
-from .util import append_jsonl, config, iso, load_json, local_to_utc, now, parse_utc, read_jsonl, rnd
+from .store import registry
+from .util import append_jsonl, config, iso, load_json, local_to_utc, now, parse_utc, read_jsonl, rnd, sha
 
 EXPERIMENT = "P1_v2"
 ROOTS = ("ES", "NQ")
@@ -16,13 +17,13 @@ def spec():
 
 
 # ---- anchors --------------------------------------------------------------
-def anchors_from(rows, cutoff, origins=("live", "reconstructed")):
-    """(contract, session) -> price for anchors received by the cutoff."""
-    c = parse_utc(cutoff)
-    return {(r["contract"], r["date"]): r["price"] for r in rows if r["price"] is not None and r["origin"] in origins and parse_utc(r["received_at"]) <= c}
+def anchors_from(rows, cutoff, origins=("live", "reconstructed"), field="price"):
+    """(contract, session) -> price for anchors received by the cutoff, from the provider this experiment is registered with only."""
+    c = parse_utc(cutoff); prov = spec()["futures_provider"]
+    return {(r["contract"], r["date"]): r[field] for r in rows if r.get("provider", "yahoo") == prov and r["price"] is not None and r["origin"] in origins and parse_utc(r["received_at"]) <= c}
 
 
-def add_anchors(private, contract, bars, received_at, live_from=None):
+def add_anchors(private, contract, bars, received_at, live_from=None, provider="yahoo"):
     """Store one 09:30 anchor per session. Anchors for sessions before the pilot started are 'reconstructed' and never graded."""
     out = []; rec = parse_utc(received_at)
     for d in sorted({b[0][:10] for b in bars}):
@@ -31,7 +32,7 @@ def add_anchors(private, contract, bars, received_at, live_from=None):
         a = futures.pick_anchor([(t, o) for t, o, *_ in bars if t[:10] == d], d)
         if a:
             org = "live" if live_from and d >= live_from else "reconstructed"
-            out.append({"key": f"{contract}:{d}", "contract": contract, "date": d, "at": a["at"], "price": a["price"], "received_at": iso(rec), "origin": org})
+            out.append({"key": f"{contract}:{d}", "contract": contract, "date": d, "at": a["at"], "intended_at": a["intended_at"], "offset_seconds": a["offset_seconds"], "price": a["price"], "provider": provider, "received_at": iso(rec), "origin": org})
     return append_jsonl(Path(private) / "anchors.jsonl", out, "key")
 
 
@@ -48,6 +49,12 @@ def wanted_contracts(root, today, have):
                 out.append(p)
             break
     return out
+
+
+def anchors_missing_before(private, d):
+    """Roots whose previous session has no stored anchor, so a pre-open run should try once more before its cutoff."""
+    A = anchors_from(read_jsonl(Path(private) / "anchors.jsonl"), now()); y = cal.shift(d, -1)
+    return [r for r in ROOTS if (cal.active_contract(r, config("futures.json")["roots"][r], y)["contract"], y) not in A]
 
 
 def linked_returns(root, session, n, A):
@@ -111,28 +118,73 @@ def training_table(private, root, d, cutoff, current=None):
     return out + ([dict(current, idx=i0, matured=i0 + 5, y=None)] if current else [])
 
 
+PRIVATE_FIT = ("log_vix", "raw_vix", "raw_move", "raw_hy_oas", "raw_ig_oas")  # training means and SDs of licensed inputs are never published
+
+
+def fit_id(root, m, f):
+    """The digest keeps two fits apart if a late anchor changes a refit that is still in force."""
+    return f"{EXPERIMENT}-{root}-{m}-{f['fit_session']}-{sha([[rnd(x, 8) for x in f['coefficients']], rnd(f['intercept'], 8)], 8)}"
+
+
+def fit_rows(root, sp, fits):
+    """(public, private) records of the fits in force. Standardized coefficients are public; moments of licensed inputs are not."""
+    pub, prv = [], []
+    for m, f in fits.items():
+        k = {"fit_id": fit_id(root, m, f), "experiment": EXPERIMENT, "experiment_spec_version": config("experiment.json")["spec_version"], "instrument": root, "model": m, "model_version": CODE_VERSION, "fit_session": f["fit_session"],
+             "training_first_session": f["training_first_session"], "training_last_session": f["training_last_session"], "training_rows": f["rows"], "alpha": sp["fit"]["alpha"], "columns": f["columns"], "intercept": rnd(f["intercept"], 10), "standardized_coefficients": [rnd(x, 10) for x in f["coefficients"]]}
+        mean, sd = ([rnd(x, 10) for x in f[z]] if f[z] is not None else [] for z in ("means", "sds")); lock = [c.startswith(PRIVATE_FIT) for c in f["columns"]]
+        prv.append(dict(k, training_means=mean, training_sds=sd))
+        pub.append(dict(k, training_means=[None if x else v for x, v in zip(lock, mean)], training_sds=[None if x else v for x, v in zip(lock, sd)], withheld_columns=[c for x, c in zip(lock, f["columns"]) if x]))
+    return pub, prv
+
+
 def issue(feed, private, snap, recorded_at=None):
-    """Append one row per instrument and model. A model without enough history, or without its inputs, is null with a reason."""
-    sp = spec(); d = snap["information_cutoff"][:10]; t = parse_utc(recorded_at) if recorded_at else now(); cut = parse_utc(snap["information_cutoff"])
+    """Append one row per instrument and model. A model without enough history, or without its inputs, is null with a reason.
+
+    Rows are written before the snapshot is first pushed. A snapshot that already has a receipt can never gain a forecast."""
+    sp = spec(); d = snap["information_cutoff"][:10]; t = parse_utc(recorded_at) if recorded_at else now(); cut = parse_utc(snap["information_cutoff"]); xs = config("experiment.json")["spec_version"]
     if snap["session"] != sp["issue_slot"] or snap["mode"] != "live":
         return 0
     if t >= futures.anchor_time(d):
         return 0  # too late to be a forecast; the grader and report show the session as missed
-    A = anchors_from(read_jsonl(Path(private) / "anchors.jsonl"), cut); P = snap["pillars"]; raw = {f"raw_{c['feature']}": c["raw_value"] for p in P.values() for c in p["components"]}; out = []
-    need = sp["fit"]["min_training"]
+    if any(r["snapshot_id"] == snap["snapshot_id"] for r in read_jsonl(Path(feed) / "ledgers/receipts.jsonl")):
+        return 0  # already confirmed without this forecast; adding one now would be retrospective
+    P = snap["pillars"]; raw = {f"raw_{c['feature']}": c["raw_value"] for p in P.values() for c in p["components"]}; out = []; need = sp["fit"]["min_training"]; prov = config("futures.json")["provider"]
     for root in ROOTS:
-        k = cal.active_contract(root, config("futures.json")["roots"][root], d)
-        row = {"key": f"{EXPERIMENT}:{root}:{d}", "experiment": EXPERIMENT, "root": root, "date": d, "information_cutoff": snap["information_cutoff"], "recorded_at": iso(t), "snapshot_id": snap["snapshot_id"],
-               **baseline_features(root, d, A, raw.get("raw_vix_level")), "avg": snap["composites"]["four_pillar_average"], **{x: p["condition"] for x, p in P.items()}, **raw}
-        append_jsonl(Path(private) / "features.jsonl", [row], "key")
-        w = X.walk_forward(training_table(private, root, d, cut, row), sorted(raw), sp)[-1]
+        k = cal.active_contract(root, config("futures.json")["roots"][root], d); w, row, blocked = None, {}, None
+        if prov != sp["futures_provider"]:
+            blocked = f"futures_provider_not_registered_for_{EXPERIMENT}:{prov}"
+        else:
+            try:
+                A = anchors_from(read_jsonl(Path(private) / "anchors.jsonl"), cut)
+                row = {"key": f"{EXPERIMENT}:{root}:{d}", "experiment": EXPERIMENT, "root": root, "date": d, "information_cutoff": snap["information_cutoff"], "recorded_at": iso(t), "snapshot_id": snap["snapshot_id"],
+                       **baseline_features(root, d, A, raw.get("raw_vix_level")), "avg": snap["composites"]["four_pillar_average"], **{x: p["condition"] for x, p in P.items()}, **raw}
+                append_jsonl(Path(private) / "features.jsonl", [row], "key")
+                w = X.walk_forward(training_table(private, root, d, cut, row), sorted(raw), sp)[-1]
+                pub, prv = fit_rows(root, sp, w["fits"]); append_jsonl(Path(private) / "model_fits.jsonl", prv, "fit_id"); append_jsonl(Path(feed) / "ledgers/model_fits.jsonl", pub, "fit_id")
+            except Exception as e:  # a modelling fault is recorded as a null forecast; the macro snapshot still goes out
+                w, blocked = None, f"forecast_generation_failed:{type(e).__name__}"
         for m in X.MODELS:
-            q, n = w["pred"].get(m), w["training_rows"][m]; lim = need.get(m, need["others"])
-            gaps = [c for c in X.columns(m, sorted(raw)) if row.get(c) is None]
+            q = w["pred"].get(m) if w else None; n = w["training_rows"][m] if w else None; lim = need.get(m, need["others"]); f = w["fits"].get(m) if w else None
+            if q is not None and not math.isfinite(q):
+                q, blocked = None, "forecast_generation_failed:non_finite_prediction"
+            gaps = [c for c in X.columns(m, sorted(raw)) if row.get(c) is None] if w else []; why = row.get("window_reasons", {})
             out.append({"forecast_id": f"{EXPERIMENT}-{root}-5-{d}-{m}", "experiment": EXPERIMENT, "snapshot_id": snap["snapshot_id"], "issued_at": iso(t), "information_cutoff": snap["information_cutoff"], "instrument": root, "contract": k["contract"], "horizon_sessions": 5,
                         "target": "log_realized_vol_5_sessions", "model": m, "model_version": CODE_VERSION, "prediction": rnd(q, 8), "eligible_training_rows": n, "training_rows_needed": lim,
-                        "null_reason": None if q is not None else f"insufficient_training_history:{n}_of_{lim}" if n < lim else "input_unavailable:" + ",".join(gaps), "first_anchor_session": d, "matures_session": cal.shift(d, 5)})
+                        "null_reason": None if q is not None else blocked or (f"insufficient_training_history:{n}_of_{lim}" if n < lim else "input_unavailable:" + ",".join(gaps)), "first_anchor_session": d, "matures_session": cal.shift(d, 5),
+                        # added in interface 2.1.0
+                        "experiment_spec_version": xs, "config_hash": snap["config_hash"], "pillar_config_version": snap["pillar_config_version"], "futures_provider": prov, "fit_id": fit_id(root, m, f) if f and q is not None else None,
+                        "training_first_session": f["training_first_session"] if f and q is not None else None, "training_last_session": f["training_last_session"] if f and q is not None else None, "unavailable_inputs": gaps, "unavailable_input_reasons": {c: why[c]["reason"] for c in gaps if c in why and why[c]["reason"]}})
     return append_jsonl(Path(feed) / "ledgers/forecasts.jsonl", out, "forecast_id")
+
+
+def forecast_summary(feed, sid):
+    """What was recorded for one snapshot: how many rows, how many real predictions, and every reason for a null."""
+    r = [f for f in read_jsonl(Path(feed) / "ledgers/forecasts.jsonl") if f["snapshot_id"] == sid]; why = {}
+    for f in r:
+        if f["null_reason"]:
+            why[f["null_reason"]] = why.get(f["null_reason"], 0) + 1
+    return {"rows": len(r), "with_prediction": sum(f["prediction"] is not None for f in r), "null_reasons": why}
 
 
 # ---- grading --------------------------------------------------------------
@@ -142,7 +194,7 @@ def available_times(feed):
 
 def grade(feed, private, at=None):
     """Append outcomes for matured forecasts. Eligible only if the receipt was available before 09:30 ET, not merely pushed."""
-    t = parse_utc(at) if at else now(); feed = Path(feed); av = available_times(feed); A = anchors_from(read_jsonl(Path(private) / "anchors.jsonl"), t, ("live",)); out = []
+    t = parse_utc(at) if at else now(); feed = Path(feed); av = available_times(feed); AR = read_jsonl(Path(private) / "anchors.jsonl"); A = anchors_from(AR, t, ("live",)); at_ = anchors_from([r for r in AR if r.get("at")], t, ("live",), "at"); out = []
     done = {o["forecast_id"] for o in read_jsonl(feed / "ledgers/outcomes.jsonl")}
     for f in read_jsonl(feed / "ledgers/forecasts.jsonl"):
         m = f["matures_session"]
@@ -157,8 +209,9 @@ def grade(feed, private, at=None):
             if t < futures.anchor_time(cal.shift(m, 3)):
                 continue  # give anchor collection three sessions to arrive before declaring it unscorable
             out.append(dict(base, status="unscorable", reason=why)); continue
-        y = math.log(max(v, 1e-5)); p = f["prediction"]
-        out.append(dict(base, status="graded" if p is not None else "no_prediction", reason=f["null_reason"], outcome=rnd(y, 8), contracts=used, squared_error=rnd((p - y) ** 2, 8) if p is not None else None))
+        y = math.log(max(v, 1e-5)); p = f["prediction"]; days = [f["first_anchor_session"]] + [cal.shift(f["first_anchor_session"], i) for i in range(1, 6)]
+        seg = [{"contract": c, "from": at_.get((c, x)), "to": at_.get((c, z))} for c, x, z in zip(used, days, days[1:])]  # the times actually observed, so a late opening trade is visible
+        out.append(dict(base, status="graded" if p is not None else "no_prediction", reason=f["null_reason"], outcome=rnd(y, 8), contracts=used, provider=spec()["futures_provider"], observed_anchor_times=seg, squared_error=rnd((p - y) ** 2, 8) if p is not None else None))
     return append_jsonl(feed / "ledgers/outcomes.jsonl", out, "forecast_id")
 
 

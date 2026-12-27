@@ -71,6 +71,8 @@ class Vendor:
             if src == "fiscaldata_dts":
                 return json.dumps({"data": [{"record_date": p, "account_type": "Treasury General Account (TGA) Closing Balance", "open_today_bal": str(v), "close_today_bal": "null"} for p, v in pts]}), at
             return json.dumps({"repo": {"operations": [{"operationType": "Repo", "operationDate": p, "totalAmtAccepted": 0, "auctionStatus": "Results"} for p, _ in pts]}}), at
+        if key == "VIX_FALLBACK":
+            return "observation_date,VIXCLS\n" + "".join(f"{p},{v}\n" for p, v in FULL["VIX"].items() if cal.release_time(p, reg["VIX"]["release"]) <= t and p >= "2024-01-01"), at
         if key.startswith("TREASURY"):
             out = []
             for i in range(-6, 8):

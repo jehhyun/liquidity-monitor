@@ -2,6 +2,7 @@
 from datetime import timedelta
 from . import CODE_VERSION, SCHEMA_VERSION, cal, events, flows, futures
 from .pillars import Engine
+from .store import counts
 from .util import ROOT, config, config_hash, iso, load_json, now, parse_utc, rnd, sha
 
 
@@ -88,12 +89,34 @@ def quality(s):
     ps = s["pillars"]; null = [k for k, p in ps.items() if p["condition"] is None]
     st = {k: [o["series_id"] for o in s["observations"] if o["freshness"] == k] for k in ("delayed", "stale", "missing")}
     fl = s["flows"]["evidence"]; bad = [f"{k}_{v['status']}" for k, v in fl.items() if v["status"] != "current"]
-    q = [f["root"] for f in s["futures"] if f["null_reason"]]
+    fs = {f["root"]: futures.quote_status(f, s["information_cutoff"])["status"] for f in s["futures"]}; q = [k for k, v in fs.items() if v == "missing"]; old = [k for k, v in fs.items() if v == "stale"]
     sec = {"pillars": "unusable" if len(null) == 4 else "degraded" if null or st["stale"] or st["missing"] else "ok",
-           "flows": "unusable" if fl["treasury_announced"]["status"] in ("missing", "empty") else "degraded" if bad else "ok", "futures": "unusable" if len(q) == len(s["futures"]) else "degraded" if q else "ok"}
+           "flows": "unusable" if fl["treasury_announced"]["status"] in ("missing", "empty") else "degraded" if bad else "ok", "futures": "unusable" if len(q) == len(s["futures"]) else "degraded" if q or old else "ok"}
     level = "unusable" if sec["pillars"] == "unusable" else "degraded" if any(v != "ok" for v in sec.values()) else "ok"
-    return {"level": level, "sections": sec, "reasons": [f"pillar_null:{k}" for k in null] + [f"series_{k}:{x}" for k in ("stale", "missing") for x in st[k]] + bad + [f"futures_missing:{x}" for x in q],
+    return {"level": level, "sections": sec, "reasons": [f"pillar_null:{k}" for k in null] + [f"series_{k}:{x}" for k in ("stale", "missing") for x in st[k]] + bad + [f"futures_missing:{x}" for x in q] + [f"futures_stale:{x}" for x in old],
             "pillars_available": 4 - len(null), "pillars_null": null, "delayed_series": st["delayed"], "stale_series": st["stale"], "missing_series": st["missing"]}
+
+
+def input_quality(snap, store, report=None, stages=None, forecasts=None):
+    """One public row per snapshot: is each kind of input available, and did this run collect it? Contains no licensed value.
+
+    It sits beside the snapshot, not inside it, so snapshots still satisfy the original 2.0.0 schema."""
+    report = report or {}; obs = {o["series_id"]: o for o in snap["observations"]}; reg = store.reg; rank = ["available", "delayed", "stale", "missing"]; groups = {}
+    for g in ("macro", "credit_spreads", "vix", "move"):
+        ser = {}
+        for sid, s in reg.items():
+            if s["input_group"] != g or sid not in obs:
+                continue
+            o, r = obs[sid], report.get(sid, {})
+            ser[sid] = {"status": {"current": "available"}.get(o["freshness"], o["freshness"]), "latest_period": o["period"], "expected_period": o["expected_period"], "source": o["source"], "collected_this_run": r.get("status") == "ok" if r else None,
+                        "fallback_used": r.get("fallback"), "error": r.get("error") or r.get("primary_error"), "values_revised_this_run": r.get("revised"), "rows_outside_series_calendar": sum(not counts(s, x["period"]) for x in store.rows(sid))}
+        groups[g] = {"status": max((v["status"] for v in ser.values()), key=rank.index), "series": ser}
+    cfg = config("futures.json"); fr = {}
+    for f in snap["futures"]:
+        fr[f["root"]] = {**futures.quote_status(f, snap["information_cutoff"]), "contract": f["contract"], "traded_at": f["traded_at"], "error": report.get(f"FUTURES_{f['root']}", {}).get("error")}
+    st = [v["status"] for v in fr.values()]
+    groups["futures_prices"] = {"status": "available" if set(st) == {"available"} else "missing" if set(st) == {"missing"} else "partial" if "missing" in st else "stale", "provider": cfg["provider"], "roots": fr}
+    return {"snapshot_id": snap["snapshot_id"], "information_cutoff": snap["information_cutoff"], "groups": groups, "stages": stages or {}, "forecasts": forecasts}
 
 
 def redact(s):

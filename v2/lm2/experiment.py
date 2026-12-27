@@ -34,8 +34,8 @@ def walk_forward(rows, raw, spec, models=MODELS):
 
     rows: dicts with features, y (log target or None), idx (session index), matured (session index when y is known).
     A label is used only if it matured strictly before the refit session. Each model keeps its own refit clock.
-    Output rows carry pred, and training_rows: the eligible count behind each model's current fit."""
-    rows = sorted(rows, key=lambda r: r["idx"]); f = spec["fit"]; mt = f["min_training"]; par, since, cnt = {}, {}, {}; out = []
+    Output rows carry pred, training_rows (the eligible count behind each model's current fit) and fits, which describes that fit."""
+    rows = sorted(rows, key=lambda r: r["idx"]); f = spec["fit"]; mt = f["min_training"]; par, since, cnt, info = {}, {}, {}, {}; out = []
     for r in rows:
         ready = {}
         for m in models:
@@ -45,8 +45,9 @@ def walk_forward(rows, raw, spec, models=MODELS):
                 cnt[m] = len(tr)
                 if len(tr) >= mt.get(m, mt["others"]):
                     par[m] = (c, fit(np.array([[t[k] for k in c] for t in tr], float).reshape(len(tr), len(c)), np.array([t["y"] for t in tr], float), f["alpha"])); since[m] = r["idx"]
+                    info[m] = {"fit_session": r["date"], "training_first_session": tr[0]["date"], "training_last_session": tr[-1]["date"], "rows": len(tr), "columns": c, "means": par[m][1][0], "sds": par[m][1][1], "coefficients": par[m][1][2], "intercept": par[m][1][3]}
             ready[m] = cnt[m]
-        out.append(dict(idx=r["idx"], date=r["date"], y=r["y"], training_rows=ready,
+        out.append(dict(idx=r["idx"], date=r["date"], y=r["y"], training_rows=ready, fits=dict(info),
                         pred={m: float(predict(p, np.array([[r[k] for k in c]], float).reshape(1, len(c)))[0]) for m, (c, p) in par.items() if eligible(r, c)}))
     return out
 

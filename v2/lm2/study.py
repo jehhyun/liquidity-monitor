@@ -5,11 +5,11 @@ import argparse, json, math
 from . import cal, frozen_r1 as X
 from .pillars import Engine
 from .store import Store
-from .util import config, local_to_utc
+from .util import local_to_utc
 
 
 def dataset(store, closes, cutoff):
-    e = Engine(store, cutoff); days = [d for d in cal.sessions() if d in closes]; px = [closes[d] for d in days]; ret = [None] + [math.log(b / a) for a, b in zip(px, px[1:])]
+    e = Engine(store, cutoff, cfg=X.PILLARS); days = [d for d in cal.sessions() if d in closes]; px = [closes[d] for d in days]; ret = [None] + [math.log(b / a) for a, b in zip(px, px[1:])]
     vix = e.series["vix_level"]; feats = sorted(e.series); rows = []
     for i, d in enumerate(days):
         c = local_to_utc(d, "09:20", "America/New_York"); s = {k: v["score"] for k, v in e.scores_at(c).items()}
@@ -26,7 +26,7 @@ def dataset(store, closes, cutoff):
 
 def main():
     p = argparse.ArgumentParser(); [p.add_argument(x, required=True) for x in ("--private", "--prices", "--cutoff", "--out")]; a = p.parse_args()
-    spec = X.FROZEN_SPEC; assert config("pillars.json")["calc_version"] == spec["pillar_calc_version"], "R1 needs the original pillar rules"; prices = json.load(open(a.prices)); out = {"experiment": "R1_reconstructed", "spec_version": spec["spec_version"], "cutoff": a.cutoff, "instruments": {}}
+    spec = X.FROZEN_SPEC; assert X.PILLARS["calc_version"] == spec["pillar_calc_version"], "R1 needs the original pillar rules"; prices = json.load(open(a.prices)); out = {"experiment": "R1_reconstructed", "spec_version": spec["spec_version"], "cutoff": a.cutoff, "instruments": {}}
     for name, key in (("SPX", "^GSPC"), ("NDX", "^NDX")):
         rows, raw = dataset(Store(a.private + "/observations"), dict(prices[key]), a.cutoff); pr = X.walk_forward(rows, raw, spec); full = [q for q in pr if q["y"] is not None and len(q["pred"]) == 6]
         drop = lambda lo, hi: [q for q in full if not lo <= q["date"] <= hi]

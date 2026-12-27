@@ -2,7 +2,7 @@
 import bisect, math
 from datetime import date
 from . import cal
-from .store import known_at
+from .store import counts, known_at
 from .util import config, iso, parse_utc, rnd
 
 BASIS = {"as_known": "same formula recomputed at the same New York clock time on earlier sessions, using only vintages known at each of those times. History collected at the first run uses modelled release times",
@@ -192,9 +192,13 @@ class Engine:
         self.cutoff = parse_utc(cutoff)
         self.store = store
         need = sorted({s for p in self.cfg["pillars"].values() for f in p["features"] for s in f["series"]} | set(self.cfg["separate_indicators"]))
-        self.data = {s: store.as_of(s, self.cutoff) for s in need}
+        # calc 1.1.0: each series counts only the dates in its own calendar. 1.0.0 (R1) counted every row
+        keep = (lambda s, rows: [r for r in rows if counts(store.reg[s], r["period"])]) if self.cfg.get("sampling") else (lambda s, rows: rows)
+        every = {s: store.as_of(s, self.cutoff) for s in need}
+        self.data = {s: keep(s, every[s]) for s in need}
+        self.not_counted = {s: len(every[s]) - len(self.data[s]) for s in need}
         self.fresh = {s: store.freshness(s, self.cutoff, self.data[s]) for s in need}
-        rows = {s: store.vintages(s, self.cutoff) for s in need}
+        rows = {s: keep(s, store.vintages(s, self.cutoff)) for s in need}
         self.series = {f["id"]: Vintaged(f, rows, basis) for p in self.cfg["pillars"].values() for f in p["features"]}
 
     def issued_score(self, pillar, today, m):

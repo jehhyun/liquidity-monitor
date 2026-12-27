@@ -1,5 +1,5 @@
 {
-  "spec_version": "2.0.0",
+  "spec_version": "2.1.0",
   "frozen_on": "2026-12-26",
   "frozen_before_results": true,
   "P1_primary": {
@@ -52,7 +52,9 @@
       "trailing_windows": "Roll-linked returns inside one contract, ending at the session before the forecast. At most one missing session in ten, bridged inside the same contract",
       "drawdown_40s_v1": "Last roll-linked level divided by its highest level over 41 consecutive session anchors, minus 1"
     },
-    "earliest_first_fitted_forecast": "Session 132 of an unbroken cold start: 126 outcomes, each needing five more sessions"
+    "earliest_first_fitted_forecast": "Session 132 of an unbroken cold start: 126 outcomes, each needing five more sessions",
+    "futures_provider": "yahoo",
+    "futures_provider_note": "Labels, features and grades use this provider only. Any other source needs a new experiment id and its own evaluation period. Outcomes computed by the Futures Project are never an input"
   },
   "R1_reconstructed": {
     "title": "Reconstructed daily study on index closes",
@@ -94,5 +96,30 @@
       "Roll fallback to the next contract, same contract at both ends"
     ],
     "R1_reconstructed": "unchanged; reproduced by frozen_r1.py"
+  },
+  "revision_2_1_0": {
+    "supersedes": "2.0.0",
+    "before_first_eligible_session": true,
+    "forecasts_issued_under_2_0_0": 0,
+    "reason": "Futures Project integration work order, 27 December 2026",
+    "unchanged": [
+      "target",
+      "anchor rule",
+      "models and their inputs",
+      "ridge penalty",
+      "refit interval",
+      "minimum training",
+      "roll rule",
+      "loss",
+      "bootstrap",
+      "comparisons",
+      "pillar weights and transforms"
+    ],
+    "changes": [
+      "Pillar inputs use calculation 1.1.0: each daily series counts only dates in its own calendar",
+      "The futures provider is named and locked",
+      "A pre-open run retries a missing previous-session anchor before its cutoff",
+      "Records gained descriptive fields; no field changed meaning"
+    ]
   }
 }

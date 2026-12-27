@@ -12,8 +12,24 @@ def _cal(name):
     return xc.get_calendar(name, start="2003-01-02")
 
 
+def fed_holidays(y):
+    """Federal Reserve Bank holidays. A Sunday holiday moves to Monday. A Saturday holiday is not observed on Friday."""
+    nth = lambda m, wd, n: date(y, m, 1) + timedelta((wd - date(y, m, 1).weekday()) % 7 + 7 * (n - 1))
+    may = date(y, 5, 31); fixed = [date(y, 1, 1), date(y, 7, 4), date(y, 11, 11), date(y, 12, 25)] + ([date(y, 6, 19)] if y >= 2022 else [])
+    return {nth(1, 0, 3), nth(2, 0, 3), may - timedelta(may.weekday()), nth(9, 0, 1), nth(10, 0, 2), nth(11, 3, 4)} | {d + timedelta(1) if d.weekday() == 6 else d for d in fixed}
+
+
 @lru_cache(None)
 def sessions(name="XNYS"):
+    """ISO dates of every session. Exchange codes come from exchange_calendars. FED is the Federal Reserve business-day calendar."""
+    if name == "FED":
+        end = date.fromisoformat(sessions("XNYS")[-1]); d, out = date(2003, 1, 2), []
+        hol = {h for y in range(2003, end.year + 1) for h in fed_holidays(y)}
+        while d <= end:
+            if d.weekday() < 5 and d not in hol:
+                out.append(d.isoformat())
+            d += timedelta(1)
+        return out
     return [d.strftime("%Y-%m-%d") for d in _cal(name).sessions]
 
 
@@ -61,10 +77,11 @@ def release_time(period, rule):
     o = rule.get("overrides", {}).get(period)
     if o:
         return local_to_utc(o[:10], o[11:16], rule["tz"])
+    c = rule.get("calendar", "XNYS")
     if rule["rule"] == "session_lag":
-        d = period if rule["lag"] == 0 else shift(period, rule["lag"])
+        d = period if rule["lag"] == 0 else shift(period, rule["lag"], c)
     elif rule["rule"] == "day_lag":
-        d = on_or_after((date.fromisoformat(period) + timedelta(days=rule["lag"])).isoformat())
+        d = on_or_after((date.fromisoformat(period) + timedelta(days=rule["lag"])).isoformat(), c)
     else:
         raise ValueError(rule["rule"])
     return local_to_utc(d, rule["time"], rule["tz"])
