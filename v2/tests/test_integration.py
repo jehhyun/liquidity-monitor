@@ -286,6 +286,39 @@ def test_step_summary_shows_failures(world, tmp_path, monkeypatch, capsys):
     t = (tmp_path / "s.md").read_text(); assert "| futures_prices | missing |" in t and "| futures_price_collection | failed |" in t and "::warning::futures_prices is missing" in capsys.readouterr().out
 
 
+def test_manual_run_that_misses_its_slot_is_red_and_says_when_to_retry(world, tmp_path, monkeypatch, capsys):
+    """28 December 2026: a next_slot run started two minutes after the cutoff did nothing and was green."""
+    assert world.go(PRE, initialize=True)[0] == 0; monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "s.md"))
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule"); assert world.go("2027-01-05T14:22:00Z")[0] == 0 and "::error::" not in capsys.readouterr().out
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch"); n = len(snaps(world)); assert world.go("2027-01-05T14:22:00Z")[0] == 6 and len(snaps(world)) == n
+    o = capsys.readouterr().out; assert "::error::Nothing was collected" in o and "Next cutoff: 2027-01-05T21:30:00Z" in o and "2027-01-05T20:35:00Z" in o and "no snapshot" in (tmp_path / "s.md").read_text()
+    assert world.go("2027-01-05T20:45:00Z")[0] == 0
+
+
+def test_schedule_covers_every_session_of_2027_twice(monkeypatch):
+    """Every cutoff has two starts 35 to 60 minutes before it, in summer and winter time and on early closes. No other start finds work."""
+    import yaml
+    from datetime import timedelta
+    from .simvendor import Clock
+    w = yaml.safe_load((job.ROOT / "deploy/lm2-schedule.yml").read_text()); crons = [c["cron"].split() for c in w.get("on", w.get(True))["schedule"]]; starts, found = [], {}
+    d = date(2027, 1, 1)
+    while d.year == 2027 and d <= date(2027, 11, 30):
+        if d.weekday() < 5:
+            starts += [f"{d}T{int(h):02d}:{m}:30Z" for c in crons for h in c[1].split(",") for m in c[0].split(",")]
+        d += timedelta(1)
+    for t in starts:
+        monkeypatch.setattr(util, "CLOCK", Clock(t)); q = job.next_slot(60)
+        if q:
+            found.setdefault((q[0]["id"], util.iso(q[1])), []).append((q[1] - parse_utc(t)).total_seconds() / 60)
+    want = {(s["id"], util.iso(cal.slot_cutoff(s, x))) for s in config("schedule.json")["slots"] if s["active"] for x in cal.sessions() if "2027-01-01" <= x <= "2027-11-30"}
+    assert set(found) == want and all(len(v) >= 2 and max(v) > 35 for v in found.values())
+
+
+def test_spare_scheduled_start_changes_nothing(world, monkeypatch):
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule"); assert world.go(PRE, initialize=True)[0] == 0; a, b = g(world.pub, "rev-parse", "v2-data"), g(world.vlt, "rev-parse", "main")
+    assert world.go("2027-01-04T14:20:50Z")[0] == 0 and world.go("2027-01-04T14:25:00Z")[0] == 0 and (g(world.pub, "rev-parse", "v2-data"), g(world.vlt, "rev-parse", "main")) == (a, b)
+
+
 # ---- reproducibility ------------------------------------------------------
 def test_specification_matches_the_code():
     r = subprocess.run([sys.executable, "-m", "v2.spec.build", "--check"], cwd=job.ROOT.parent, capture_output=True, text=True); assert r.returncode == 0, r.stdout + r.stderr

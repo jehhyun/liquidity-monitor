@@ -13,7 +13,7 @@ LM2 is a deterministic, point-in-time data feed that runs beside the v1 dashboar
 | `v2/spec/` | Machine-readable model specification, test vectors, independent implementation |
 | `v2/frozen/` | Original pillar rules, used only to reproduce R1 |
 | `v2/tests/` | Tests |
-| `v2/deploy/` | Manual workflow (installed) and separate schedule (**not installed**) |
+| `v2/deploy/` | Manual workflow and separate schedule. Installed copies are in `.github/workflows/` |
 | `v2/docs/` | Deployment, architecture, report, methodology, data dictionary, interface, Yahoo limitations, change log |
 | `docs/v2/` | Research page and JSON Schema (GitHub Pages) |
 | `v2-data` branch, `feed/` | Published data |

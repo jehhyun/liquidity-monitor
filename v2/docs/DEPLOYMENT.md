@@ -39,7 +39,7 @@ In Actions, open **LM2 run** and choose Run workflow. Keep `feed_branch` as `lm2
 | B. First private save | manual | forecast | **yes** | Green. The log says `initialized: true` |
 | C. Second clean machine | manual | forecast | no | Green. `initialized: false` and a higher version than B |
 | D. Refusal | manual | forecast | **yes** | **Red**, with `vault_already_initialized` |
-| E. Real timing | next_slot | forecast | no | Start at 14:40 Berlin time on a US trading day. Finishes just after 15:20 |
+| E. Real timing | next_slot | forecast | no | Start at 14:40 Berlin time on a US trading day, and no later than 15:10. Finishes just after 15:20 |
 
 **Green is not proof.** After each test, check the published data:
 
@@ -51,20 +51,16 @@ This needs Python and the packages in `v2/requirements.txt`. Claude can run it i
 
 Between 14 March and 28 March 2027, and in the week around 1 November, start test E one hour earlier. US and European clocks change on different dates.
 
-## 4. Authorize the schedule
+## 4. The schedule
 
-Only after A to E pass:
+Authorized by Jae on 28 December 2026. It needs `.github/workflows/lm2-schedule.yml` on `main` and the variable `LM2_MODE` set to `forecast`. It publishes to `v2-data`.
 
-```powershell
-cd "$HOME\OneDrive\Documents\Liquidity Monitor\v2_local\repo"
-git pull
-copy v2\deploy\lm2-schedule.yml .github\workflows\
-git add .github
-git commit -m "Start LM2 schedule"
-git push origin main
-```
+| Run | Berlin time, normally | Contents |
+|---|---|---|
+| Before the open | 15:20 | Snapshot and forecasts |
+| After the close | 22:30 (19:30 on early closes) | Snapshot, opening prices, grading |
 
-Then add the variable `LM2_MODE` with the value `forecast`. The 60-session cohort starts with the first pre-open snapshot available before 09:30 ET.
+In the weeks when US and European clocks differ (14 to 27 March and 31 October to 6 November 2027), both are one hour earlier. The 60-session count starts with the first pre-open snapshot available before 09:30 New York.
 
 ## Stop or roll back
 

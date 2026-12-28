@@ -1,5 +1,16 @@
 # LM2 change log
 
+## Schedule installed (28 December 2026). No number changes
+
+Authorized by Jae before test E had passed: its first attempt started after the cutoff. The first scheduled pre-open run therefore also serves as the timing test. The 60-session count starts only with a snapshot available before 09:30 New York.
+
+- Two starts per slot instead of one, because GitHub can start jobs late. A spare start changes nothing.
+- Tested against every 2027 session to 30 November: daylight saving, holidays and early closes.
+
+## A manual run that collects nothing is now red (28 December 2026). No number changes
+
+A `next_slot` run started at 15:22 Berlin time, after the 15:20 cutoff. It correctly collected nothing, but finished green. It now fails with the next cutoff and the times to start. Scheduled runs are unaffected.
+
 ## Storage login fix (27 December 2026). No version change; no number changes
 
 The first live run in forecast mode stopped with `vault_unreachable_or_bad_credentials`. It ran Git from inside GitHub's checkout, which holds the workflow's own login, and Git sent that instead of the vault token. The owner's token was correct.

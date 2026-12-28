@@ -223,6 +223,19 @@ def collect_anchors(private, transport, deadline=None):
     return rep
 
 
+def nothing_to_do():
+    """Explain a next_slot run that found no cutoff to wait for, and say when to start the next one."""
+    t = now(); c = min((c for s in config("schedule.json")["slots"] if s["active"] for k in range(8) for c in [cal.slot_cutoff(s, (t + timedelta(days=k)).date().isoformat())] if c and c > t), default=None)
+    w = {"next_cutoff": iso(c), "start_between": [iso(c - timedelta(minutes=55)), iso(c - timedelta(minutes=10))]} if c else {}
+    m = f"Nothing was collected. No scheduled cutoff falls within the next 60 minutes, or it was already recorded. Next cutoff: {iso(c)}. Start the run between {w['start_between'][0]} and {w['start_between'][1]} (UTC)." if c else "Nothing was collected and no future cutoff was found."
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        print(f"::error::{m}")
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as h:
+            h.write(f"## LM2: no snapshot\n\n{m}\n")
+    return w
+
+
 def step_summary(feed, sid):
     """A plain result table on the GitHub run page. A green run is not proof that data arrived; this table is."""
     p = os.environ.get("GITHUB_STEP_SUMMARY")
@@ -297,9 +310,9 @@ def run(feed, work, mode, branch="v2-data", vault_remote=None, vault_repo=None, 
             res = publish_feed(feed, branch, wait); published = True
             say(status="published", scores={k: v["condition"] for k, v in made[0]["pillars"].items()}, forecast_rows=made[1], **res); step_summary(feed, made[0]["snapshot_id"])
         else:
-            say(status="no_slot_due")
+            say(status="no_slot_due", **nothing_to_do())
         after, failed = {}, {}
-        if mode == "forecast":  # nothing below can undo or relabel what has been published
+        if mode == "forecast" and (made or os.environ.get("GITHUB_EVENT_NAME") != "schedule"):  # a spare scheduled start has nothing to add. Nothing below can undo or relabel what has been published
             for name, fn in (("anchors", lambda: collect_anchors(private, transport)), ("graded", lambda: pilot.grade(feed, private))):
                 try:
                     after[name] = fn()
@@ -309,7 +322,8 @@ def run(feed, work, mode, branch="v2-data", vault_remote=None, vault_repo=None, 
                     save("anchors")
             ok = not failed and all(v["status"] in ("ok", "expired") for v in after.get("anchors", {}).values())
             publish.health(feed, f"{rid}-after", "after_publication", None, "after_publication_ok" if ok else "after_publication_degraded", {**after, "failed": failed}, made[0]["snapshot_id"] if made else None)
-        after["missed"] = mark_missed(feed); push(feed, branch, "feed: anchors, grades and health", wait); say(status="done", **after, failed=failed); return 0
+        after["missed"] = mark_missed(feed); push(feed, branch, "feed: anchors, grades and health", wait); say(status="done", **after, failed=failed)
+        return 6 if not made and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" else 0  # a person asked for a snapshot and did not get one. Scheduled pairs normally include one idle run
     except vault.VaultError as e:
         return stop(e.code, e, reset=True)
     except PublishFailed as e:

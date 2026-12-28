@@ -1,0 +1,16 @@
+# Runs LM2 on US trading days. Installed at .github/workflows/lm2-schedule.yml with Jae's authorization, 28 December 2026.
+# To stop it: set the repository variable LM2_MODE to off, or delete the installed file.
+name: LM2 schedule
+on:
+  schedule: # Times are UTC. Each job starts early and waits for its exact cutoff. Two hours cover summer and winter time.
+    # Two starts per slot, because GitHub can start a job late. The second does nothing if the first has done the work.
+    # Weekends and NYSE holidays are skipped by the calendar inside LM2.
+    - cron: "23,41 12,13 * * 1-5"  # before the NYSE open: cutoff 09:20 New York
+    - cron: "33,51 19,20 * * 1-5"  # after the close: cutoff 16:30 New York
+    - cron: "33,51 16,17 * * 1-5"  # after early closes: cutoff 13:30 New York
+permissions:
+  contents: write
+jobs:
+  call:
+    uses: ./.github/workflows/lm2.yml
+    secrets: inherit
