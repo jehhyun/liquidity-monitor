@@ -15,7 +15,7 @@ concurrency: { group: "lm2-${{ inputs.feed_branch || 'v2-data' }}", cancel-in-pr
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 350
     env:
       LM2_MODE: ${{ inputs.mode || vars.LM2_MODE || 'off' }}
       LM2_FEED_BRANCH: ${{ inputs.feed_branch || 'v2-data' }}

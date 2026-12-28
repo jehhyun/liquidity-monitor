@@ -13,6 +13,9 @@ from .util import ROOT, append_jsonl, atomic_write, config, iso, load_json, now,
 ALLOWED = re.compile(r"^(feed\.json|schema\.json|latest\.json|history/\d{4}/\d\d/\d\d/[\w-]+\.json|ledgers/(receipts|availability|forecasts|outcomes|run_health|input_quality|model_fits)\.jsonl|observations/[A-Z0-9_]+\.jsonl)$")
 
 
+WAIT_MINUTES = 300  # how early a job may arrive and still wait for its cutoff. GitHub ends a job after six hours
+
+
 class Unsafe(Exception):
     code = "public_safety_check_failed"
 
@@ -223,11 +226,11 @@ def collect_anchors(private, transport, deadline=None):
     return rep
 
 
-def nothing_to_do():
+def nothing_to_do(window):
     """Explain a next_slot run that found no cutoff to wait for, and say when to start the next one."""
     t = now(); c = min((c for s in config("schedule.json")["slots"] if s["active"] for k in range(8) for c in [cal.slot_cutoff(s, (t + timedelta(days=k)).date().isoformat())] if c and c > t), default=None)
-    w = {"next_cutoff": iso(c), "start_between": [iso(c - timedelta(minutes=55)), iso(c - timedelta(minutes=10))]} if c else {}
-    m = f"Nothing was collected. No scheduled cutoff falls within the next 60 minutes, or it was already recorded. Next cutoff: {iso(c)}. Start the run between {w['start_between'][0]} and {w['start_between'][1]} (UTC)." if c else "Nothing was collected and no future cutoff was found."
+    w = {"next_cutoff": iso(c), "start_between": [iso(c - timedelta(minutes=window - 5)), iso(c - timedelta(minutes=10))]} if c else {}
+    m = f"Nothing was collected. No scheduled cutoff falls within the next {window} minutes. Next cutoff: {iso(c)}. Start the run between {w['start_between'][0]} and {w['start_between'][1]} (UTC)." if c else "Nothing was collected and no future cutoff was found."
     if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
         print(f"::error::{m}")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
@@ -250,7 +253,7 @@ def step_summary(feed, sid):
             print(f"::warning::{k} is {v['status']}")
 
 
-def run(feed, work, mode, branch="v2-data", vault_remote=None, vault_repo=None, initialize=False, seed=None, session=None, window=60, transport=None, wait=1.0):
+def run(feed, work, mode, branch="v2-data", vault_remote=None, vault_repo=None, initialize=False, seed=None, session=None, window=WAIT_MINUTES, transport=None, wait=1.0):
     """Returns an exit code. feed must be a checkout of the public data branch; work is an empty folder for private files."""
     vb = "main" if branch == "v2-data" else f"test-{branch}"  # a test feed never touches production history
     feed, work = Path(feed), Path(work); private = work / "private"; rid = f"job-{iso(now())}"; say = lambda **k: print(json.dumps(k))
@@ -310,7 +313,8 @@ def run(feed, work, mode, branch="v2-data", vault_remote=None, vault_repo=None, 
             res = publish_feed(feed, branch, wait); published = True
             say(status="published", scores={k: v["condition"] for k, v in made[0]["pillars"].items()}, forecast_rows=made[1], **res); step_summary(feed, made[0]["snapshot_id"])
         else:
-            say(status="no_slot_due", **nothing_to_do())
+            idle = not q  # q without a snapshot means another run already recorded this slot
+            say(status="already_recorded", slot=slot_id) if q else say(status="no_slot_due", **nothing_to_do(window))
         after, failed = {}, {}
         if mode == "forecast" and (made or os.environ.get("GITHUB_EVENT_NAME") != "schedule"):  # a spare scheduled start has nothing to add. Nothing below can undo or relabel what has been published
             for name, fn in (("anchors", lambda: collect_anchors(private, transport)), ("graded", lambda: pilot.grade(feed, private))):
@@ -323,7 +327,7 @@ def run(feed, work, mode, branch="v2-data", vault_remote=None, vault_repo=None, 
             ok = not failed and all(v["status"] in ("ok", "expired") for v in after.get("anchors", {}).values())
             publish.health(feed, f"{rid}-after", "after_publication", None, "after_publication_ok" if ok else "after_publication_degraded", {**after, "failed": failed}, made[0]["snapshot_id"] if made else None)
         after["missed"] = mark_missed(feed); push(feed, branch, "feed: anchors, grades and health", wait); say(status="done", **after, failed=failed)
-        return 6 if not made and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" else 0  # a person asked for a snapshot and did not get one. Scheduled pairs normally include one idle run
+        return 6 if not made and idle and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" else 0  # a person asked for a snapshot and did not get one. Scheduled pairs normally include one idle run
     except vault.VaultError as e:
         return stop(e.code, e, reset=True)
     except PublishFailed as e:
@@ -337,7 +341,7 @@ def run(feed, work, mode, branch="v2-data", vault_remote=None, vault_repo=None, 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="lm2-job"); E = os.environ.get
     p.add_argument("--feed", required=True); p.add_argument("--work", required=True); p.add_argument("--mode", default=E("LM2_MODE") or "off"); p.add_argument("--branch", default=E("LM2_FEED_BRANCH") or "v2-data")
-    p.add_argument("--session", choices=["manual", "event"]); p.add_argument("--initialize-vault", action="store_true"); p.add_argument("--seed"); p.add_argument("--window", type=int, default=60)
+    p.add_argument("--session", choices=["manual", "event"]); p.add_argument("--initialize-vault", action="store_true"); p.add_argument("--seed"); p.add_argument("--window", type=int, default=WAIT_MINUTES)
     a = p.parse_args(argv); repo, tok, rem = E("LM2_VAULT_REPO"), E("LM2_VAULT_TOKEN"), E("LM2_VAULT_REMOTE")
     if repo and tok and not rem:
         rem = f"https://x-access-token:{tok}@github.com/{repo}.git"

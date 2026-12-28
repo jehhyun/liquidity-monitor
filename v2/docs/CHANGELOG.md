@@ -1,5 +1,13 @@
 # LM2 change log
 
+## Schedule rebuilt for GitHub's delays (28 December 2026, evening). No number changes
+
+The first schedule was installed at 16:04 Berlin time. By 22:43 GitHub had started none of its eight jobs due that day, so the first after-close snapshot was missed. The earlier v1 workflow shows the likely reason: in June 2026, jobs set for 12:00 UTC began between 18:13 and 21:34, and jobs set for 20:00 between 23:38 and 00:22. The first design allowed for about one hour.
+
+- One start every hour on weekdays. The first to arrive within five hours of a cutoff waits for it. Others exit at once.
+- Data is still collected in the last four minutes before the cutoff, however long the job waited.
+- Tested for delays from 0 to 9.6 hours against 2027 sessions. Not yet proven on GitHub.
+
 ## Schedule installed (28 December 2026). No number changes
 
 Authorized by Jae before test E had passed: its first attempt started after the cutoff. The first scheduled pre-open run therefore also serves as the timing test. The 60-session count starts only with a snapshot available before 09:30 New York.

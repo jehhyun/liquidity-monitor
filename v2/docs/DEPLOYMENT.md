@@ -60,6 +60,8 @@ Authorized by Jae on 28 December 2026. It needs `.github/workflows/lm2-schedule.
 | Before the open | 15:20 | Snapshot and forecasts |
 | After the close | 22:30 (19:30 on early closes) | Snapshot, opening prices, grading |
 
+GitHub shows about 24 short runs per weekday. Most exit at once, some are marked cancelled, and two a day wait up to five hours for their cutoff. That is normal.
+
 In the weeks when US and European clocks differ (14 to 27 March and 31 October to 6 November 2027), both are one hour earlier. The 60-session count starts with the first pre-open snapshot available before 09:30 New York.
 
 ## Stop or roll back
