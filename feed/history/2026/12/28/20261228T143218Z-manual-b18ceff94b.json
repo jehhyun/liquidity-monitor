@@ -1,0 +1,2376 @@
+{
+ "schema_version": "2.0.0",
+ "snapshot_id": "20261228T143218Z-manual-b18ceff94b",
+ "mode": "live",
+ "session": "manual",
+ "information_cutoff": "2026-12-28T14:32:18Z",
+ "computed_at": "2026-12-28T14:32:18Z",
+ "run_id": "job-2026-12-28T14:32:09Z",
+ "calculation_version": "2.0.0-pilot.3",
+ "pillar_config_version": "1.1.0",
+ "config_hash": "8e1008cc4cb5b85d4665fae7d04f9cc602c0c0a2ae6c04598395769dd3539155",
+ "inputs_hash": "cb3dc14b57148a00a1ba8cd13653518af0c01e7077febd22cc0891c9d93bd75e",
+ "usable_until": "2026-12-29T15:32:00Z",
+ "degraded_until": "2026-12-30T15:32:00Z",
+ "status": "experimental_shadow",
+ "run_mode": "forecast",
+ "v1_remains_authoritative": true,
+ "pillars": {
+  "liquidity": {
+   "definition": "Higher = more central bank and bank reserve liquidity being added and calmer overnight funding",
+   "condition": 40.1607,
+   "null_reason": null,
+   "momentum": {
+    "d1": {
+     "recalculated": {
+      "value": -7.4449,
+      "reason": null
+     },
+     "issued": {
+      "value": null,
+      "reason": "no_comparable_snapshot_issued_that_session"
+     }
+    },
+    "d5": {
+     "recalculated": {
+      "value": -8.9562,
+      "reason": null
+     },
+     "issued": {
+      "value": null,
+      "reason": "no_comparable_snapshot_issued_that_session"
+     }
+    },
+    "d20": {
+     "recalculated": {
+      "value": 2.4124,
+      "reason": null
+     },
+     "issued": {
+      "value": null,
+      "reason": "no_comparable_snapshot_issued_that_session"
+     }
+    }
+   },
+   "momentum_basis": {
+    "recalculated": "same formula recomputed at the same New York clock time on earlier sessions, using only vintages known at each of those times. History collected at the first run uses modelled release times",
+    "issued": "score minus the score in the snapshot actually issued for the same session slot n sessions earlier, same calculation version and config"
+   },
+   "percentile": {
+    "value": 28.57,
+    "window_sessions": 252,
+    "count": 252,
+    "basis": "as_known",
+    "ties": "midrank",
+    "min_sessions": 126,
+    "null_reason": null
+   },
+   "data_quality": {
+    "coverage": 1.0,
+    "min_coverage": 0.7,
+    "weights_redistributed": false,
+    "not_current": [],
+    "missing_required": [],
+    "unavailable": []
+   },
+   "components": [
+    {
+     "feature": "net_liquidity_chg_4w",
+     "group": "balance_sheet",
+     "series": [
+      "WALCL",
+      "WTREGEN",
+      "RRPONTSYD"
+     ],
+     "transform": "net_liquidity_change",
+     "periods": 4,
+     "sign": 1,
+     "unit": "USD billions",
+     "required": true,
+     "weight_configured": 0.3,
+     "weight_effective": 0.3,
+     "period": "2026-12-16",
+     "raw_value": 65.624,
+     "trailing_mean": -4.770817,
+     "trailing_sd": 121.562215,
+     "history_count": 104,
+     "z": 0.579085,
+     "subscore": 71.8734,
+     "contribution_points": 6.562,
+     "null_reason": null,
+     "withheld": false
+    },
+    {
+     "feature": "reserves_chg_4w",
+     "group": "balance_sheet",
+     "series": [
+      "WRESBAL"
+     ],
+     "transform": "change",
+     "periods": 4,
+     "sign": 1,
+     "unit": "USD millions",
+     "required": true,
+     "weight_configured": 0.2,
+     "weight_effective": 0.2,
+     "period": "2026-12-16",
+     "raw_value": 16057.0,
+     "trailing_mean": -11184.163462,
+     "trailing_sd": 105300.964576,
+     "history_count": 104,
+     "z": 0.258698,
+     "subscore": 60.2066,
+     "contribution_points": 2.0413,
+     "null_reason": null,
+     "withheld": false
+    },
+    {
+     "feature": "sofr_iorb_bp",
+     "group": "funding",
+     "series": [
+      "SOFR",
+      "IORB"
+     ],
+     "transform": "spread_bp",
+     "periods": 0,
+     "sign": -1,
+     "unit": "basis points",
+     "required": true,
+     "weight_configured": 0.3,
+     "weight_effective": 0.3,
+     "period": "2026-12-24",
+     "raw_value": 7.0,
+     "trailing_mean": -1.803571,
+     "trailing_sd": 6.21445,
+     "history_count": 504,
+     "z": 1.416629,
+     "subscore": 7.8296,
+     "contribution_points": -12.6511,
+     "null_reason": null,
+     "withheld": false
+    },
+    {
+     "feature": "sofr_iorb_chg_5",
+     "group": "funding",
+     "series": [
+      "SOFR",
+      "IORB"
+     ],
+     "transform": "spread_bp_change",
+     "periods": 5,
+     "sign": -1,
+     "unit": "basis points",
+     "required": true,
+     "weight_configured": 0.2,
+     "weight_effective": 0.2,
+     "period": "2026-12-24",
+     "raw_value": 5.0,
+     "trailing_mean": 0.053571,
+     "trailing_sd": 6.144961,
+     "history_count": 504,
+     "z": 0.804957,
+     "subscore": 21.0422,
+     "contribution_points": -5.7916,
+     "null_reason": null,
+     "withheld": false
+    }
+   ]
+  },
+  "credit": {
+   "definition": "Higher = tighter and tightening corporate credit spreads and easier credit conditions",
+   "condition": 34.2284,
+   "null_reason": null,
+   "momentum": {
+    "d1": {
+     "recalculated": {
+      "value": 5.6817,
+      "reason": null
+     },
+     "issued": {
+      "value": null,
+      "reason": "no_comparable_snapshot_issued_that_session"
+     }
+    },
+    "d5": {
+     "recalculated": {
+      "value": 28.8176,
+      "reason": null
+     },
+     "issued": {
+      "value": null,
+      "reason": "no_comparable_snapshot_issued_that_session"
+     }
+    },
+    "d20": {
+     "recalculated": {
+      "value": 27.4416,
+      "reason": null
+     },
+     "issued": {
+      "value": null,
+      "reason": "no_comparable_snapshot_issued_that_session"
+     }
+    }
+   },
+   "momentum_basis": {
+    "recalculated": "same formula recomputed at the same New York clock time on earlier sessions, using only vintages known at each of those times. History collected at the first run uses modelled release times",
+    "issued": "score minus the score in the snapshot actually issued for the same session slot n sessions earlier, same calculation version and config"
+   },
+   "percentile": {
+    "value": 32.94,
+    "window_sessions": 252,
+    "count": 252,
+    "basis": "as_known",
+    "ties": "midrank",
+    "min_sessions": 126,
+    "null_reason": null
+   },
+   "data_quality": {
+    "coverage": 1.0,
+    "min_coverage": 0.7,
+    "weights_redistributed": false,
+    "not_current": [],
+    "missing_required": [],
+    "unavailable": []
+   },
+   "components": [
+    {
+     "feature": "hy_oas_level",
+     "group": "corporate_spreads",
+     "series": [
+      "HY_OAS"
+     ],
+     "transform": "level",
+     "periods": 0,
+     "sign": -1,
+     "unit": "percent",
+     "required": true,
+     "weight_configured": 0.3,
+     "weight_effective": 0.3,
+     "period": "2026-12-23",
+     "raw_value": null,
+     "trailing_mean": null,
+     "trailing_sd": null,
+     "history_count": 504,
+     "z": 1.560768,
+     "subscore": 5.9289,
+     "contribution_points": -13.2213,
+     "null_reason": null,
+     "withheld": true
+    },
+    {
+     "feature": "hy_oas_chg_20",
+     "group": "corporate_spreads",
+     "series": [
+      "HY_OAS"
+     ],
+     "transform": "change",
+     "periods": 20,
+     "sign": -1,
+     "unit": "percentage points",
+     "required": true,
+     "weight_configured": 0.3,
+     "weight_effective": 0.3,
+     "period": "2026-12-23",
+     "raw_value": null,
+     "trailing_mean": null,
+     "trailing_sd": null,
+     "history_count": 504,
+     "z": -0.623427,
+     "subscore": 73.3498,
+     "contribution_points": 7.0049,
+     "null_reason": null,
+     "withheld": true
+    },
+    {
+     "feature": "ig_oas_chg_20",
+     "group": "corporate_spreads",
+     "series": [
+      "IG_OAS"
+     ],
+     "transform": "change",
+     "periods": 20,
+     "sign": -1,
+     "unit": "percentage points",
+     "required": false,
+     "weight_configured": 0.15,
+     "weight_effective": 0.15,
+     "period": "2026-12-23",
+     "raw_value": null,
+     "trailing_mean": null,
+     "trailing_sd": null,
+     "history_count": 504,
+     "z": -0.350186,
+     "subscore": 63.6901,
+     "contribution_points": 2.0535,
+     "null_reason": null,
+     "withheld": true
+    },
+    {
+     "feature": "nfci_credit_level",
+     "group": "broad_credit",
+     "series": [
+      "NFCICREDIT"
+     ],
+     "transform": "level",
+     "periods": 0,
+     "sign": -1,
+     "unit": "index",
+     "required": false,
+     "weight_configured": 0.25,
+     "weight_effective": 0.25,
+     "period": "2026-12-18",
+     "raw_value": 0.009,
+     "trailing_mean": -0.034221,
+     "trailing_sd": 0.023965,
+     "history_count": 104,
+     "z": 1.803529,
+     "subscore": 3.5653,
+     "contribution_points": -11.6087,
+     "null_reason": null,
+     "withheld": false
+    }
+   ]
+  },
+  "inflation": {
+   "definition": "Higher = lower and falling market inflation compensation and falling oil",
+   "condition": 49.9513,
+   "null_reason": null,
+   "momentum": {
+    "d1": {
+     "recalculated": {
+      "value": -5.1136,
+      "reason": null
+     },
+     "issued": {
+      "value": null,
+      "reason": "no_comparable_snapshot_issued_that_session"
+     }
+    },
+    "d5": {
+     "recalculated": {
+      "value": -36.0455,
+      "reason": null
+     },
+     "issued": {
+      "value": null,
+      "reason": "no_comparable_snapshot_issued_that_session"
+     }
+    },
+    "d20": {
+     "recalculated": {
+      "value": -48.8154,
+      "reason": null
+     },
+     "issued": {
+      "value": null,
+      "reason": "no_comparable_snapshot_issued_that_session"
+     }
+    }
+   },
+   "momentum_basis": {
+    "recalculated": "same formula recomputed at the same New York clock time on earlier sessions, using only vintages known at each of those times. History collected at the first run uses modelled release times",
+    "issued": "score minus the score in the snapshot actually issued for the same session slot n sessions earlier, same calculation version and config"
+   },
+   "percentile": {
+    "value": 54.37,
+    "window_sessions": 252,
+    "count": 252,
+    "basis": "as_known",
+    "ties": "midrank",
+    "min_sessions": 126,
+    "null_reason": null
+   },
+   "data_quality": {
+    "coverage": 1.0,
+    "min_coverage": 0.7,
+    "weights_redistributed": false,
+    "not_current": [],
+    "missing_required": [],
+    "unavailable": []
+   },
+   "components": [
+    {
+     "feature": "t5yie_level",
+     "group": "breakevens",
+     "series": [
+      "T5YIE"
+     ],
+     "transform": "level",
+     "periods": 0,
+     "sign": -1,
+     "unit": "percent",
+     "required": true,
+     "weight_configured": 0.25,
+     "weight_effective": 0.25,
+     "period": "2026-12-24",
+     "raw_value": 2.16,
+     "trailing_mean": 2.402639,
+     "trailing_sd": 0.130002,
+     "history_count": 504,
+     "z": -1.866421,
+     "subscore": 96.9009,
+     "contribution_points": 11.7252,
+     "null_reason": null,
+     "withheld": false
+    },
+    {
+     "feature": "t5yie_chg_20",
+     "group": "breakevens",
+     "series": [
+      "T5YIE"
+     ],
+     "transform": "change",
+     "periods": 20,
+     "sign": -1,
+     "unit": "percentage points",
+     "required": true,
+     "weight_configured": 0.3,
+     "weight_effective": 0.3,
+     "period": "2026-12-24",
+     "raw_value": 0.03,
+     "trailing_mean": -0.009444,
+     "trailing_sd": 0.126295,
+     "history_count": 504,
+     "z": 0.31232,
+     "subscore": 37.7399,
+     "contribution_points": -3.678,
+     "null_reason": null,
+     "withheld": false
+    },
+    {
+     "feature": "t10yie_chg_20",
+     "group": "breakevens",
+     "series": [
+      "T10YIE"
+     ],
+     "transform": "change",
+     "periods": 20,
+     "sign": -1,
+     "unit": "percentage points",
+     "required": false,
+     "weight_configured": 0.15,
+     "weight_effective": 0.15,
+     "period": "2026-12-24",
+     "raw_value": 0.05,
+     "trailing_mean": -0.006706,
+     "trailing_sd": 0.083203,
+     "history_count": 504,
+     "z": 0.681543,
+     "subscore": 24.7764,
+     "contribution_points": -3.7835,
+     "null_reason": null,
+     "withheld": false
+    },
+    {
+     "feature": "wti_chg_20",
+     "group": "energy",
+     "series": [
+      "DCOILWTICO"
+     ],
+     "transform": "pct_change",
+     "periods": 20,
+     "sign": -1,
+     "unit": "percent",
+     "required": false,
+     "weight_configured": 0.3,
+     "weight_effective": 0.3,
+     "period": "2026-12-22",
+     "raw_value": 6.411201,
+     "trailing_mean": 1.528964,
+     "trailing_sd": 13.249452,
+     "history_count": 504,
+     "z": 0.368486,
+     "subscore": 35.6255,
+     "contribution_points": -4.3123,
+     "null_reason": null,
+     "withheld": false
+    }
+   ]
+  },
+  "volatility": {
+   "definition": "Higher = lower and falling implied volatility in equities and rates",
+   "condition": 73.7129,
+   "null_reason": null,
+   "momentum": {
+    "d1": {
+     "recalculated": {
+      "value": 4.9189,
+      "reason": null
+     },
+     "issued": {
+      "value": null,
+      "reason": "no_comparable_snapshot_issued_that_session"
+     }
+    },
+    "d5": {
+     "recalculated": {
+      "value": 24.0067,
+      "reason": null
+     },
+     "issued": {
+      "value": null,
+      "reason": "no_comparable_snapshot_issued_that_session"
+     }
+    },
+    "d20": {
+     "recalculated": {
+      "value": 55.663,
+      "reason": null
+     },
+     "issued": {
+      "value": null,
+      "reason": "no_comparable_snapshot_issued_that_session"
+     }
+    }
+   },
+   "momentum_basis": {
+    "recalculated": "same formula recomputed at the same New York clock time on earlier sessions, using only vintages known at each of those times. History collected at the first run uses modelled release times",
+    "issued": "score minus the score in the snapshot actually issued for the same session slot n sessions earlier, same calculation version and config"
+   },
+   "percentile": {
+    "value": 91.27,
+    "window_sessions": 252,
+    "count": 252,
+    "basis": "as_known",
+    "ties": "midrank",
+    "min_sessions": 126,
+    "null_reason": null
+   },
+   "data_quality": {
+    "coverage": 1.0,
+    "min_coverage": 0.5,
+    "weights_redistributed": false,
+    "not_current": [],
+    "missing_required": [],
+    "unavailable": []
+   },
+   "components": [
+    {
+     "feature": "vix_level",
+     "group": "equity_vol",
+     "series": [
+      "VIX"
+     ],
+     "transform": "level",
+     "periods": 0,
+     "sign": -1,
+     "unit": "index points",
+     "required": true,
+     "weight_configured": 0.35,
+     "weight_effective": 0.35,
+     "period": "2026-12-24",
+     "raw_value": null,
+     "trailing_mean": null,
+     "trailing_sd": null,
+     "history_count": 504,
+     "z": -0.872821,
+     "subscore": 80.862,
+     "contribution_points": 10.8017,
+     "null_reason": null,
+     "withheld": true
+    },
+    {
+     "feature": "vix_chg_5",
+     "group": "equity_vol",
+     "series": [
+      "VIX"
+     ],
+     "transform": "change",
+     "periods": 5,
+     "sign": -1,
+     "unit": "index points",
+     "required": true,
+     "weight_configured": 0.2,
+     "weight_effective": 0.2,
+     "period": "2026-12-24",
+     "raw_value": null,
+     "trailing_mean": null,
+     "trailing_sd": null,
+     "history_count": 504,
+     "z": -1.351316,
+     "subscore": 91.1703,
+     "contribution_points": 8.2341,
+     "null_reason": null,
+     "withheld": true
+    },
+    {
+     "feature": "move_level",
+     "group": "rates_vol",
+     "series": [
+      "MOVE"
+     ],
+     "transform": "level",
+     "periods": 0,
+     "sign": -1,
+     "unit": "index points",
+     "required": false,
+     "weight_configured": 0.3,
+     "weight_effective": 0.3,
+     "period": "2026-12-24",
+     "raw_value": null,
+     "trailing_mean": null,
+     "trailing_sd": null,
+     "history_count": 504,
+     "z": -0.08996,
+     "subscore": 53.584,
+     "contribution_points": 1.0752,
+     "null_reason": null,
+     "withheld": true
+    },
+    {
+     "feature": "move_chg_5",
+     "group": "rates_vol",
+     "series": [
+      "MOVE"
+     ],
+     "transform": "change",
+     "periods": 5,
+     "sign": -1,
+     "unit": "index points",
+     "required": false,
+     "weight_configured": 0.15,
+     "weight_effective": 0.15,
+     "period": "2026-12-24",
+     "raw_value": null,
+     "trailing_mean": null,
+     "trailing_sd": null,
+     "history_count": 504,
+     "z": -0.643742,
+     "subscore": 74.0129,
+     "contribution_points": 3.6019,
+     "null_reason": null,
+     "withheld": true
+    }
+   ]
+  }
+ },
+ "composites": {
+  "four_pillar_average": 49.5133,
+  "null_reason": null
+ },
+ "regime": {
+  "state": "MIXED",
+  "since": "2026-12-02",
+  "sessions_in_state": 18,
+  "raw_state": "MIXED",
+  "candidate": null,
+  "candidate_sessions": 0,
+  "scores_at_entry": {
+   "liquidity": 40.13,
+   "credit": 9.64,
+   "inflation": 96.81,
+   "volatility": 58.73
+  },
+  "recent_changes": [
+   {
+    "date": "2026-10-21",
+    "from": "MIXED",
+    "to": "RESTRICTIVE"
+   },
+   {
+    "date": "2026-11-09",
+    "from": "RESTRICTIVE",
+    "to": "STRESS"
+   },
+   {
+    "date": "2026-11-12",
+    "from": "STRESS",
+    "to": "MIXED"
+   },
+   {
+    "date": "2026-11-18",
+    "from": "MIXED",
+    "to": "STRESS"
+   },
+   {
+    "date": "2026-12-02",
+    "from": "STRESS",
+    "to": "MIXED"
+   }
+  ],
+  "basis": "as_known",
+  "basis_note": "same formula recomputed at the same New York clock time on earlier sessions, using only vintages known at each of those times. History collected at the first run uses modelled release times",
+  "status": "provisional",
+  "truncated_history": false,
+  "watch_flags": {
+   "sofr_iorb_above_10bp": false,
+   "hy_oas_above_3_5": true,
+   "move_above_80": true
+  }
+ },
+ "separate_indicators": {
+  "RRPONTSYD": {
+   "value": 0.85,
+   "period": "2026-12-24",
+   "units": "USD billions",
+   "freshness": "current",
+   "null_reason": null
+  },
+  "WRESBAL": {
+   "value": 2995713.0,
+   "period": "2026-12-16",
+   "units": "USD millions",
+   "freshness": "current",
+   "null_reason": null
+  },
+  "SOFR": {
+   "value": 4.22,
+   "period": "2026-12-24",
+   "units": "percent",
+   "freshness": "current",
+   "null_reason": null
+  },
+  "IORB": {
+   "value": 4.15,
+   "period": "2026-12-28",
+   "units": "percent",
+   "freshness": "current",
+   "null_reason": null
+  },
+  "SRF_USAGE": {
+   "value": 0.0,
+   "period": "2026-12-28",
+   "units": "USD",
+   "freshness": "current",
+   "null_reason": null
+  },
+  "TGA_DAILY": {
+   "value": 872525.0,
+   "period": "2026-12-23",
+   "units": "USD millions",
+   "freshness": "current",
+   "null_reason": null
+  },
+  "DFII5": {
+   "value": 2.7,
+   "period": "2026-12-22",
+   "units": "percent",
+   "freshness": "delayed",
+   "null_reason": null
+  },
+  "DGS5": {
+   "value": 4.86,
+   "period": "2026-12-22",
+   "units": "percent",
+   "freshness": "delayed",
+   "null_reason": null
+  }
+ },
+ "net_liquidity": {
+  "net_liquidity_v1": {
+   "value_b": 5890.132,
+   "definition": "WALCL - WTREGEN - RRPONTSYD, all on the H.4.1 Wednesday",
+   "period": "2026-12-16",
+   "difference_from_v1_display": "v1 subtracts the latest daily RRP from the Wednesday levels; here all three use the same date"
+  },
+  "net_liquidity_ex_rrp": {
+   "value_b": 5900.003,
+   "definition": "WALCL - WTREGEN",
+   "period": "2026-12-16"
+  },
+  "net_liquidity_daily_tga": {
+   "value_b": 5877.154,
+   "definition": "Latest WALCL - latest daily TGA closing balance (mixed dates)",
+   "period": "2026-12-23",
+   "walcl_period": "2026-12-16"
+  }
+ },
+ "flows": {
+  "status": "current",
+  "evidence": {
+   "treasury_announced": {
+    "status": "current",
+    "received_at": "2026-12-28T14:32:17Z",
+    "age_hours": 0.0,
+    "rows": 34
+   },
+   "mspd": {
+    "status": "current",
+    "received_at": "2026-12-28T14:32:18Z",
+    "age_hours": 0.0,
+    "rows": 31,
+    "record_date": "2026-11-30"
+   }
+  },
+  "events": [
+   {
+    "event_id": "UST-ISSUE-912810UZ9-2026-12-28",
+    "route": "treasury_debt_settlement",
+    "kind": "issuance_settlement",
+    "settlement_date": "2026-12-28",
+    "announced_at": "2026-12-17T16:00:00Z",
+    "announced_at_basis": "date official; 11:00 ET assumed",
+    "amount_b": 13.0,
+    "signed_par_b": -13.0,
+    "status": "announced",
+    "auctioned": true,
+    "confidence_basis": "official offering amount, excluding Federal Reserve add-ons",
+    "source": "TreasuryDirect TA_WS",
+    "description": "19-Year 11-Month Bond 912810UZ9",
+    "received_at": "2026-12-28T14:32:17Z"
+   },
+   {
+    "event_id": "UST-ISSUE-91282CRS2-2026-12-28",
+    "route": "treasury_debt_settlement",
+    "kind": "issuance_settlement",
+    "settlement_date": "2026-12-28",
+    "announced_at": "2026-12-17T16:00:00Z",
+    "announced_at_basis": "date official; 11:00 ET assumed",
+    "amount_b": 28.0,
+    "signed_par_b": -28.0,
+    "status": "announced",
+    "auctioned": true,
+    "confidence_basis": "official offering amount, excluding Federal Reserve add-ons",
+    "source": "TreasuryDirect TA_WS",
+    "description": "1-Year 10-Month FRN 91282CRS2",
+    "received_at": "2026-12-28T14:32:17Z"
+   },
+   {
+    "event_id": "UST-ISSUE-912797WR4-2026-12-29",
+    "route": "treasury_debt_settlement",
+    "kind": "issuance_settlement",
+    "settlement_date": "2026-12-29",
+    "announced_at": "2026-12-22T16:00:00Z",
+    "announced_at_basis": "date official; 11:00 ET assumed",
+    "amount_b": 90.0,
+    "signed_par_b": -90.0,
+    "status": "announced",
+    "auctioned": true,
+    "confidence_basis": "official offering amount, excluding Federal Reserve add-ons",
+    "source": "TreasuryDirect TA_WS",
+    "description": "4-Week Bill 912797WR4",
+    "received_at": "2026-12-28T14:32:17Z"
+   },
+   {
+    "event_id": "UST-ISSUE-912797XA0-2026-12-29",
+    "route": "treasury_debt_settlement",
+    "kind": "issuance_settlement",
+    "settlement_date": "2026-12-29",
+    "announced_at": "2026-12-22T16:00:00Z",
+    "announced_at_basis": "date official; 11:00 ET assumed",
+    "amount_b": 95.0,
+    "signed_par_b": -95.0,
+    "status": "announced",
+    "auctioned": true,
+    "confidence_basis": "official offering amount, excluding Federal Reserve add-ons",
+    "source": "TreasuryDirect TA_WS",
+    "description": "8-Week Bill 912797XA0",
+    "received_at": "2026-12-28T14:32:17Z"
+   },
+   {
+    "event_id": "UST-ISSUE-912797XT9-2026-12-29",
+    "route": "treasury_debt_settlement",
+    "kind": "issuance_settlement",
+    "settlement_date": "2026-12-29",
+    "announced_at": "2026-12-22T16:00:00Z",
+    "announced_at_basis": "date official; 11:00 ET assumed",
+    "amount_b": 75.0,
+    "signed_par_b": -75.0,
+    "status": "announced",
+    "auctioned": true,
+    "confidence_basis": "official offering amount, excluding Federal Reserve add-ons",
+    "source": "TreasuryDirect TA_WS",
+    "description": "17-Week Bill 912797XT9",
+    "received_at": "2026-12-28T14:32:17Z"
+   },
+   {
+    "event_id": "UST-MATURE-BILL-2026-12-29",
+    "route": "treasury_debt_settlement",
+    "kind": "maturity",
+    "settlement_date": "2026-12-29",
+    "announced_at": "2026-12-22T16:00:00Z",
+    "announced_at_basis": "date official; 11:00 ET assumed",
+    "amount_b": 286.992845,
+    "signed_par_b": 286.992845,
+    "status": "announced",
+    "confidence_basis": "official estimate of privately held maturing amount",
+    "source": "TreasuryDirect TA_WS",
+    "description": "Privately held maturing bills",
+    "soma_amount_b": 19.849613,
+    "received_at": "2026-12-28T14:32:17Z"
+   },
+   {
+    "event_id": "UST-ISSUE-912797WB9-2026-12-31",
+    "route": "treasury_debt_settlement",
+    "kind": "issuance_settlement",
+    "settlement_date": "2026-12-31",
+    "announced_at": "2026-12-23T16:00:00Z",
+    "announced_at_basis": "date official; 11:00 ET assumed",
+    "amount_b": 90.0,
+    "signed_par_b": -90.0,
+    "status": "announced",
+    "auctioned": false,
+    "confidence_basis": "official offering amount, excluding Federal Reserve add-ons",
+    "source": "TreasuryDirect TA_WS",
+    "description": "6-Week Bill 912797WB9",
+    "received_at": "2026-12-28T14:32:17Z"
+   },
+   {
+    "event_id": "UST-ISSUE-912797WM5-2026-12-31",
+    "route": "treasury_debt_settlement",
+    "kind": "issuance_settlement",
+    "settlement_date": "2026-12-31",
+    "announced_at": "2026-12-23T16:00:00Z",
+    "announced_at_basis": "date official; 11:00 ET assumed",
+    "amount_b": 95.0,
+    "signed_par_b": -95.0,
+    "status": "announced",
+    "auctioned": false,
+    "confidence_basis": "official offering amount, excluding Federal Reserve add-ons",
+    "source": "TreasuryDirect TA_WS",
+    "description": "13-Week Bill 912797WM5",
+    "received_at": "2026-12-28T14:32:17Z"
+   },
+   {
+    "event_id": "UST-ISSUE-912797XP7-2026-12-31",
+    "route": "treasury_debt_settlement",
+    "kind": "issuance_settlement",
+    "settlement_date": "2026-12-31",
+    "announced_at": "2026-12-23T16:00:00Z",
+    "announced_at_basis": "date official; 11:00 ET assumed",
+    "amount_b": 82.0,
+    "signed_par_b": -82.0,
+    "status": "announced",
+    "auctioned": false,
+    "confidence_basis": "official offering amount, excluding Federal Reserve add-ons",
+    "source": "TreasuryDirect TA_WS",
+    "description": "26-Week Bill 912797XP7",
+    "received_at": "2026-12-28T14:32:17Z"
+   },
+   {
+    "event_id": "UST-ISSUE-91282CRR4-2026-12-31",
+    "route": "treasury_debt_settlement",
+    "kind": "issuance_settlement",
+    "settlement_date": "2026-12-31",
+    "announced_at": "2026-12-17T16:00:00Z",
+    "announced_at_basis": "date official; 11:00 ET assumed",
+    "amount_b": 24.0,
+    "signed_par_b": -24.0,
+    "status": "announced",
+    "auctioned": true,
+    "confidence_basis": "official offering amount, excluding Federal Reserve add-ons",
+    "source": "TreasuryDirect TA_WS",
+    "description": "4-Year 10-Month TIPS 91282CRR4",
+    "received_at": "2026-12-28T14:32:17Z"
+   },
+   {
+    "event_id": "UST-ISSUE-91282CSC6-2026-12-31",
+    "route": "treasury_debt_settlement",
+    "kind": "issuance_settlement",
+    "settlement_date": "2026-12-31",
+    "announced_at": "2026-12-23T16:00:00Z",
+    "announced_at_basis": "date official; 11:00 ET assumed",
+    "amount_b": 69.0,
+    "signed_par_b": -69.0,
+    "status": "announced",
+    "auctioned": false,
+    "confidence_basis": "official offering amount, excluding Federal Reserve add-ons",
+    "source": "TreasuryDirect TA_WS",
+    "description": "2-Year Note 91282CSC6",
+    "received_at": "2026-12-28T14:32:17Z"
+   },
+   {
+    "event_id": "UST-ISSUE-91282CSD4-2026-12-31",
+    "route": "treasury_debt_settlement",
+    "kind": "issuance_settlement",
+    "settlement_date": "2026-12-31",
+    "announced_at": "2026-12-23T16:00:00Z",
+    "announced_at_basis": "date official; 11:00 ET assumed",
+    "amount_b": 70.0,
+    "signed_par_b": -70.0,
+    "status": "announced",
+    "auctioned": false,
+    "confidence_basis": "official offering amount, excluding Federal Reserve add-ons",
+    "source": "TreasuryDirect TA_WS",
+    "description": "5-Year Note 91282CSD4",
+    "received_at": "2026-12-28T14:32:17Z"
+   },
+   {
+    "event_id": "UST-ISSUE-91282CSE2-2026-12-31",
+    "route": "treasury_debt_settlement",
+    "kind": "issuance_settlement",
+    "settlement_date": "2026-12-31",
+    "announced_at": "2026-12-23T16:00:00Z",
+    "announced_at_basis": "date official; 11:00 ET assumed",
+    "amount_b": 44.0,
+    "signed_par_b": -44.0,
+    "status": "announced",
+    "auctioned": false,
+    "confidence_basis": "official offering amount, excluding Federal Reserve add-ons",
+    "source": "TreasuryDirect TA_WS",
+    "description": "7-Year Note 91282CSE2",
+    "received_at": "2026-12-28T14:32:17Z"
+   },
+   {
+    "event_id": "UST-MATURE-BILL-2026-12-31",
+    "route": "treasury_debt_settlement",
+    "kind": "maturity",
+    "settlement_date": "2026-12-31",
+    "announced_at": "2026-12-23T16:00:00Z",
+    "announced_at_basis": "date official; 11:00 ET assumed",
+    "amount_b": 270.404118,
+    "signed_par_b": 270.404118,
+    "status": "announced",
+    "confidence_basis": "official estimate of privately held maturing amount",
+    "source": "TreasuryDirect TA_WS",
+    "description": "Privately held maturing bills",
+    "soma_amount_b": 24.921543,
+    "received_at": "2026-12-28T14:32:17Z"
+   },
+   {
+    "event_id": "UST-MATURE-COUPON-2026-12-31",
+    "route": "treasury_debt_settlement",
+    "kind": "maturity",
+    "settlement_date": "2026-12-31",
+    "announced_at": "2026-12-23T16:00:00Z",
+    "announced_at_basis": "date official; 11:00 ET assumed",
+    "amount_b": 147.785844,
+    "signed_par_b": 147.785844,
+    "status": "announced",
+    "confidence_basis": "official estimate of privately held maturing amount",
+    "source": "TreasuryDirect TA_WS",
+    "description": "Privately held maturing coupons",
+    "soma_amount_b": 20.391416,
+    "received_at": "2026-12-28T14:32:17Z"
+   },
+   {
+    "event_id": "UST-OUTSTANDING-BILL-2027-01-05",
+    "route": "context_only",
+    "kind": "maturity_gross_outstanding",
+    "settlement_date": "2027-01-05",
+    "announced_at": null,
+    "announced_at_basis": "MSPD 2026-11-30",
+    "amount_b": 194.236,
+    "signed_par_b": null,
+    "status": "estimated",
+    "confidence_basis": "month-end outstanding including Fed holdings; later reopenings not included",
+    "source": "Fiscal Data MSPD table 3",
+    "description": "Maturing bills, total outstanding",
+    "received_at": "2026-12-28T14:32:18Z"
+   },
+   {
+    "event_id": "UST-OUTSTANDING-BILL-2027-01-07",
+    "route": "context_only",
+    "kind": "maturity_gross_outstanding",
+    "settlement_date": "2027-01-07",
+    "announced_at": null,
+    "announced_at_basis": "MSPD 2026-11-30",
+    "amount_b": 282.187,
+    "signed_par_b": null,
+    "status": "estimated",
+    "confidence_basis": "month-end outstanding including Fed holdings; later reopenings not included",
+    "source": "Fiscal Data MSPD table 3",
+    "description": "Maturing bills, total outstanding",
+    "received_at": "2026-12-28T14:32:18Z"
+   },
+   {
+    "event_id": "UST-OUTSTANDING-BILL-2027-01-12",
+    "route": "context_only",
+    "kind": "maturity_gross_outstanding",
+    "settlement_date": "2027-01-12",
+    "announced_at": null,
+    "announced_at_basis": "MSPD 2026-11-30",
+    "amount_b": 194.997,
+    "signed_par_b": null,
+    "status": "estimated",
+    "confidence_basis": "month-end outstanding including Fed holdings; later reopenings not included",
+    "source": "Fiscal Data MSPD table 3",
+    "description": "Maturing bills, total outstanding",
+    "received_at": "2026-12-28T14:32:18Z"
+   },
+   {
+    "event_id": "UST-OUTSTANDING-BILL-2027-01-14",
+    "route": "context_only",
+    "kind": "maturity_gross_outstanding",
+    "settlement_date": "2027-01-14",
+    "announced_at": null,
+    "announced_at_basis": "MSPD 2026-11-30",
+    "amount_b": 182.594,
+    "signed_par_b": null,
+    "status": "estimated",
+    "confidence_basis": "month-end outstanding including Fed holdings; later reopenings not included",
+    "source": "Fiscal Data MSPD table 3",
+    "description": "Maturing bills, total outstanding",
+    "received_at": "2026-12-28T14:32:18Z"
+   },
+   {
+    "event_id": "UST-OUTSTANDING-COUPON-2027-01-15",
+    "route": "context_only",
+    "kind": "maturity_gross_outstanding",
+    "settlement_date": "2027-01-15",
+    "announced_at": null,
+    "announced_at_basis": "MSPD 2026-11-30",
+    "amount_b": 131.222,
+    "signed_par_b": null,
+    "status": "estimated",
+    "confidence_basis": "month-end outstanding including Fed holdings; later reopenings not included",
+    "source": "Fiscal Data MSPD table 3",
+    "description": "Maturing coupons, total outstanding",
+    "received_at": "2026-12-28T14:32:18Z"
+   },
+   {
+    "event_id": "UST-OUTSTANDING-BILL-2027-01-19",
+    "route": "context_only",
+    "kind": "maturity_gross_outstanding",
+    "settlement_date": "2027-01-19",
+    "announced_at": null,
+    "announced_at_basis": "MSPD 2026-11-30",
+    "amount_b": 196.385,
+    "signed_par_b": null,
+    "status": "estimated",
+    "confidence_basis": "month-end outstanding including Fed holdings; later reopenings not included",
+    "source": "Fiscal Data MSPD table 3",
+    "description": "Maturing bills, total outstanding",
+    "received_at": "2026-12-28T14:32:18Z"
+   },
+   {
+    "event_id": "UST-OUTSTANDING-BILL-2027-01-21",
+    "route": "context_only",
+    "kind": "maturity_gross_outstanding",
+    "settlement_date": "2027-01-21",
+    "announced_at": null,
+    "announced_at_basis": "MSPD 2026-11-30",
+    "amount_b": 237.665,
+    "signed_par_b": null,
+    "status": "estimated",
+    "confidence_basis": "month-end outstanding including Fed holdings; later reopenings not included",
+    "source": "Fiscal Data MSPD table 3",
+    "description": "Maturing bills, total outstanding",
+    "received_at": "2026-12-28T14:32:18Z"
+   },
+   {
+    "event_id": "UST-OUTSTANDING-BILL-2027-01-26",
+    "route": "context_only",
+    "kind": "maturity_gross_outstanding",
+    "settlement_date": "2027-01-26",
+    "announced_at": null,
+    "announced_at_basis": "MSPD 2026-11-30",
+    "amount_b": 77.948,
+    "signed_par_b": null,
+    "status": "estimated",
+    "confidence_basis": "month-end outstanding including Fed holdings; later reopenings not included",
+    "source": "Fiscal Data MSPD table 3",
+    "description": "Maturing bills, total outstanding",
+    "received_at": "2026-12-28T14:32:18Z"
+   }
+  ],
+  "current_session": {
+   "date": "2026-12-28",
+   "is_session": true,
+   "phase": "during_session",
+   "settlement_state": "not_verified",
+   "offering_amounts_b": 41.0,
+   "private_maturities_b": 0.0,
+   "announced_net_settlement_b": -41.0,
+   "event_ids": [
+    "UST-ISSUE-912810UZ9-2026-12-28",
+    "UST-ISSUE-91282CRS2-2026-12-28"
+   ],
+   "null_reason": null,
+   "note": "Dated today. The time cash moves is not modelled, so nothing here is assumed to have settled at midnight or by the cutoff."
+  },
+  "windows": {
+   "next_1": {
+    "horizon_sessions": 1,
+    "first_date": "2026-12-29",
+    "last_date": "2026-12-29",
+    "offering_amounts_b": 260.0,
+    "private_maturities_b": 286.993,
+    "announced_net_settlement_b": 26.993,
+    "null_reason": null,
+    "coverage": {
+     "status": "complete",
+     "reasons": [],
+     "evidence": {
+      "treasury_announced": "current",
+      "mspd": "current"
+     },
+     "evidence_as_of": "2026-12-28T14:32:17Z",
+     "announcements_reach": "2026-12-31"
+    },
+    "complete": true,
+    "tga_projection_used_b": null,
+    "contained_in_tga_projection": [],
+    "unresolved": [],
+    "event_ids": [
+     "UST-ISSUE-912797WR4-2026-12-29",
+     "UST-ISSUE-912797XA0-2026-12-29",
+     "UST-ISSUE-912797XT9-2026-12-29",
+     "UST-MATURE-BILL-2026-12-29"
+    ],
+    "definition": "Announced privately held maturities minus announced offering amounts, at par",
+    "excludes": [
+     "Treasury spending and tax receipts",
+     "coupon interest",
+     "difference between par and the cash price paid",
+     "Federal Reserve purchases, sales and add-ons",
+     "how buyers finance the purchase (deposits, repo or money funds)",
+     "effect on bank reserves"
+    ]
+   },
+   "next_5": {
+    "horizon_sessions": 5,
+    "first_date": "2026-12-29",
+    "last_date": "2027-01-05",
+    "offering_amounts_b": 734.0,
+    "private_maturities_b": 705.183,
+    "announced_net_settlement_b": -28.817,
+    "null_reason": null,
+    "coverage": {
+     "status": "partial",
+     "reasons": [
+      "maturity_without_announced_refinancing"
+     ],
+     "evidence": {
+      "treasury_announced": "current",
+      "mspd": "current"
+     },
+     "evidence_as_of": "2026-12-28T14:32:17Z",
+     "announcements_reach": "2026-12-31"
+    },
+    "complete": false,
+    "tga_projection_used_b": null,
+    "contained_in_tga_projection": [],
+    "unresolved": [
+     {
+      "date": "2027-01-05",
+      "item": "Maturing bills, total outstanding",
+      "gross_b": 194.236,
+      "reason": "maturity_known_but_refinancing_not_announced"
+     }
+    ],
+    "event_ids": [
+     "UST-ISSUE-912797WB9-2026-12-31",
+     "UST-ISSUE-912797WM5-2026-12-31",
+     "UST-ISSUE-912797WR4-2026-12-29",
+     "UST-ISSUE-912797XA0-2026-12-29",
+     "UST-ISSUE-912797XP7-2026-12-31",
+     "UST-ISSUE-912797XT9-2026-12-29",
+     "UST-ISSUE-91282CRR4-2026-12-31",
+     "UST-ISSUE-91282CSC6-2026-12-31",
+     "UST-ISSUE-91282CSD4-2026-12-31",
+     "UST-ISSUE-91282CSE2-2026-12-31",
+     "UST-MATURE-BILL-2026-12-29",
+     "UST-MATURE-BILL-2026-12-31",
+     "UST-MATURE-COUPON-2026-12-31",
+     "UST-OUTSTANDING-BILL-2027-01-05"
+    ],
+    "definition": "Announced privately held maturities minus announced offering amounts, at par",
+    "excludes": [
+     "Treasury spending and tax receipts",
+     "coupon interest",
+     "difference between par and the cash price paid",
+     "Federal Reserve purchases, sales and add-ons",
+     "how buyers finance the purchase (deposits, repo or money funds)",
+     "effect on bank reserves"
+    ]
+   },
+   "next_20": {
+    "horizon_sessions": 20,
+    "first_date": "2026-12-29",
+    "last_date": "2027-01-27",
+    "offering_amounts_b": 734.0,
+    "private_maturities_b": 705.183,
+    "announced_net_settlement_b": -28.817,
+    "null_reason": null,
+    "coverage": {
+     "status": "partial",
+     "reasons": [
+      "maturity_without_announced_refinancing"
+     ],
+     "evidence": {
+      "treasury_announced": "current",
+      "mspd": "current"
+     },
+     "evidence_as_of": "2026-12-28T14:32:17Z",
+     "announcements_reach": "2026-12-31"
+    },
+    "complete": false,
+    "tga_projection_used_b": null,
+    "contained_in_tga_projection": [],
+    "unresolved": [
+     {
+      "date": "2027-01-05",
+      "item": "Maturing bills, total outstanding",
+      "gross_b": 194.236,
+      "reason": "maturity_known_but_refinancing_not_announced"
+     },
+     {
+      "date": "2027-01-07",
+      "item": "Maturing bills, total outstanding",
+      "gross_b": 282.187,
+      "reason": "maturity_known_but_refinancing_not_announced"
+     },
+     {
+      "date": "2027-01-12",
+      "item": "Maturing bills, total outstanding",
+      "gross_b": 194.997,
+      "reason": "maturity_known_but_refinancing_not_announced"
+     },
+     {
+      "date": "2027-01-14",
+      "item": "Maturing bills, total outstanding",
+      "gross_b": 182.594,
+      "reason": "maturity_known_but_refinancing_not_announced"
+     },
+     {
+      "date": "2027-01-15",
+      "item": "Maturing coupons, total outstanding",
+      "gross_b": 131.222,
+      "reason": "maturity_known_but_refinancing_not_announced"
+     },
+     {
+      "date": "2027-01-19",
+      "item": "Maturing bills, total outstanding",
+      "gross_b": 196.385,
+      "reason": "maturity_known_but_refinancing_not_announced"
+     },
+     {
+      "date": "2027-01-21",
+      "item": "Maturing bills, total outstanding",
+      "gross_b": 237.665,
+      "reason": "maturity_known_but_refinancing_not_announced"
+     },
+     {
+      "date": "2027-01-26",
+      "item": "Maturing bills, total outstanding",
+      "gross_b": 77.948,
+      "reason": "maturity_known_but_refinancing_not_announced"
+     }
+    ],
+    "event_ids": [
+     "UST-ISSUE-912797WB9-2026-12-31",
+     "UST-ISSUE-912797WM5-2026-12-31",
+     "UST-ISSUE-912797WR4-2026-12-29",
+     "UST-ISSUE-912797XA0-2026-12-29",
+     "UST-ISSUE-912797XP7-2026-12-31",
+     "UST-ISSUE-912797XT9-2026-12-29",
+     "UST-ISSUE-91282CRR4-2026-12-31",
+     "UST-ISSUE-91282CSC6-2026-12-31",
+     "UST-ISSUE-91282CSD4-2026-12-31",
+     "UST-ISSUE-91282CSE2-2026-12-31",
+     "UST-MATURE-BILL-2026-12-29",
+     "UST-MATURE-BILL-2026-12-31",
+     "UST-MATURE-COUPON-2026-12-31",
+     "UST-OUTSTANDING-BILL-2027-01-05",
+     "UST-OUTSTANDING-BILL-2027-01-07",
+     "UST-OUTSTANDING-BILL-2027-01-12",
+     "UST-OUTSTANDING-BILL-2027-01-14",
+     "UST-OUTSTANDING-BILL-2027-01-19",
+     "UST-OUTSTANDING-BILL-2027-01-21",
+     "UST-OUTSTANDING-BILL-2027-01-26",
+     "UST-OUTSTANDING-COUPON-2027-01-15"
+    ],
+    "definition": "Announced privately held maturities minus announced offering amounts, at par",
+    "excludes": [
+     "Treasury spending and tax receipts",
+     "coupon interest",
+     "difference between par and the cash price paid",
+     "Federal Reserve purchases, sales and add-ons",
+     "how buyers finance the purchase (deposits, repo or money funds)",
+     "effect on bank reserves"
+    ]
+   }
+  },
+  "treasury_plan": {
+   "status": "estimated",
+   "quarter_end": "2026-12-31",
+   "latest_balance_b": 872.525,
+   "latest_balance_date": "2026-12-23",
+   "assumed_quarter_end_balance_b": 850,
+   "implied_tga_change_b": -22.525,
+   "of_which_announced_net_debt_par_b": 79.012,
+   "implied_other_flows_b": -101.537,
+   "contains": [
+    "UST-ISSUE-912797VV6-2026-12-24",
+    "UST-ISSUE-912797WB9-2026-12-31",
+    "UST-ISSUE-912797WL7-2026-12-24",
+    "UST-ISSUE-912797WM5-2026-12-31",
+    "UST-ISSUE-912797WR4-2026-12-29",
+    "UST-ISSUE-912797XA0-2026-12-29",
+    "UST-ISSUE-912797XL6-2026-12-24",
+    "UST-ISSUE-912797XN2-2026-12-24",
+    "UST-ISSUE-912797XP7-2026-12-31",
+    "UST-ISSUE-912797XT9-2026-12-29",
+    "UST-ISSUE-912810UZ9-2026-12-28",
+    "UST-ISSUE-91282CRR4-2026-12-31",
+    "UST-ISSUE-91282CRS2-2026-12-28",
+    "UST-ISSUE-91282CSC6-2026-12-31",
+    "UST-ISSUE-91282CSD4-2026-12-31",
+    "UST-ISSUE-91282CSE2-2026-12-31",
+    "UST-MATURE-BILL-2026-12-24",
+    "UST-MATURE-BILL-2026-12-29",
+    "UST-MATURE-BILL-2026-12-31",
+    "UST-MATURE-COUPON-2026-12-31"
+   ],
+   "source": "https://home.treasury.gov/news/press-releases/sb0675",
+   "note": "A planning assumption, not a daily forecast. It is shown for reconciliation and is not added to the known net flow, because the debt settlements are already inside it."
+  },
+  "fed_operations": {
+   "status": "unavailable",
+   "null_reason": "no_verified_schedule_source"
+  }
+ },
+ "events": {
+  "scheduled": [
+   {
+    "event_id": "CPI-2026-12",
+    "type": "CPI",
+    "reference_period": "2026-12",
+    "scheduled_at": "2027-01-13T13:30:00Z",
+    "source": "https://www.bls.gov/schedule/news_release/cpi.htm",
+    "time_basis": "official",
+    "expectation": null,
+    "actual": null,
+    "surprise": null,
+    "surprise_reason": "no_licensed_consensus_source"
+   },
+   {
+    "event_id": "EMPLOYMENT-2026-12",
+    "type": "EMPLOYMENT",
+    "reference_period": "2026-12",
+    "scheduled_at": "2027-01-08T13:30:00Z",
+    "source": "https://www.bls.gov/schedule/news_release/empsit.htm",
+    "time_basis": "official",
+    "expectation": null,
+    "actual": null,
+    "surprise": null,
+    "surprise_reason": "no_licensed_consensus_source"
+   },
+   {
+    "event_id": "FOMC-2027-01-27",
+    "type": "FOMC",
+    "reference_period": "2027-01",
+    "scheduled_at": "2027-01-27T19:00:00Z",
+    "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "time_basis": "official",
+    "expectation": null,
+    "actual": null,
+    "surprise": null,
+    "surprise_reason": "no_licensed_consensus_source"
+   }
+  ],
+  "auctions": [
+   {
+    "event_id": "AUCTION-912797UD7-2026-12-14",
+    "type": "TREASURY_AUCTION",
+    "cusip": "912797UD7",
+    "term": "13-Week",
+    "security_type": "Bill",
+    "scheduled_at": "2026-12-14T16:30:00Z",
+    "settlement_date": "2026-12-17",
+    "offering_b": 95.0,
+    "status": "completed",
+    "result": {
+     "high_yield": null,
+     "high_discount_rate": null,
+     "bid_to_cover": 2.72,
+     "dealer_share_pct": 34.09,
+     "direct_share_pct": 8.27,
+     "indirect_share_pct": 46.5
+    },
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-912797XM4-2026-12-14",
+    "type": "TREASURY_AUCTION",
+    "cusip": "912797XM4",
+    "term": "26-Week",
+    "security_type": "Bill",
+    "scheduled_at": "2026-12-14T16:30:00Z",
+    "settlement_date": "2026-12-17",
+    "offering_b": 82.0,
+    "status": "completed",
+    "result": {
+     "high_yield": null,
+     "high_discount_rate": null,
+     "bid_to_cover": 2.76,
+     "dealer_share_pct": 27.7,
+     "direct_share_pct": 11.1,
+     "indirect_share_pct": 50.96
+    },
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-912797VU8-2026-12-15",
+    "type": "TREASURY_AUCTION",
+    "cusip": "912797VU8",
+    "term": "6-Week",
+    "security_type": "Bill",
+    "scheduled_at": "2026-12-15T16:30:00Z",
+    "settlement_date": "2026-12-17",
+    "offering_b": 90.0,
+    "status": "completed",
+    "result": {
+     "high_yield": null,
+     "high_discount_rate": null,
+     "bid_to_cover": 2.88,
+     "dealer_share_pct": 28.11,
+     "direct_share_pct": 3.41,
+     "indirect_share_pct": 57.65
+    },
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-912797XS1-2026-12-16",
+    "type": "TREASURY_AUCTION",
+    "cusip": "912797XS1",
+    "term": "17-Week",
+    "security_type": "Bill",
+    "scheduled_at": "2026-12-16T16:30:00Z",
+    "settlement_date": "2026-12-22",
+    "offering_b": 75.0,
+    "status": "completed",
+    "result": {
+     "high_yield": null,
+     "high_discount_rate": null,
+     "bid_to_cover": 3.14,
+     "dealer_share_pct": 27.8,
+     "direct_share_pct": 4.65,
+     "indirect_share_pct": 58.17
+    },
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-912797WQ6-2026-12-17",
+    "type": "TREASURY_AUCTION",
+    "cusip": "912797WQ6",
+    "term": "4-Week",
+    "security_type": "Bill",
+    "scheduled_at": "2026-12-17T16:30:00Z",
+    "settlement_date": "2026-12-22",
+    "offering_b": 100.0,
+    "status": "completed",
+    "result": {
+     "high_yield": null,
+     "high_discount_rate": null,
+     "bid_to_cover": 2.94,
+     "dealer_share_pct": 26.06,
+     "direct_share_pct": 3.2,
+     "indirect_share_pct": 56.24
+    },
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-912797WZ6-2026-12-17",
+    "type": "TREASURY_AUCTION",
+    "cusip": "912797WZ6",
+    "term": "8-Week",
+    "security_type": "Bill",
+    "scheduled_at": "2026-12-17T16:30:00Z",
+    "settlement_date": "2026-12-22",
+    "offering_b": 95.0,
+    "status": "completed",
+    "result": {
+     "high_yield": null,
+     "high_discount_rate": null,
+     "bid_to_cover": 2.81,
+     "dealer_share_pct": 28.18,
+     "direct_share_pct": 5.78,
+     "indirect_share_pct": 55.28
+    },
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-912797WL7-2026-12-21",
+    "type": "TREASURY_AUCTION",
+    "cusip": "912797WL7",
+    "term": "13-Week",
+    "security_type": "Bill",
+    "scheduled_at": "2026-12-21T16:30:00Z",
+    "settlement_date": "2026-12-24",
+    "offering_b": 95.0,
+    "status": "completed",
+    "result": {
+     "high_yield": null,
+     "high_discount_rate": null,
+     "bid_to_cover": 2.82,
+     "dealer_share_pct": 29.97,
+     "direct_share_pct": 6.95,
+     "indirect_share_pct": 52.54
+    },
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-912797XN2-2026-12-21",
+    "type": "TREASURY_AUCTION",
+    "cusip": "912797XN2",
+    "term": "26-Week",
+    "security_type": "Bill",
+    "scheduled_at": "2026-12-21T16:30:00Z",
+    "settlement_date": "2026-12-24",
+    "offering_b": 82.0,
+    "status": "completed",
+    "result": {
+     "high_yield": null,
+     "high_discount_rate": null,
+     "bid_to_cover": 2.69,
+     "dealer_share_pct": 33.14,
+     "direct_share_pct": 9.24,
+     "indirect_share_pct": 47.51
+    },
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-912797VV6-2026-12-22",
+    "type": "TREASURY_AUCTION",
+    "cusip": "912797VV6",
+    "term": "6-Week",
+    "security_type": "Bill",
+    "scheduled_at": "2026-12-22T16:30:00Z",
+    "settlement_date": "2026-12-24",
+    "offering_b": 90.0,
+    "status": "completed",
+    "result": {
+     "high_yield": null,
+     "high_discount_rate": null,
+     "bid_to_cover": 2.76,
+     "dealer_share_pct": 27.39,
+     "direct_share_pct": 5.71,
+     "indirect_share_pct": 55.48
+    },
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-912797XL6-2026-12-22",
+    "type": "TREASURY_AUCTION",
+    "cusip": "912797XL6",
+    "term": "52-Week",
+    "security_type": "Bill",
+    "scheduled_at": "2026-12-22T16:30:00Z",
+    "settlement_date": "2026-12-24",
+    "offering_b": 54.0,
+    "status": "completed",
+    "result": {
+     "high_yield": null,
+     "high_discount_rate": null,
+     "bid_to_cover": 3.25,
+     "dealer_share_pct": 21.74,
+     "direct_share_pct": 3.55,
+     "indirect_share_pct": 64.12
+    },
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-912810UZ9-2026-12-22",
+    "type": "TREASURY_AUCTION",
+    "cusip": "912810UZ9",
+    "term": "19-Year 11-Month",
+    "security_type": "Bond",
+    "scheduled_at": "2026-12-22T18:00:00Z",
+    "settlement_date": "2026-12-28",
+    "offering_b": 13.0,
+    "status": "completed",
+    "result": {
+     "high_yield": 5.44,
+     "high_discount_rate": null,
+     "bid_to_cover": 2.8,
+     "dealer_share_pct": 6.23,
+     "direct_share_pct": 32.0,
+     "indirect_share_pct": 61.21
+    },
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-912797XT9-2026-12-23",
+    "type": "TREASURY_AUCTION",
+    "cusip": "912797XT9",
+    "term": "17-Week",
+    "security_type": "Bill",
+    "scheduled_at": "2026-12-23T16:30:00Z",
+    "settlement_date": "2026-12-29",
+    "offering_b": 75.0,
+    "status": "completed",
+    "result": {
+     "high_yield": null,
+     "high_discount_rate": null,
+     "bid_to_cover": 2.96,
+     "dealer_share_pct": 34.41,
+     "direct_share_pct": 7.03,
+     "indirect_share_pct": 49.99
+    },
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-91282CRS2-2026-12-23",
+    "type": "TREASURY_AUCTION",
+    "cusip": "91282CRS2",
+    "term": "1-Year 10-Month",
+    "security_type": "FRN",
+    "scheduled_at": "2026-12-23T16:30:00Z",
+    "settlement_date": "2026-12-28",
+    "offering_b": 28.0,
+    "status": "completed",
+    "result": {
+     "high_yield": null,
+     "high_discount_rate": null,
+     "bid_to_cover": 2.84,
+     "dealer_share_pct": 36.04,
+     "direct_share_pct": 0.71,
+     "indirect_share_pct": 63.16
+    },
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-91282CRR4-2026-12-23",
+    "type": "TREASURY_AUCTION",
+    "cusip": "91282CRR4",
+    "term": "4-Year 10-Month",
+    "security_type": "TIPS",
+    "scheduled_at": "2026-12-23T18:00:00Z",
+    "settlement_date": "2026-12-31",
+    "offering_b": 24.0,
+    "status": "completed",
+    "result": {
+     "high_yield": 2.712,
+     "high_discount_rate": null,
+     "bid_to_cover": 2.62,
+     "dealer_share_pct": 4.23,
+     "direct_share_pct": 20.82,
+     "indirect_share_pct": 65.41
+    },
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-912797WR4-2026-12-24",
+    "type": "TREASURY_AUCTION",
+    "cusip": "912797WR4",
+    "term": "4-Week",
+    "security_type": "Bill",
+    "scheduled_at": "2026-12-24T15:00:00Z",
+    "settlement_date": "2026-12-29",
+    "offering_b": 90.0,
+    "status": "completed",
+    "result": {
+     "high_yield": null,
+     "high_discount_rate": null,
+     "bid_to_cover": 2.89,
+     "dealer_share_pct": 23.69,
+     "direct_share_pct": 4.13,
+     "indirect_share_pct": 57.47
+    },
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-912797XA0-2026-12-24",
+    "type": "TREASURY_AUCTION",
+    "cusip": "912797XA0",
+    "term": "8-Week",
+    "security_type": "Bill",
+    "scheduled_at": "2026-12-24T15:00:00Z",
+    "settlement_date": "2026-12-29",
+    "offering_b": 95.0,
+    "status": "completed",
+    "result": {
+     "high_yield": null,
+     "high_discount_rate": null,
+     "bid_to_cover": 3.07,
+     "dealer_share_pct": 20.75,
+     "direct_share_pct": 6.08,
+     "indirect_share_pct": 63.58
+    },
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-912797XP7-2026-12-28",
+    "type": "TREASURY_AUCTION",
+    "cusip": "912797XP7",
+    "term": "26-Week",
+    "security_type": "Bill",
+    "scheduled_at": "2026-12-28T16:30:00Z",
+    "settlement_date": "2026-12-31",
+    "offering_b": 82.0,
+    "status": "scheduled",
+    "result": null,
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-91282CSC6-2026-12-28",
+    "type": "TREASURY_AUCTION",
+    "cusip": "91282CSC6",
+    "term": "2-Year",
+    "security_type": "Note",
+    "scheduled_at": "2026-12-28T16:30:00Z",
+    "settlement_date": "2026-12-31",
+    "offering_b": 69.0,
+    "status": "scheduled",
+    "result": null,
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-912797WM5-2026-12-28",
+    "type": "TREASURY_AUCTION",
+    "cusip": "912797WM5",
+    "term": "13-Week",
+    "security_type": "Bill",
+    "scheduled_at": "2026-12-28T18:00:00Z",
+    "settlement_date": "2026-12-31",
+    "offering_b": 95.0,
+    "status": "scheduled",
+    "result": null,
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-91282CSD4-2026-12-28",
+    "type": "TREASURY_AUCTION",
+    "cusip": "91282CSD4",
+    "term": "5-Year",
+    "security_type": "Note",
+    "scheduled_at": "2026-12-28T18:00:00Z",
+    "settlement_date": "2026-12-31",
+    "offering_b": 70.0,
+    "status": "scheduled",
+    "result": null,
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-912797WB9-2026-12-29",
+    "type": "TREASURY_AUCTION",
+    "cusip": "912797WB9",
+    "term": "6-Week",
+    "security_type": "Bill",
+    "scheduled_at": "2026-12-29T16:30:00Z",
+    "settlement_date": "2026-12-31",
+    "offering_b": 90.0,
+    "status": "scheduled",
+    "result": null,
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   },
+   {
+    "event_id": "AUCTION-91282CSE2-2026-12-29",
+    "type": "TREASURY_AUCTION",
+    "cusip": "91282CSE2",
+    "term": "7-Year",
+    "security_type": "Note",
+    "scheduled_at": "2026-12-29T18:00:00Z",
+    "settlement_date": "2026-12-31",
+    "offering_b": 44.0,
+    "status": "scheduled",
+    "result": null,
+    "expectation": null,
+    "surprise": null,
+    "surprise_reason": "no_when_issued_yield_source"
+   }
+  ]
+ },
+ "futures": [
+  {
+   "root": "ES",
+   "contract": "ESH27",
+   "vendor_symbol": "ESH27.CME",
+   "exchange": "CME",
+   "contract_month": "2027-03",
+   "expiry": "2027-03-19",
+   "roll_date": "2027-03-15",
+   "roll_rule": "monday_before_third_friday",
+   "role": "primary",
+   "session_calendar": "CMES",
+   "source": "Yahoo Finance chart API (unofficial, delayed)",
+   "delay_status": "delayed_assumed_10m",
+   "redistribution": "restricted",
+   "price": null,
+   "price_type": "last_trade",
+   "traded_at": "2026-12-28T14:22:13Z",
+   "received_at": "2026-12-28T14:32:18Z",
+   "quote_age_seconds": 605,
+   "null_reason": null,
+   "withheld": true
+  },
+  {
+   "root": "NQ",
+   "contract": "NQH27",
+   "vendor_symbol": "NQH27.CME",
+   "exchange": "CME",
+   "contract_month": "2027-03",
+   "expiry": "2027-03-19",
+   "roll_date": "2027-03-15",
+   "roll_rule": "monday_before_third_friday",
+   "role": "primary",
+   "session_calendar": "CMES",
+   "source": "Yahoo Finance chart API (unofficial, delayed)",
+   "delay_status": "delayed_assumed_10m",
+   "redistribution": "restricted",
+   "price": null,
+   "price_type": "last_trade",
+   "traded_at": "2026-12-28T14:22:15Z",
+   "received_at": "2026-12-28T14:32:18Z",
+   "quote_age_seconds": 603,
+   "null_reason": null,
+   "withheld": true
+  },
+  {
+   "root": "ZN",
+   "contract": "ZNH27",
+   "vendor_symbol": "ZNH27.CBT",
+   "exchange": "CBOT",
+   "contract_month": "2027-03",
+   "expiry": null,
+   "roll_date": "2027-02-22",
+   "roll_rule": "5_sessions_before_delivery_month",
+   "role": "support",
+   "session_calendar": "CMES",
+   "source": "Yahoo Finance chart API (unofficial, delayed)",
+   "delay_status": "delayed_assumed_10m",
+   "redistribution": "restricted",
+   "price": null,
+   "price_type": "last_trade",
+   "traded_at": "2026-12-28T14:22:16Z",
+   "received_at": "2026-12-28T14:32:18Z",
+   "quote_age_seconds": 602,
+   "null_reason": null,
+   "withheld": true
+  },
+  {
+   "root": "GC",
+   "contract": "GCG27",
+   "vendor_symbol": "GCG27.CMX",
+   "exchange": "COMEX",
+   "contract_month": "2027-02",
+   "expiry": null,
+   "roll_date": "2027-01-25",
+   "roll_rule": "5_sessions_before_delivery_month",
+   "role": "support",
+   "session_calendar": "CMES",
+   "source": "Yahoo Finance chart API (unofficial, delayed)",
+   "delay_status": "delayed_assumed_10m",
+   "redistribution": "restricted",
+   "price": null,
+   "price_type": "last_trade",
+   "traded_at": "2026-12-28T14:22:14Z",
+   "received_at": "2026-12-28T14:32:18Z",
+   "quote_age_seconds": 604,
+   "null_reason": null,
+   "withheld": true
+  },
+  {
+   "root": "CL",
+   "contract": "CLG27",
+   "vendor_symbol": "CLG27.NYM",
+   "exchange": "NYMEX",
+   "contract_month": "2027-02",
+   "expiry": "2027-01-20",
+   "roll_date": "2027-01-13",
+   "roll_rule": "5_sessions_before_cl_expiry",
+   "role": "support",
+   "session_calendar": "CMES",
+   "source": "Yahoo Finance chart API (unofficial, delayed)",
+   "delay_status": "delayed_assumed_10m",
+   "redistribution": "restricted",
+   "price": null,
+   "price_type": "last_trade",
+   "traded_at": "2026-12-28T14:22:15Z",
+   "received_at": "2026-12-28T14:32:18Z",
+   "quote_age_seconds": 603,
+   "null_reason": null,
+   "withheld": true
+  }
+ ],
+ "observations": [
+  {
+   "series_id": "DCOILWTICO",
+   "obs_id": "DCOILWTICO:2026-12-22:1:c3cbe64e",
+   "period": "2026-12-22",
+   "value": 86.64,
+   "units": "USD per barrel",
+   "source": "fred",
+   "release_ts": "2026-12-24T23:00:00Z",
+   "release_ts_basis": "modelled",
+   "received_at": "2026-12-26T14:59:15Z",
+   "vintage": 1,
+   "origin": "backfill",
+   "transport": "http",
+   "redistribution": "public",
+   "freshness": "current",
+   "missed_releases": 0,
+   "expected_period": "2026-12-22",
+   "withheld": false
+  },
+  {
+   "series_id": "DFII5",
+   "obs_id": "DFII5:2026-12-22:1:1296aa70",
+   "period": "2026-12-22",
+   "value": 2.7,
+   "units": "percent",
+   "source": "fred",
+   "release_ts": "2026-12-23T21:30:00Z",
+   "release_ts_basis": "modelled",
+   "received_at": "2026-12-26T14:59:14Z",
+   "vintage": 1,
+   "origin": "backfill",
+   "transport": "http",
+   "redistribution": "public",
+   "freshness": "delayed",
+   "missed_releases": 1,
+   "expected_period": "2026-12-23",
+   "withheld": false
+  },
+  {
+   "series_id": "DGS5",
+   "obs_id": "DGS5:2026-12-22:1:ea3e381a",
+   "period": "2026-12-22",
+   "value": 4.86,
+   "units": "percent",
+   "source": "fred",
+   "release_ts": "2026-12-23T21:30:00Z",
+   "release_ts_basis": "modelled",
+   "received_at": "2026-12-26T14:59:15Z",
+   "vintage": 1,
+   "origin": "backfill",
+   "transport": "http",
+   "redistribution": "public",
+   "freshness": "delayed",
+   "missed_releases": 1,
+   "expected_period": "2026-12-23",
+   "withheld": false
+  },
+  {
+   "series_id": "HY_OAS",
+   "obs_id": "HY_OAS:2026-12-23:1:ccb8a73f",
+   "period": "2026-12-23",
+   "value": null,
+   "units": "percent",
+   "source": "fred",
+   "release_ts": "2026-12-24T15:00:00Z",
+   "release_ts_basis": "modelled",
+   "received_at": "2026-12-27T18:00:49Z",
+   "vintage": 1,
+   "origin": "backfill",
+   "transport": "http",
+   "redistribution": "restricted",
+   "freshness": "current",
+   "missed_releases": 0,
+   "expected_period": "2026-12-23",
+   "withheld": true
+  },
+  {
+   "series_id": "IG_OAS",
+   "obs_id": "IG_OAS:2026-12-23:1:0f67837a",
+   "period": "2026-12-23",
+   "value": null,
+   "units": "percent",
+   "source": "fred",
+   "release_ts": "2026-12-24T15:00:00Z",
+   "release_ts_basis": "modelled",
+   "received_at": "2026-12-27T18:00:49Z",
+   "vintage": 1,
+   "origin": "backfill",
+   "transport": "http",
+   "redistribution": "restricted",
+   "freshness": "current",
+   "missed_releases": 0,
+   "expected_period": "2026-12-23",
+   "withheld": true
+  },
+  {
+   "series_id": "IORB",
+   "obs_id": "IORB:2026-12-28:1:6c29f55a",
+   "period": "2026-12-28",
+   "value": 4.15,
+   "units": "percent",
+   "source": "fred",
+   "release_ts": "2026-12-26T14:59:12Z",
+   "release_ts_basis": "received_before_modelled_time",
+   "received_at": "2026-12-26T14:59:12Z",
+   "vintage": 1,
+   "origin": "backfill",
+   "transport": "http",
+   "redistribution": "public",
+   "freshness": "current",
+   "missed_releases": 0,
+   "expected_period": "2026-12-28",
+   "withheld": false
+  },
+  {
+   "series_id": "MOVE",
+   "obs_id": "MOVE:2026-12-24:1:c4f43d67",
+   "period": "2026-12-24",
+   "value": null,
+   "units": "index points",
+   "source": "yahoo",
+   "release_ts": "2026-12-25T00:00:00Z",
+   "release_ts_basis": "modelled",
+   "received_at": "2026-12-27T18:00:51Z",
+   "vintage": 1,
+   "origin": "backfill",
+   "transport": "http",
+   "redistribution": "restricted",
+   "freshness": "current",
+   "missed_releases": 0,
+   "expected_period": "2026-12-24",
+   "withheld": true
+  },
+  {
+   "series_id": "NFCICREDIT",
+   "obs_id": "NFCICREDIT:2026-12-18:1:935fb405",
+   "period": "2026-12-18",
+   "value": 0.009,
+   "units": "index",
+   "source": "fred",
+   "release_ts": "2026-12-23T13:30:00Z",
+   "release_ts_basis": "modelled",
+   "received_at": "2026-12-26T14:59:15Z",
+   "vintage": 1,
+   "origin": "backfill",
+   "transport": "http",
+   "redistribution": "public",
+   "freshness": "current",
+   "missed_releases": 0,
+   "expected_period": "2026-12-18",
+   "withheld": false
+  },
+  {
+   "series_id": "RRPONTSYD",
+   "obs_id": "RRPONTSYD:2026-12-24:1:b84c00cb",
+   "period": "2026-12-24",
+   "value": 0.85,
+   "units": "USD billions",
+   "source": "fred",
+   "release_ts": "2026-12-24T23:00:00Z",
+   "release_ts_basis": "modelled",
+   "received_at": "2026-12-26T14:59:12Z",
+   "vintage": 1,
+   "origin": "backfill",
+   "transport": "http",
+   "redistribution": "public",
+   "freshness": "current",
+   "missed_releases": 0,
+   "expected_period": "2026-12-24",
+   "withheld": false
+  },
+  {
+   "series_id": "SOFR",
+   "obs_id": "SOFR:2026-12-24:1:ad4ea276",
+   "period": "2026-12-24",
+   "value": 4.22,
+   "units": "percent",
+   "source": "fred",
+   "release_ts": "2026-12-28T13:00:00Z",
+   "release_ts_basis": "modelled",
+   "received_at": "2026-12-28T14:32:12Z",
+   "vintage": 1,
+   "origin": "live",
+   "transport": "http",
+   "redistribution": "public",
+   "freshness": "current",
+   "missed_releases": 0,
+   "expected_period": "2026-12-24",
+   "withheld": false
+  },
+  {
+   "series_id": "SRF_USAGE",
+   "obs_id": "SRF_USAGE:2026-12-28:1:23c2239e",
+   "period": "2026-12-28",
+   "value": 0.0,
+   "units": "USD",
+   "source": "nyfed_rp",
+   "release_ts": "2026-12-28T14:32:17Z",
+   "release_ts_basis": "received_before_modelled_time",
+   "received_at": "2026-12-28T14:32:17Z",
+   "vintage": 1,
+   "origin": "live",
+   "transport": "http",
+   "redistribution": "public",
+   "freshness": "current",
+   "missed_releases": 0,
+   "expected_period": "2026-12-28",
+   "withheld": false
+  },
+  {
+   "series_id": "T10YIE",
+   "obs_id": "T10YIE:2026-12-24:1:e67b6cef",
+   "period": "2026-12-24",
+   "value": 2.17,
+   "units": "percent",
+   "source": "fred",
+   "release_ts": "2026-12-24T23:00:00Z",
+   "release_ts_basis": "modelled",
+   "received_at": "2026-12-26T14:59:13Z",
+   "vintage": 1,
+   "origin": "backfill",
+   "transport": "http",
+   "redistribution": "public",
+   "freshness": "current",
+   "missed_releases": 0,
+   "expected_period": "2026-12-24",
+   "withheld": false
+  },
+  {
+   "series_id": "T5YIE",
+   "obs_id": "T5YIE:2026-12-24:1:9a24c031",
+   "period": "2026-12-24",
+   "value": 2.16,
+   "units": "percent",
+   "source": "fred",
+   "release_ts": "2026-12-24T23:00:00Z",
+   "release_ts_basis": "modelled",
+   "received_at": "2026-12-26T14:59:13Z",
+   "vintage": 1,
+   "origin": "backfill",
+   "transport": "http",
+   "redistribution": "public",
+   "freshness": "current",
+   "missed_releases": 0,
+   "expected_period": "2026-12-24",
+   "withheld": false
+  },
+  {
+   "series_id": "TGA_DAILY",
+   "obs_id": "TGA_DAILY:2026-12-23:1:5ce8bc25",
+   "period": "2026-12-23",
+   "value": 872525.0,
+   "units": "USD millions",
+   "source": "fiscaldata_dts",
+   "release_ts": "2026-12-24T21:00:00Z",
+   "release_ts_basis": "modelled",
+   "received_at": "2026-12-26T14:59:17Z",
+   "vintage": 1,
+   "origin": "backfill",
+   "transport": "http",
+   "redistribution": "public",
+   "freshness": "current",
+   "missed_releases": 0,
+   "expected_period": "2026-12-23",
+   "withheld": false
+  },
+  {
+   "series_id": "VIX",
+   "obs_id": "VIX:2026-12-24:1:c215b216",
+   "period": "2026-12-24",
+   "value": null,
+   "units": "index points",
+   "source": "yahoo",
+   "release_ts": "2026-12-24T22:00:00Z",
+   "release_ts_basis": "modelled",
+   "received_at": "2026-12-27T18:00:51Z",
+   "vintage": 1,
+   "origin": "backfill",
+   "transport": "http",
+   "redistribution": "restricted",
+   "freshness": "current",
+   "missed_releases": 0,
+   "expected_period": "2026-12-24",
+   "withheld": true
+  },
+  {
+   "series_id": "WALCL",
+   "obs_id": "WALCL:2026-12-16:1:8ccdc965",
+   "period": "2026-12-16",
+   "value": 6749679.0,
+   "units": "USD millions",
+   "source": "fred",
+   "release_ts": "2026-12-17T21:30:00Z",
+   "release_ts_basis": "modelled",
+   "received_at": "2026-12-26T14:59:11Z",
+   "vintage": 1,
+   "origin": "backfill",
+   "transport": "http",
+   "redistribution": "public",
+   "freshness": "current",
+   "missed_releases": 0,
+   "expected_period": "2026-12-16",
+   "withheld": false
+  },
+  {
+   "series_id": "WRESBAL",
+   "obs_id": "WRESBAL:2026-12-16:1:eafa4203",
+   "period": "2026-12-16",
+   "value": 2995713.0,
+   "units": "USD millions",
+   "source": "fred",
+   "release_ts": "2026-12-17T21:30:00Z",
+   "release_ts_basis": "modelled",
+   "received_at": "2026-12-26T14:59:11Z",
+   "vintage": 1,
+   "origin": "backfill",
+   "transport": "http",
+   "redistribution": "public",
+   "freshness": "current",
+   "missed_releases": 0,
+   "expected_period": "2026-12-16",
+   "withheld": false
+  },
+  {
+   "series_id": "WTREGEN",
+   "obs_id": "WTREGEN:2026-12-16:1:78ab131b",
+   "period": "2026-12-16",
+   "value": 849676.0,
+   "units": "USD millions",
+   "source": "fred",
+   "release_ts": "2026-12-17T21:30:00Z",
+   "release_ts_basis": "modelled",
+   "received_at": "2026-12-26T14:59:11Z",
+   "vintage": 1,
+   "origin": "backfill",
+   "transport": "http",
+   "redistribution": "public",
+   "freshness": "current",
+   "missed_releases": 0,
+   "expected_period": "2026-12-16",
+   "withheld": false
+  }
+ ],
+ "commentary": null,
+ "data_quality": {
+  "level": "ok",
+  "sections": {
+   "pillars": "ok",
+   "flows": "ok",
+   "futures": "ok"
+  },
+  "reasons": [],
+  "pillars_available": 4,
+  "pillars_null": [],
+  "delayed_series": [
+   "DFII5",
+   "DGS5"
+  ],
+  "stale_series": [],
+  "missing_series": []
+ },
+ "numeric_hash": "97e824511edef8971348d43db73832dc69c01d4491c2a69c4dac4fa380aedd24",
+ "view": "public",
+ "public_numeric_hash": "330a1ac1924ebe9cff855e8cda1ddba0c57cc31299fa31286bcffa4872b73c78"
+}
