@@ -1,14 +1,33 @@
 # Runs LM2 on US trading days. Installed at .github/workflows/lm2-schedule.yml with Jae's authorization, 28 December 2026.
 # To stop it: set the repository variable LM2_MODE to off, or delete the installed file.
+#
+# Main trigger: the daily v1 upload, which starts a job within seconds. It only listens; v1 is not changed.
+# Backup: hourly starts. GitHub runs these hours late and drops most of them, so they cannot be the main trigger.
+# Weekends and NYSE holidays are skipped by the calendar inside LM2. A start with nothing to do exits at once.
 name: LM2 schedule
 on:
-  schedule: # UTC. GitHub starts scheduled jobs hours late in this repository: 4 to 9 hours in June 2026.
-    # So start one every hour. The first to arrive within five hours of a cutoff waits for it; every other one exits at once.
-    # Weekends and NYSE holidays are skipped by the calendar inside LM2.
+  push:
+    branches: [main]
+    paths: ["docs/data/latest.json"]
+  schedule:
     - cron: "17 * * * 1-5"
 permissions:
   contents: write
 jobs:
-  call:
+  next:  # waits for the next cutoff if it is within five hours
+    uses: ./.github/workflows/lm2.yml
+    secrets: inherit
+  hold:  # after the v1 upload only: wait until 17:00 UTC, when every kind of close is within five hours
+    needs: next
+    if: always() && github.event_name == 'push' && vars.LM2_MODE != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - run: |
+          s=$(( $(date -u -d "$(date -u +%F) 17:00" +%s) - $(date -u +%s) ))
+          if [ "$(date -u +%u)" -le 5 ] && [ "$s" -gt 0 ] && [ "$s" -lt 17000 ]; then sleep "$s"; fi
+  close:
+    needs: hold
+    if: always() && needs.hold.result == 'success'
     uses: ./.github/workflows/lm2.yml
     secrets: inherit

@@ -1,5 +1,15 @@
 # LM2 change log
 
+## The daily v1 upload now starts LM2 (29 December 2026). No number changes
+
+GitHub ran two of the eight jobs due on 28 December, at 00:43 and 02:33 UTC on the 29th. By 14:36 UTC it had run none of the four due that day. Hourly starts alone are therefore not dependable. Uploads start jobs within seconds.
+
+- The upload of `docs/data/latest.json` starts the pre-open run. A second job waits for the close. v1 itself is not changed.
+- On the 23 sessions from 25 November to 29 December, that upload was in time on 20. On the 62 sessions since 1 October, on 35.
+- The hourly starts remain as a backup.
+- When v1 is late or does not run, the pre-open run is probably missed and is recorded as missed. The same applies while US and European clocks differ (15 to 26 March, 1 to 5 November 2027).
+- A start less than 40 seconds before a cutoff no longer publishes. It could not collect new data in time.
+
 ## Schedule rebuilt for GitHub's delays (28 December 2026, evening). No number changes
 
 The first schedule was installed at 16:04 Berlin time. By 22:43 GitHub had started none of its eight jobs due that day, so the first after-close snapshot was missed. The earlier v1 workflow shows the likely reason: in June 2026, jobs set for 12:00 UTC began between 18:13 and 21:34, and jobs set for 20:00 between 23:38 and 00:22. The first design allowed for about one hour.

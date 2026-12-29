@@ -53,7 +53,7 @@ Between 14 March and 28 March 2027, and in the week around 1 November, start tes
 
 ## 4. The schedule
 
-Authorized by Jae on 28 December 2026. It needs `.github/workflows/lm2-schedule.yml` on `main` and the variable `LM2_MODE` set to `forecast`. It publishes to `v2-data`.
+Authorized by Jae on 28 December 2026. It needs `.github/workflows/lm2-schedule.yml` on `main` and the variable `LM2_MODE` set to `forecast`. It publishes to `v2-data`. The daily v1 upload starts both runs, so v1 must upload before 15:18 Berlin time. If it will be late, start **LM2 run** by hand with `next_slot`, `forecast` and `v2-data`.
 
 | Run | Berlin time, normally | Contents |
 |---|---|---|

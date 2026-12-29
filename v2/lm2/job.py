@@ -300,7 +300,10 @@ def run(feed, work, mode, branch="v2-data", vault_remote=None, vault_repo=None, 
         if session:
             bad = collect(private, store, transport, now() + timedelta(seconds=60), report); made = make_snapshot(feed, private, store, now(), session, rid, mode, bad, report=report)
         else:
-            q = next_slot(window); slot_id = q and f"{q[0]['id']}-{iso(q[1])}"
+            q = next_slot(window)
+            if q and q[1] - now() < timedelta(seconds=40) and not any(r["run_id"] == f"{q[0]['id']}-{iso(q[1])}" for r in read_jsonl(feed / "ledgers/run_health.jsonl")):
+                q = None  # too little time to collect before the cutoff: a missed run, not a snapshot of old data
+            slot_id = q and f"{q[0]['id']}-{iso(q[1])}"
             if q and not any(r["run_id"] == slot_id for r in read_jsonl(feed / "ledgers/run_health.jsonl")):
                 s, c = q; sleep((c - timedelta(seconds=config("schedule.json")["collection_lead_seconds"]) - now()).total_seconds()); stop_at = c - timedelta(seconds=20)
                 bad = collect(private, store, transport, stop_at, report)
@@ -316,7 +319,7 @@ def run(feed, work, mode, branch="v2-data", vault_remote=None, vault_repo=None, 
             idle = not q  # q without a snapshot means another run already recorded this slot
             say(status="already_recorded", slot=slot_id) if q else say(status="no_slot_due", **nothing_to_do(window))
         after, failed = {}, {}
-        if mode == "forecast" and (made or os.environ.get("GITHUB_EVENT_NAME") != "schedule"):  # a spare scheduled start has nothing to add. Nothing below can undo or relabel what has been published
+        if mode == "forecast" and (made or os.environ.get("GITHUB_EVENT_NAME") not in ("schedule", "push")):  # a spare scheduled start has nothing to add. Nothing below can undo or relabel what has been published
             for name, fn in (("anchors", lambda: collect_anchors(private, transport)), ("graded", lambda: pilot.grade(feed, private))):
                 try:
                     after[name] = fn()

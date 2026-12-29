@@ -314,6 +314,27 @@ def test_schedule_survives_githubs_start_delays(monkeypatch, lag_hours):
     assert want <= set(found) and all(len(found[k]) >= 3 and max(found[k]) <= job.WAIT_MINUTES for k in want)
 
 
+def test_v1_upload_starts_both_runs_and_only_listens(monkeypatch):
+    """Upload at 15:13 Berlin time, as in December 2026: the first job gets the pre-open slot, the job after the hold gets the close."""
+    import yaml
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from .simvendor import Clock
+    w = yaml.safe_load((job.ROOT / "deploy/lm2-schedule.yml").read_text()); on = w.get("on", w.get(True)); assert on["push"] == {"branches": ["main"], "paths": ["docs/data/latest.json"]} and w["jobs"]["close"]["needs"] == "hold" and w["jobs"]["hold"]["needs"] == "next"
+    missed = []
+    for d in (x for x in cal.sessions() if "2027-01-04" <= x <= "2027-11-29"):
+        t = datetime.fromisoformat(f"{d}T15:14:10").replace(tzinfo=ZoneInfo("Europe/Berlin")); monkeypatch.setattr(util, "CLOCK", Clock(util.iso(t))); q = job.next_slot(job.WAIT_MINUTES)
+        if not (q and q[0]["id"] == "pre_us_open" and (q[1] - util.now()).total_seconds() > 240):
+            missed.append(d)
+        monkeypatch.setattr(util, "CLOCK", Clock(f"{d}T17:00:30Z")); q = job.next_slot(job.WAIT_MINUTES); assert q and q[0]["id"] == "post_us_close" and util.iso(q[1])[:10] == d
+    assert missed and all("2027-03-15" <= d <= "2027-03-26" or "2027-11-01" <= d <= "2027-11-05" for d in missed)  # only the weeks when the clocks differ
+
+
+def test_start_seconds_before_the_cutoff_is_a_missed_run(world):
+    assert world.go(PRE, initialize=True)[0] == 0 and world.go("2027-01-05T14:19:40Z")[0] == 0 and len(snaps(world)) == 1
+    assert world.go("2027-01-05T14:19:00Z")[0] == 0 and len(snaps(world)) == 2
+
+
 def test_job_that_waits_five_hours_uses_data_from_just_before_the_cutoff(world):
     assert world.go("2027-01-04T09:25:00Z", initialize=True)[0] == 0; s, = snaps(world); a, = read_jsonl(world.public() / "ledgers/availability.jsonl")
     assert s["information_cutoff"] == "2027-01-04T14:20:00Z" and a["on_time"] and all(parse_utc(o["received_at"]) >= parse_utc("2027-01-04T14:15:00Z") for o in s["observations"])
@@ -324,7 +345,7 @@ def test_manual_run_after_the_slot_was_recorded_is_not_an_error(world, monkeypat
 
 
 def test_spare_scheduled_start_changes_nothing(world, monkeypatch):
-    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule"); assert world.go(PRE, initialize=True)[0] == 0; a, b = g(world.pub, "rev-parse", "v2-data"), g(world.vlt, "rev-parse", "main")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "push"); assert world.go(PRE, initialize=True)[0] == 0; a, b = g(world.pub, "rev-parse", "v2-data"), g(world.vlt, "rev-parse", "main")
     assert world.go("2027-01-04T14:20:50Z")[0] == 0 and world.go("2027-01-04T14:25:00Z")[0] == 0 and (g(world.pub, "rev-parse", "v2-data"), g(world.vlt, "rev-parse", "main")) == (a, b)
 
 
